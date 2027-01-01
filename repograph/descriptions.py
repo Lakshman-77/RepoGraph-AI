@@ -69,7 +69,7 @@ def introduction(rows):
                 comment = "-->" not in raw
                 continue
             if (
-                raw.startswith(">")
+                raw.startswith((">", "...", "…"))
                 or not raw
                 or raw.startswith(
                     ("!", "<", "[!", ".. ", ":", "|", "---", "===", "[<", "~~~")

@@ -8,7 +8,6 @@ import os
 import re
 from urllib.parse import quote
 
-import httpx
 
 STOP = set(
     """a an the about for project repository repo codebase code this that what how where when which
@@ -506,6 +505,8 @@ Give a developer enough detail to follow the code. Describe exact inputs, transf
             ),
         ],
     )
+    import httpx
+
     with httpx.Client(timeout=httpx.Timeout(150, connect=3), trust_env=False) as client:
         response = client.post(url, json=body, headers=headers)
         response.raise_for_status()
@@ -776,6 +777,8 @@ def _answer(ctx, question, previous, source_only=False):
         hits = implementation_hits(question, hits)
         url = None if source_only else os.getenv("REPOGRAPH_LLM_URL")
         if url:
+            import httpx
+
             try:
                 from .review import details, needs_revision, score
 

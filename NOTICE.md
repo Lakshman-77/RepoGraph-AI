@@ -13,3 +13,5 @@ The [project license](LICENSE) applies to original RepoGraph AI code. Dependenci
 For binary or container redistribution, review the included packages and fonts and preserve their applicable license notices.
 
 The [answer benchmark](evaluation/QUALITY.md) includes generated explanations and source links for the pinned public repositories listed in the [runner](evaluation/quality.py).
+
+The [browser demo](deploy/pages/package.json) runs the unmodified [Pyodide distribution](https://github.com/pyodide/pyodide/tree/0.29.3) under [MPL 2.0](https://www.mozilla.org/MPL/2.0/). Its public build includes the pinned ItsDangerous source and its [BSD license](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/LICENSE.txt).

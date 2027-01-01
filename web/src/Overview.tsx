@@ -8,7 +8,7 @@ import {
   BookOpen,
   Sparkles,
 } from "lucide-react";
-import { type Inventory, type Repo, api, short } from "./model";
+import { type Inventory, type Repo, api, short, hosted } from "./model";
 import { hubs } from "./network";
 import { errorMessage } from "./experience";
 
@@ -95,7 +95,7 @@ export function Overview({
         </div>
         <button
           className="primary"
-          onClick={() => ask("How does this repository work?")}
+          onClick={() => ask(hosted ? "What does this repository do?" : "How does this repository work?")}
         >
           <Sparkles />
           Explain project

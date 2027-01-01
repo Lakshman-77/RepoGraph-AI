@@ -2066,3 +2066,18 @@ th {
 .scoreline strong { display:block; color:#62e5c7; font-size:30px; }
 .evidence-report p { max-width:80ch; line-height:1.6; color:#bacbdb; }
 .older-results > summary { cursor:pointer; padding:20px 0; }
+
+.demo-guide {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  border: 1px solid #245353;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #10292c, #101a26);
+}
+.demo-guide p { font-size: 14px; margin: 6px 0 0; color: #b4c7d6; }
+.demo-guide button { color: #62e6cb; }

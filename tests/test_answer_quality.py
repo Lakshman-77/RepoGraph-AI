@@ -71,3 +71,12 @@ class AnswerQuality(TestCase):
                 ),
                 expr,
             )
+
+    def test_skip_ellipsis_tagline(self):
+        response = run(
+            {
+                "README.md": "# Atlas\n\n... find the way\n\nMap routes across multiple cities."
+            },
+            "Explain the repo in brief",
+        )
+        self.assertIn("Map routes", response["answer"])

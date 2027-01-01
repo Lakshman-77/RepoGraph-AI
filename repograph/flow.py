@@ -4,7 +4,6 @@ import ast
 from dataclasses import dataclass, field
 import re
 import textwrap
-from .ecma import parser, field as child, text, FUNCTIONS
 
 
 @dataclass
@@ -125,6 +124,8 @@ def pyflow(source):
 
 
 def jsflow(source, node):
+    from .ecma import parser, field as child, text, FUNCTIONS
+
     flow = Flow()
     ext = node["file"].rsplit(".", 1)[-1]
     if node.get("owner"):

@@ -1,3 +1,4 @@
+export const hosted = import.meta.env?.MODE === "pages";
 export type Inventory = {
   files: string[];
   types: Record<string, number>;
@@ -100,6 +101,7 @@ export async function api<T>(
   body?: unknown,
   signal?: AbortSignal,
 ): Promise<T> {
+  if (hosted) return (await import("./pages")).request<T>(path, body, signal);
   const res = await fetch(
     "/" + path,
     body
@@ -151,6 +153,7 @@ export async function chat(
   preview: (hits: Hit[]) => void,
   signal?: AbortSignal,
 ): Promise<Answer> {
+  if (hosted) return (await import("./pages")).analyze(body, signal);
   const response = await fetch("/chat?stream=true", {
     signal,
     method: "POST",

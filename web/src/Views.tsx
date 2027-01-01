@@ -1,3 +1,4 @@
+import { hosted } from "./model";
 import { Quality } from "./Quality";
 import { answerText, errorMessage, restore, remember } from "./experience";
 import { useEffect, useState, useMemo, useRef } from "react";
@@ -728,7 +729,8 @@ export function Assistant({
               " sources below."
             : ""}
         </span>
-        {busy && <Pending search={search} found={preview.length} />}
+        {busy && hosted && <p role="status">Analyzing in your browser… The first request loads the Python runtime.</p>}
+        {busy && !hosted && <Pending search={search} found={preview.length} />}
         {error && (
           <div role="alert" className="row wrap error">
             {error}
@@ -758,10 +760,10 @@ export function Assistant({
         )}
         {!search && (
           <p>
-            Ask about Python, notebooks and indexed documents. Use Code search for JavaScript and TypeScript.
+            {hosted ? "This demo analyzes the pinned Python source. Run locally to import another repository or enable model-generated drafts." : "Ask about Python, notebooks and indexed documents. Use Code search for JavaScript and TypeScript."}
             </p>
         )}
-        {!search && (
+        {!search && !hosted && (
           <p className="draft-choice">
             <label><input type="checkbox" checked={drafts} disabled={busy} onChange={e=>setDrafts(e.target.checked)} /> Allow experimental AI drafts</label>
             <small>{drafts ? "Requires a model. It receives your question and selected passages. Check claims against the source." : "Uses indexed sources and static analysis. No generated drafts."}</small>

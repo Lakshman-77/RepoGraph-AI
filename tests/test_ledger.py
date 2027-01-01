@@ -75,7 +75,7 @@ class LedgerTest(TestCase):
             "REPOGRAPH_REMOTE_URL": "https://provider.invalid/v1/chat/completions",
         },
     )
-    @patch("repograph.chat.httpx.Client")
+    @patch("httpx.Client")
     def test_transport(self, client):
         post = client.return_value.__enter__.return_value.post
         post.return_value.json.return_value = {

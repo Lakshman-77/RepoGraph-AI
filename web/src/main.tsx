@@ -26,7 +26,7 @@ import "@fontsource-variable/inter/index.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "./style.css";
 import { Logo, Landing } from "./Landing";
-import { type Repo, api, link } from "./model";
+import { type Repo, api, link, hosted } from "./model";
 import { Graph } from "./Graph";
 import { Assistant, Evaluation, Impact, Inspector } from "./Views";
 
@@ -182,7 +182,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
         <button className="project" onClick={close}>
           <FolderGit2 />
           <span>{repo.repository.split("/")[1]}</span>
-          <ChevronsUpDown />
+          {!hosted && <ChevronsUpDown />}
         </button>
         <small className="section">Workspace</small>
         {[0,4,2,3,1,5].map((i) => {
@@ -204,6 +204,12 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
           );
         })}
         <div className="bottom">
+          {hosted ? (
+            <>
+              <a href="https://github.com/Lakshman-77/RepoGraph-AI" target="_blank" rel="noreferrer"><BookOpen /> View on GitHub <ExternalLink /></a>
+              <a href="./itsdangerous-license.txt" target="_blank" rel="noreferrer">Source license</a>
+            </>
+          ) : <>
           <button onClick={close}>
             <Plus />
             New repository
@@ -213,6 +219,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
             API docs
             <ExternalLink />
           </a>
+          </>}
         </div>
       </aside>
       <div className="frame" inert={menu}>
@@ -247,12 +254,18 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
             <h1>{page === 0 ? "Repository overview" : pages[page]}</h1>
             {page !== 5 && (
               <span className="indexed">
-                <i /> Indexed
+                <i /> {hosted ? "Live demo" : "Indexed"}
               </span>
             )}
           </div>
           {page === 0 && (
             <>
+              {hosted && <div className="demo-guide">
+                <div><strong>Explore a real Python project</strong>
+                  <p>Trace a method through ItsDangerous or ask a question about this snapshot. Everything runs in your browser.</p>
+                </div>
+                <button className="quiet" onClick={() => inspect("itsdangerous.serializer.Serializer.loads")}>Trace Serializer.loads →</button>
+              </div>}
               <Overview repo={repo} inspect={inspect} ask={explain} />
               {!!repo.functions.length && (
                 <div className="stats">
@@ -484,7 +497,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
 }
 function App() {
   const [repo, set] = useState<Repo | null>(null),
-    [loading, load] = useState(!!location.hash),
+    [loading, load] = useState(hosted || !!location.hash),
     [message, notify] = useState("");
   const current = useRef<Repo | null>(null);
   useEffect(() => {
@@ -495,7 +508,7 @@ function App() {
       const id =
         /^#workspace\/([a-f0-9]{64})$/.exec(location.hash)?.[1] ||
         (location.hash === "#workspace" ? history.state?.snapshot : null);
-      if (id || location.hash === "#demo" || location.hash === "#evaluation") {
+      if (hosted || id || location.hash === "#demo" || location.hash === "#evaluation") {
         if (id ? current.current?.snapshot === id : current.current?.demo) {
           set(current.current);
           load(false);
@@ -505,7 +518,7 @@ function App() {
         const ctrl = new AbortController();
         active = ctrl;
         load(true);
-        api<Repo>(id ? "workspace/" + id : "demo", undefined, ctrl.signal)
+        api<Repo>(!hosted && id ? "workspace/" + id : "demo", undefined, ctrl.signal)
           .then((r) => {
             if (!ctrl.signal.aborted) {
               current.current = r;
@@ -553,7 +566,7 @@ function App() {
         </div>
       )}
       {repo ? (
-        <Workspace key={repo.snapshot} repo={repo} close={() => open(null)} />
+        <Workspace key={repo.snapshot} repo={repo} close={() => hosted ? location.assign(location.pathname) : open(null)} />
       ) : loading ? (
         <div className="opening" role="status">
           Opening workspace…
