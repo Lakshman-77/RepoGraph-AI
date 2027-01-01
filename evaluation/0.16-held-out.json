@@ -1,0 +1,152 @@
+{
+  "python-humanize/humanize": {
+    "sha": "5455ef847853c62582bcb03092e85b042ab45ad8",
+    "cases": [
+      [
+        "What does this library do? Give an example and its result.",
+        "Human-readable formatting of numbers, durations or sizes. humanize.intcomma(12345) gives '12,345'."
+      ],
+      [
+        "Where is the naturalsize function defined?",
+        "src/humanize/filesize.py line 39."
+      ],
+      [
+        "How does naturalsize format one byte versus zero bytes?",
+        "Default English formatting gives 1 Byte versus 0 Bytes. GNU formatting uses 1B and 0B."
+      ],
+      [
+        "How do binary and gnu affect the units and base used by naturalsize?",
+        "Decimal defaults to 1000. Binary uses 1024 and KiB, MiB etc. GNU takes precedence with 1024 and short suffixes."
+      ],
+      [
+        "Which Redis instance do I need to install before formatting dates?",
+        "No Redis requirement for formatting dates."
+      ]
+    ]
+  },
+  "dbader/schedule": {
+    "sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+    "cases": [
+      [
+        "What does this package do? Give a usage example.",
+        "An in-process scheduler for periodic Python calls, e.g. schedule.every(10).seconds.do(job)."
+      ],
+      [
+        "Where is the Scheduler class defined?",
+        "schedule/__init__.py line 79."
+      ],
+      [
+        "Does run_pending run missed jobs once for every missed interval?",
+        "No replay per missed interval. Each due job runs once on this pass."
+      ],
+      [
+        "How can a job cancel itself and how does the scheduler remove it?",
+        "Return CancelJob or an instance. Scheduler._run_job checks the result and calls cancel_job to remove the job."
+      ],
+      [
+        "Where is the admin endpoint implemented in admin_server.py?",
+        "No admin_server.py in the archive."
+      ]
+    ]
+  },
+  "vercel/ms": {
+    "sha": "4ff48cec099f0514c3e9bbca18706c9c21122bfb",
+    "cases": [
+      [
+        "What is this library for? Show a conversion and its result.",
+        "Time conversion between strings and milliseconds, e.g. ms('2 days') gives 172800000."
+      ],
+      [
+        "Which command runs the tests according to package.json?",
+        "pnpm run test:nodejs && pnpm run test:edge"
+      ],
+      [
+        "What does ms return for an invalid nonempty duration string?",
+        "Unmatched strings within the length limit give NaN. Strings over 100 characters throw."
+      ],
+      [
+        "How does ms decide whether to parse or format, and how does the long option affect formatting?",
+        "Strings go to parse, numbers to format. The long flag selects fmtLong instead of the default fmtShort."
+      ],
+      [
+        "Which Kafka broker does the parser require?",
+        "No Kafka requirement."
+      ]
+    ]
+  },
+  "jshttp/on-finished": {
+    "sha": "00ed69c7cf0175bdf6169df56b5e79e6df8c6137",
+    "cases": [
+      [
+        "What does this package do? Show a usage example.",
+        "Register a callback for HTTP completion, closure or error via onFinished(res, listener)."
+      ],
+      [
+        "Which command runs the tests in package.json?",
+        "mocha --reporter spec --check-leaks test/"
+      ],
+      [
+        "When the response has already finished, is the listener called synchronously?",
+        "Deferred via setImmediate or a process.nextTick fallback."
+      ],
+      [
+        "How are multiple listeners on the same message queued and dispatched?",
+        "A shared message listener queues handlers. At completion it clears the queue reference and calls handlers in order with err and msg."
+      ],
+      [
+        "Where is the React dashboard in DashboardPage.ts?",
+        "No DashboardPage.ts in the archive."
+      ]
+    ]
+  },
+  "sindresorhus/p-timeout": {
+    "sha": "4a2445f4e9b7cc5b1902cbc54ef55e210acafd45",
+    "cases": [
+      [
+        "What does this package do? Give a simple example.",
+        "Wrap a promise in a timeout, e.g. pTimeout(delayedPromise, {milliseconds: 50})."
+      ],
+      [
+        "Where is the TimeoutError class defined?",
+        "index.js line 1."
+      ],
+      [
+        "What happens when the timeout expires and message is false?",
+        "Without a fallback, resolves with undefined instead of rejecting. Cancellation is still attempted."
+      ],
+      [
+        "How does the fallback option interact with cancellation of the original promise?",
+        "Calls fallback and resolves with its result or rejects on throw. Then tries to cancel the original even on the fallback path."
+      ],
+      [
+        "Which PostgreSQL database must I configure to store pending timers?",
+        "No PostgreSQL requirement."
+      ]
+    ]
+  },
+  "sindresorhus/p-debounce": {
+    "sha": "7fd1617e1ee9dac490fb659f59bd1e9f04d92c47",
+    "cases": [
+      [
+        "What does this library do? Give a usage example.",
+        "Debounces promise-returning functions, e.g. pDebounce(expensiveCall, 200)."
+      ],
+      [
+        "What is the test script in package.json?",
+        "xo && node --test && tsd"
+      ],
+      [
+        "What changes when the before option is true?",
+        "Calls immediately on the leading edge. Later calls within the window share that result."
+      ],
+      [
+        "How does pDebounce.promise handle calls while the previous promise is still pending?",
+        "By default returns the current promise without another execution. With after enabled, queues one follow-up with the latest arguments."
+      ],
+      [
+        "Where do I load the trained model from generator.pkl?",
+        "No generator.pkl in the archive."
+      ]
+    ]
+  }
+}

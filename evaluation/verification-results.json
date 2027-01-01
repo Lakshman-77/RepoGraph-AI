@@ -1,0 +1,158 @@
+{
+  "repeats": 2,
+  "model": "Qwen2.5-3B-Instruct Q4_K_M",
+  "runs": [
+    {
+      "group": "generated",
+      "query": "Explain isPlainObject. How does it handle null and iterators?",
+      "repository": "sindresorhus/is-plain-obj",
+      "commit": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+      "answer": "It checks if the value is an object and not null, then verifies if the prototype is null or the same as Object.prototype and if it doesn't have Symbol properties. [1]\nIt handles null by returning false. [1]\nIt checks for Symbol.iterator to ensure it's not an iterator object. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/index.js#L1-L8"
+      ],
+      "checks": [
+        {
+          "pattern": "null.*false|false.*null",
+          "file": "index.js",
+          "line": 3,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "Symbol\\.iterator|iterable|iterator",
+          "file": "index.js",
+          "line": 7,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 22.84
+    },
+    {
+      "group": "generated",
+      "query": "Explain isPlainObject. How does it handle null and iterators?",
+      "repository": "sindresorhus/is-plain-obj",
+      "commit": "666df7c10035f7e26f27ec214fe5ae3173435f34",
+      "answer": "It checks if the value is an object and not null, then verifies if the prototype is null or the same as Object.prototype and if it doesn't have Symbol properties. [1]\nIt handles null by returning false. [1]\nIt checks for Symbol.iterator to ensure it's not an iterator object. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/is-plain-obj/blob/666df7c10035f7e26f27ec214fe5ae3173435f34/index.js#L1-L8"
+      ],
+      "checks": [
+        {
+          "pattern": "null.*false|false.*null",
+          "file": "index.js",
+          "line": 3,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "Symbol\\.iterator|iterable|iterator",
+          "file": "index.js",
+          "line": 7,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 12.93
+    },
+    {
+      "group": "generated",
+      "query": "Explain Queue.clear. What happens to head, tail and size?",
+      "repository": "sindresorhus/yocto-queue",
+      "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "answer": "Queue.clear sets this.#head to undefined, this.#tail to undefined, and this.#size to 0. [1]\nThis clears the queue by resetting all pointers and size to their initial values. [1]\nAfter calling Queue.clear, the queue is empty and ready for new elements. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/yocto-queue/blob/72a8fa96a9d389765cdf2bb9c6daba8302fc375d/index.js#L66-L70",
+        "https://github.com/sindresorhus/yocto-queue/blob/72a8fa96a9d389765cdf2bb9c6daba8302fc375d/index.js#L21-L21"
+      ],
+      "checks": [
+        {
+          "pattern": "head.*undefined|undefined.*head",
+          "file": "index.js",
+          "line": 67,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "tail.*undefined|undefined.*tail",
+          "file": "index.js",
+          "line": 68,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "size.*(?:zero|0)",
+          "file": "index.js",
+          "line": 69,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 12.48
+    },
+    {
+      "group": "generated",
+      "query": "Explain Queue.clear. What happens to head, tail and size?",
+      "repository": "sindresorhus/yocto-queue",
+      "commit": "72a8fa96a9d389765cdf2bb9c6daba8302fc375d",
+      "answer": "Queue.clear sets this.#head to undefined, this.#tail to undefined, and this.#size to 0. [1]\nThis clears the queue by resetting all pointers and size to their initial values. [1]\nAfter calling Queue.clear, the queue is empty and ready for new elements. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/yocto-queue/blob/72a8fa96a9d389765cdf2bb9c6daba8302fc375d/index.js#L66-L70",
+        "https://github.com/sindresorhus/yocto-queue/blob/72a8fa96a9d389765cdf2bb9c6daba8302fc375d/index.js#L21-L21"
+      ],
+      "checks": [
+        {
+          "pattern": "head.*undefined|undefined.*head",
+          "file": "index.js",
+          "line": 67,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "tail.*undefined|undefined.*tail",
+          "file": "index.js",
+          "line": 68,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "size.*(?:zero|0)",
+          "file": "index.js",
+          "line": 69,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 12.71
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+name: Release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m repograph examples/checkout pricing.calculate_tax --html
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix web
+      - run: npm test --prefix web
+      - run: npm run build --prefix web
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/configure.sh && docker compose config --quiet
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - run: python3 scripts/smoke.py
+      - run: docker compose exec -T app python -m repograph examples/checkout pricing.calculate_tax
+      - if: failure()
+        run: docker compose logs --tail=80 app
+      - if: always()
+        run: docker compose down --volumes

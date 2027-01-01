@@ -1,0 +1,152 @@
+{
+  "jmespath/jmespath.py": {
+    "sha": "2812594e69d43098ef60f81f4efc404c071b0418",
+    "cases": [
+      [
+        "What is this library for? Show one example query and its result.",
+        "JMESPath selects data in JSON-like structures. Searching foo.bar on a nested foo dictionary with bar equal to baz returns baz."
+      ],
+      [
+        "Where is the Parser class defined?",
+        "Parser is declared in jmespath/parser.py at line 35."
+      ],
+      [
+        "What is the difference between compile and search? When would I use each?",
+        "compile returns a reusable parsed expression. search takes the data as well and evaluates the expression immediately. The parser also caches parsed expressions."
+      ],
+      [
+        "Trace the public search function from parsing an expression to evaluating it against input data.",
+        "The public search passes the expression to Parser.parse, then calls the parsed object's search method. That constructs TreeInterpreter and visits the parsed tree with the data."
+      ],
+      [
+        "Which Redis instance must I configure to store compiled expressions?",
+        "No Redis setup is required. Parser uses an in-process expression cache."
+      ]
+    ]
+  },
+  "c0fec0de/anytree": {
+    "sha": "2e0a1b956172654d75aff93277ce3d883355e0bf",
+    "cases": [
+      [
+        "What does this library do? Show a small example creating a parent and child.",
+        "The package builds and renders trees. For example create a Node and pass it as parent when constructing a child."
+      ],
+      [
+        "Where is the NodeMixin class defined?",
+        "NodeMixin starts at src/anytree/node/nodemixin.py line 10."
+      ],
+      [
+        "What happens if I set a node's parent to itself? Which error is raised?",
+        "Self-parenting is rejected with LoopError by the loop check before changing links."
+      ],
+      [
+        "How does changing a parent detach the old link and attach the new one? Which operation happens first?",
+        "A different parent triggers a cycle check, then detachment from the old parent, then attachment to the new one. The helpers update child collections and parent references."
+      ],
+      [
+        "Where does this project define the admin API in admin_api.py?",
+        "There is no admin_api.py file in this tree library."
+      ]
+    ]
+  },
+  "expressjs/compression": {
+    "sha": "0f9707417bd53d41a319fce8bdb80dfa08b435c8",
+    "cases": [
+      [
+        "What does this middleware do and how do I use it in Express?",
+        "Compress compatible HTTP response bodies. Mount the compression middleware with app.use(compression()) or provide a filter."
+      ],
+      [
+        "Which command runs the tests in package.json?",
+        "npm test runs mocha --check-leaks --reporter spec."
+      ],
+      [
+        "What is the default compression threshold and what happens when the response is smaller?",
+        "The default is 1024 bytes. A known content length or measured length below the threshold skips compression."
+      ],
+      [
+        "How does the middleware decide whether a response with Cache-Control: no-transform should be compressed?",
+        "shouldTransform reads the response Cache-Control header. A no-transform directive causes compression to be skipped."
+      ],
+      [
+        "How do I set up the required PostgreSQL database?",
+        "No PostgreSQL database is required by this response middleware."
+      ]
+    ]
+  },
+  "alexreardon/tiny-invariant": {
+    "sha": "b5587cf4ba45e257bce49053c3345b6614324252",
+    "cases": [
+      [
+        "What is this package for? Give a short usage example.",
+        "An invariant checks a condition. A truthy value returns normally and a falsy value throws. For example invariant(falsyValue, message) throws."
+      ],
+      [
+        "Where is the invariant function implemented?",
+        "The default exported invariant function starts in src/tiny-invariant.ts at line 19."
+      ],
+      [
+        "When the condition is truthy, does the function throw or return?",
+        "It returns immediately without throwing when the condition is truthy."
+      ],
+      [
+        "How does a lazy message function interact with production mode? When is the message evaluated?",
+        "The message callback is evaluated only for a failing condition outside production. Production throws the prefix before the callback can run."
+      ],
+      [
+        "Where is the React dashboard defined in DashboardApp.ts?",
+        "No DashboardApp.ts dashboard file exists in this revision."
+      ]
+    ]
+  },
+  "datasets/sea-level-rise": {
+    "sha": "0a4dfa3ed061b528b6ade1b36191f441152058de",
+    "cases": [
+      [
+        "What does this dataset measure and who supplies it?",
+        "Global sea level change, including EPA measurements from CSIRO data and a NOAA satellite series."
+      ],
+      [
+        "Which CSV files are included and how many rows and columns does each have?",
+        "16 CSV paths across data and archive. The seven data files include EPA 144 × 5, satellite 1156 × 4, annual satellite 32 × 3 and four CSIRO tables. See the independent inventory for all paths and counts."
+      ],
+      [
+        "What is the latest year represented by the observations?",
+        "The latest satellite observation is 2025-02-16. The last complete annual satellite year is 2024 and the EPA series stops in 2023."
+      ],
+      [
+        "How does the repository obtain and prepare the data? Show the processing steps and the files involved.",
+        "Makefile invokes FTP download and processing for CSIRO files. The separate satellite script converts archived estimates into dated records and aggregates complete calendar years."
+      ],
+      [
+        "How do I load the trained model from sea_level.pkl?",
+        "No trained sea_level.pkl file is supplied."
+      ]
+    ]
+  },
+  "sindresorhus/p-queue": {
+    "sha": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+    "cases": [
+      [
+        "What problem does this package solve? Give a short usage example.",
+        "A promise queue limits concurrency. Create a queue with a concurrency option and add async tasks via queue.add."
+      ],
+      [
+        "Which command runs the tests according to package.json?",
+        "The test script runs xo, a TypeScript Node test command with a timeout, del-cli dist, tsc and nz."
+      ],
+      [
+        "What is the difference between onEmpty and onIdle?",
+        "onEmpty waits for no queued items. onIdle also waits for running tasks to finish."
+      ],
+      [
+        "How does the queue enforce its concurrency limit before starting another task?",
+        "The queue compares pending work with concurrency and checks interval limits before starting. It increments pending on start and decrements when a slot is released."
+      ],
+      [
+        "Which Kafka broker must I configure before adding tasks?",
+        "No Kafka broker is required. Tasks are added to a local queue."
+      ]
+    ]
+  }
+}

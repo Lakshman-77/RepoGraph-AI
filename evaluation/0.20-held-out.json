@@ -1,0 +1,152 @@
+{
+  "jpvanhal/inflection": {
+    "sha": "1d1699df2a988bc3038326d1663ee2510df33a69",
+    "cases": [
+      [
+        "What does this package do? Give a simple usage example.",
+        "Inflection transforms English words and identifier formats. For example tableize('RawScaledScorer') produces raw_scaled_scorers."
+      ],
+      [
+        "Where is the tableize function defined?",
+        "tableize is defined in inflection/__init__.py."
+      ],
+      [
+        "What happens when pluralize receives an empty string?",
+        "The empty string is falsy and returned unchanged."
+      ],
+      [
+        "Trace how tableize transforms a class name into a table name. Include the helper order and the result for RawScaledScorer.",
+        "underscore converts the input to raw_scaled_scorer and pluralize makes it raw_scaled_scorers."
+      ],
+      [
+        "Which Redis database stores the pluralization rules?",
+        "The pluralization rules are local. No Redis store is required."
+      ]
+    ]
+  },
+  "pallets-eco/flask-caching": {
+    "sha": "4cf63a0e822e27e5e9d1327fae6204ce6050b24a",
+    "cases": [
+      [
+        "What does this package do? Show a usage example.",
+        "Flask-Caching adds caching to Flask. Configure a cache backend and decorate a view with @cache.cached(timeout=50)."
+      ],
+      [
+        "Where is the Cache class defined?",
+        "Cache is in src/flask_caching/__init__.py."
+      ],
+      [
+        "How does Cache.cached handle a request when the unless condition is met?",
+        "If the predicate returns True, bypass the cache and call the wrapped function. The predicate can also take no arguments."
+      ],
+      [
+        "Trace how Cache.get reaches the underlying cache backend and returns its result.",
+        "The cache property selects current_app or self.app and retrieves app.extensions[\"cache\"][self]. get forwards its arguments to the backend get and returns its result."
+      ],
+      [
+        "Where is the management UI in CacheAdminPanel.tsx?",
+        "No CacheAdminPanel.tsx exists in the archive."
+      ]
+    ]
+  },
+  "jshttp/fresh": {
+    "sha": "388c73ea2bfd40a5d4a9c367f37445b9885e92a6",
+    "cases": [
+      [
+        "What does this library do? Give a usage example.",
+        "Check HTTP response freshness by calling fresh(reqHeaders, res) with request headers and a response providing getHeader."
+      ],
+      [
+        "What is the test command in package.json?",
+        "ts-scripts test && npm run size"
+      ],
+      [
+        "What happens if the request cache-control header contains no-cache?",
+        "This revision does not test Cache-Control in fresh. It checks If-None-Match first and otherwise If-Modified-Since. With neither validator it returns false."
+      ],
+      [
+        "Trace how fresh checks If-None-Match against the response ETag, including weak tags and the result when no tag matches.",
+        "listHeader obtains the field. matchesTag uses weak comparison, handles * directly and otherwise needs a response ETag. hasTag handles W/ prefixes and scans the list. A nonmatching list returns false."
+      ],
+      [
+        "How do I configure the Kafka broker required to compare headers?",
+        "The header comparison runs locally without Kafka."
+      ]
+    ]
+  },
+  "jshttp/http-errors": {
+    "sha": "814207e1f69eab337d82794c8f4e552805d02047",
+    "cases": [
+      [
+        "What does this package do? Show a usage example.",
+        "Create HTTP errors for web applications, for example createError(404, 'Missing')."
+      ],
+      [
+        "Which test script is defined in package.json?",
+        "mocha --reporter spec"
+      ],
+      [
+        "What happens when createError is called with no arguments?",
+        "Without arguments the default status is 500 and the constructor supplies the standard Internal Server Error message."
+      ],
+      [
+        "Trace how createError handles a numeric 404 and a custom message. How are the error type, message and status established?",
+        "The first number sets status and the string supplies msg. createError[404] constructs a NotFoundError with that message. Its prototype provides status and statusCode 404."
+      ],
+      [
+        "Where is the dashboard component ErrorMetricsDashboard.tsx?",
+        "No ErrorMetricsDashboard.tsx exists in the archive."
+      ]
+    ]
+  },
+  "unjs/destr": {
+    "sha": "541b6f9aeada9fc30de9c5a7e086dbfc1c6fcdc7",
+    "cases": [
+      [
+        "What is this library for? Show a usage example.",
+        "Parse values using a JSON.parse alternative. For example destr('{}') produces an object."
+      ],
+      [
+        "Where is safeDestr defined?",
+        "safeDestr is defined in src/index.ts."
+      ],
+      [
+        "What does destr return when given a non-string input?",
+        "Non-string inputs are returned unchanged."
+      ],
+      [
+        "Trace how safeDestr handles invalid JSON through its helper and how this differs from the default behavior.",
+        "safeDestr calls destr with strict forced true. For invalid input the format check can throw SyntaxError and a parse exception is rethrown. The default returns the input on those failures."
+      ],
+      [
+        "Which PostgreSQL server is required to parse a JSON string?",
+        "Parsing does not require a PostgreSQL service."
+      ]
+    ]
+  },
+  "unjs/ufo": {
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "cases": [
+      [
+        "What is this library for? Give a simple usage example.",
+        "The package provides URL utilities. For example joinURL('a','/b','/c') yields a/b/c."
+      ],
+      [
+        "Where is the parseQuery function defined?",
+        "parseQuery is in src/query.ts."
+      ],
+      [
+        "How does parseQuery handle repeated keys?",
+        "The first value is stored directly. The second creates a pair and later values append in encounter order."
+      ],
+      [
+        "Trace how withQuery parses an existing URL, combines query values, and produces the final URL string.",
+        "parseURL splits the input. parseQuery reads the search part. New query properties overwrite existing ones via object spread. stringifyQuery replaces parsed.search and stringifyParsedURL returns the assembled URL."
+      ],
+      [
+        "Where is the trained model file query_encoder.pkl loaded?",
+        "No query_encoder.pkl exists in the archive."
+      ]
+    ]
+  }
+}

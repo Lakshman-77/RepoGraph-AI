@@ -1,0 +1,152 @@
+{
+  "karpathy/micrograd": {
+    "sha": "7bc720e951fe422b8f8814aa5aa1b64121d26b4c",
+    "cases": [
+      [
+        "What does this project do, and what kind of values does it operate on?",
+        "Scalar reverse-mode automatic differentiation over a dynamic computation graph, with a small neural network library."
+      ],
+      [
+        "Where is the Value class defined?",
+        "Value starts at line 2 of micrograd/engine.py."
+      ],
+      [
+        "Why does backward visit nodes in reverse topological order? What happens if a value is used twice?",
+        "Each downstream gradient must arrive before a node propagates its own. A visited set schedules a shared node once, while both operand contributions accumulate via +=."
+      ],
+      [
+        "How does a Neuron turn an input vector into a single output? Show where the activation is applied.",
+        "Sum the weight-input products starting from the bias, then apply ReLU only if nonlin is enabled."
+      ],
+      [
+        "Where is the CUDA kernel in train_gpu.py registered?",
+        "No train_gpu.py or CUDA kernel registration in this revision."
+      ]
+    ]
+  },
+  "expressjs/cors": {
+    "sha": "5317ebe670db2aaebc1d496eb5d33493deefb3ed",
+    "cases": [
+      [
+        "What problem does this package solve and how do I enable it for every route?",
+        "The middleware sets cross-origin response headers. Register app.use(cors()) for all routes."
+      ],
+      [
+        "What defaults are used for allowed origins and methods?",
+        "Wildcard origin and GET, HEAD, PUT, PATCH, POST, DELETE."
+      ],
+      [
+        "What happens to an OPTIONS preflight request when preflightContinue is false? Include the default response status.",
+        "The middleware ends the preflight instead of forwarding it. It uses the configured status, 204 by default, and zero content length."
+      ],
+      [
+        "How is a dynamic origin callback used before response headers are set?",
+        "Pass the request origin to the callback. An error or falsy origin skips CORS processing, otherwise the returned origin is assigned before headers are configured."
+      ],
+      [
+        "Where does the middleware persist user sessions in Redis?",
+        "No Redis session persistence. The middleware handles CORS response headers."
+      ]
+    ]
+  },
+  "unjs/defu": {
+    "sha": "82632b66f5914e9946edce300e10633a3d5c0cb7",
+    "cases": [
+      [
+        "What does defu do? Show a small example from the docs.",
+        "Recursively fills defaults with leftmost priority. The documented call is defu(object, ...defaults)."
+      ],
+      [
+        "Where is createDefu implemented?",
+        "createDefu starts in src/defu.ts at line 45."
+      ],
+      [
+        "What happens when both inputs contain arrays for the same key? Which array comes first?",
+        "Concatenation preserves the left input first, followed by defaults."
+      ],
+      [
+        "What command runs the test suite according to package.json?",
+        "The test script runs pnpm lint && pnpm test:types && pnpm vitest run."
+      ],
+      [
+        "Where does the project implement its GraphQL server in graphql.ts?",
+        "No graphql.ts or GraphQL server in this project."
+      ]
+    ]
+  },
+  "datasets/gdp": {
+    "sha": "f25fd68097e2e0e7503b4395e1a3d459f3835320",
+    "cases": [
+      [
+        "What is measured here and which organization provides the data?",
+        "Annual GDP in current US dollars from the World Bank."
+      ],
+      [
+        "How many rows and columns are in gdp.csv? List the column names.",
+        "14,786 nonempty data rows and four columns named Country Name, Country Code, Year and Value."
+      ],
+      [
+        "What is the most recent year represented in gdp.csv?",
+        "The maximum Year is 2025, verified by scanning the full Year column independently."
+      ],
+      [
+        "How does the project fetch and prepare the data? Point to the script.",
+        "scripts/process.py downloads a World Bank ZIP, transforms the cached CSV and writes gdp.csv. It also generates top economies and updates metadata."
+      ],
+      [
+        "Where is the trained forecasting model stored in forecast.pkl?",
+        "No forecast.pkl or trained forecast model is provided."
+      ]
+    ]
+  },
+  "msiemens/tinydb": {
+    "sha": "8acf76cc753a0a2d9d7e607de0a921f905800453",
+    "cases": [
+      [
+        "What is TinyDB and how can I insert a record?",
+        "A lightweight document database. Call db.insert with a dictionary, for example db.insert({'int': 1, 'char': 'a'})."
+      ],
+      [
+        "Where is the JSONStorage class defined?",
+        "JSONStorage starts at tinydb/storages.py line 79."
+      ],
+      [
+        "Trace what happens between Table.insert and writing to storage.",
+        "Table.insert supplies an updater to _update_table, which reads tables, modifies the relevant data and writes the tables back through storage."
+      ],
+      [
+        "How does JSONStorage avoid leaving stale bytes when writing a shorter document?",
+        "After seeking to the beginning and writing the new JSON, truncate removes leftover bytes past the current position."
+      ],
+      [
+        "Which PostgreSQL connection pool does TinyDB use by default?",
+        "No default PostgreSQL pool. TinyDB defaults to JSONStorage."
+      ]
+    ]
+  },
+  "jshttp/cookie": {
+    "sha": "a437ef03993af559900010f62c294647589c29db",
+    "cases": [
+      [
+        "What is this library for? Give one example of reading cookies.",
+        "HTTP cookie parsing and serialization. For example cookie.parseCookie(\"foo=bar\") reads the request cookie."
+      ],
+      [
+        "Where is the parse function defined?",
+        "The current API uses parseCookie at src/index.ts line 112. There is no exact parse export."
+      ],
+      [
+        "When a cookie header repeats a name, which value wins?",
+        "The first decoded value wins by default. A decoder returning undefined allows another occurrence to be tried."
+      ],
+      [
+        "Which command runs the tests in package.json?",
+        "The test script runs ts-scripts test && npm run size."
+      ],
+      [
+        "How do I configure the built-in OAuth login endpoint?",
+        "The library offers cookie handling and no built-in OAuth endpoint."
+      ]
+    ]
+  }
+}

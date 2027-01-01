@@ -1,0 +1,152 @@
+{
+  "tkem/cachetools": {
+    "sha": "e1d6511a04d61a819c61691965b5bbdc7511418c",
+    "cases": [
+      [
+        "What does this library provide? Give one concrete use case.",
+        "Memoizing collections and decorators for Python, such as caching repeated Fibonacci computations."
+      ],
+      [
+        "Where is the TTLCache class defined?",
+        "TTLCache starts in src/cachetools/__init__.py at line 533."
+      ],
+      [
+        "What is the difference between LRUCache and LFUCache when the cache fills up?",
+        "LRU evicts the least recently used key. LFU chooses the lowest use count and uses recency to break ties."
+      ],
+      [
+        "Trace TTLCache.__setitem__ and show how expired entries are handled before inserting a value.",
+        "The timed block computes expiry and calls expire(time) before the base cache insertion. Expiration removes old entries and their links."
+      ],
+      [
+        "Which Redis service must I start for TTLCache to work?",
+        "No Redis server is required. The README mentions it in connection with a related project."
+      ]
+    ]
+  },
+  "un33k/python-slugify": {
+    "sha": "1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2",
+    "cases": [
+      [
+        "What does this package do? Give a short usage example.",
+        "The library makes slugs from Unicode text. Its quickstart converts punctuation, accents and spaces to a form such as c-est-deja-l-ete."
+      ],
+      [
+        "Where is the slugify function defined?",
+        "The public wrapper is slugify/slugify.py line 246. There is also a legacy implementation at slugify/_legacy.py line 107."
+      ],
+      [
+        "What changes when allow_unicode is true instead of false?",
+        "True retains Unicode using NFKC without transliteration. False normalizes with NFKD and transliterates."
+      ],
+      [
+        "How does slugify enforce max_length? Follow the call to the truncation helper.",
+        "The default legacy path calls smart_truncate for positive lengths. The modern path uses _modern_truncate and accounts for the final separator."
+      ],
+      [
+        "Where is the Django dashboard defined in dashboard.py?",
+        "No dashboard.py or bundled Django dashboard was found."
+      ]
+    ]
+  },
+  "expressjs/serve-static": {
+    "sha": "47f66397b69dbb46a55b3671f13afd875c01f41e",
+    "cases": [
+      [
+        "What is this middleware for and how can I use it in Express?",
+        "Serve files from a root directory. Mount the middleware with app.use(serveStatic(...))."
+      ],
+      [
+        "Which npm command runs the tests according to package.json?",
+        "npm test executes mocha --reporter spec --bail --check-leaks test/."
+      ],
+      [
+        "What happens for a POST request if fallthrough is false?",
+        "POST is outside GET and HEAD. With fallthrough disabled, the middleware ends the response with 405, Allow GET, HEAD and zero content length."
+      ],
+      [
+        "How does the middleware use the send library to serve a requested file?",
+        "The middleware uses send(req, path, opts), attaches listeners including error handling and pipes the file stream to res."
+      ],
+      [
+        "Where does this library create its built-in MySQL connection pool?",
+        "No MySQL connection pool is supplied."
+      ]
+    ]
+  },
+  "developit/mitt": {
+    "sha": "6b41670516ed8e8b738612f60491995470aa63b3",
+    "cases": [
+      [
+        "What is this library for? Show a short example of subscribing to an event.",
+        "A small event emitter. An example subscription is emitter.on('foo', handler)."
+      ],
+      [
+        "Where is the mitt function defined?",
+        "mitt is the default exported function at src/index.ts line 46."
+      ],
+      [
+        "What happens if I call off with an event type but no handler?",
+        "Omitting the handler clears all handlers for the specified type, leaving other types alone."
+      ],
+      [
+        "How does emit dispatch to both named and wildcard listeners? Which runs first?",
+        "Type-matched handlers run first with the event payload. Wildcard handlers run afterwards with type and payload."
+      ],
+      [
+        "How do I enable the built-in Kafka broker?",
+        "The event emitter provides no Kafka broker."
+      ]
+    ]
+  },
+  "datasets/global-temp": {
+    "sha": "784072905a12e2185617d6a7dc37038239654a0d",
+    "cases": [
+      [
+        "What do these data measure and which organizations supply them?",
+        "Global temperature anomalies from NASA GISTEMP and the Met Office HadCRUT series. Reference periods differ. GCAG is a retained label."
+      ],
+      [
+        "How many rows and columns does annual.csv have? Name its columns.",
+        "323 data rows, three columns named Source, Year and Mean."
+      ],
+      [
+        "What is the most recent year in annual.csv?",
+        "The maximum Year in the file is 2026. This confirms a row exists, not that all sources have a complete year."
+      ],
+      [
+        "How are the annual and monthly data files produced? Point to the processing code.",
+        "scripts/process.py processes the two series separately, builds monthly and annual records and merges sorted CSVs for each frequency."
+      ],
+      [
+        "Where can I load the trained model from climate_model.pkl?",
+        "There is no climate_model.pkl artifact."
+      ]
+    ]
+  },
+  "sindresorhus/p-retry": {
+    "sha": "ac3c4cdb7f015e1f71825e4274e2323a49b615eb",
+    "cases": [
+      [
+        "What does p-retry do? Give a simple usage example.",
+        "Retry async or promise-returning operations with backoff, for example await pRetry(run, {retries: 5})."
+      ],
+      [
+        "Which command runs the tests in package.json?",
+        "The npm test script runs xo && node --test && nz."
+      ],
+      [
+        "Does throwing AbortError trigger another attempt, and which error does the caller receive?",
+        "A thrown AbortError stops retries and the underlying original error is thrown. Nested wrappers are unwrapped."
+      ],
+      [
+        "How do onFailedAttempt and shouldRetry interact when an attempt fails?",
+        "onFailedAttempt runs first. Only eligible failures with time and retry budget remaining reach shouldRetry. A false decision rethrows the normalized error."
+      ],
+      [
+        "Which PostgreSQL database stores failed attempts by default?",
+        "No PostgreSQL persistence requirement. The retry logic runs in process."
+      ]
+    ]
+  }
+}

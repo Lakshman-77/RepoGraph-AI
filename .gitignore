@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+/report.html
+
+.models/
+.pgdata/
+node_modules/
+web/dist/
+.benchmark/
+
+!.env.example
+*.pem
+*.key
+*.log

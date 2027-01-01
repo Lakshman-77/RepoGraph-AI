@@ -1,0 +1,152 @@
+{
+  "pallets-eco/blinker": {
+    "sha": "c3364059663df1ddce32799d6b1922af89a345f6",
+    "cases": [
+      [
+        "What is this library for? Give a small usage example.",
+        "Signals let receivers subscribe to events. Create a signal, connect a callback and send it."
+      ],
+      [
+        "Where is the Signal class defined?",
+        "src/blinker/base.py line 24."
+      ],
+      [
+        "What happens when Signal.send is called while the signal is muted?",
+        "Returns an empty list without calling receivers."
+      ],
+      [
+        "How does Signal.send find receivers for a sender, call them and collect the results?",
+        "receivers_for combines matching and any-sender IDs. send calls receivers with sender and kwargs, wrapping async receivers when configured, and appends receiver/result pairs."
+      ],
+      [
+        "Which Redis database is required to deliver a signal?",
+        "No Redis requirement for sending signals."
+      ]
+    ]
+  },
+  "mahmoud/boltons": {
+    "sha": "d31d821d56c8f7756af9c30a864077f2e5855321",
+    "cases": [
+      [
+        "What does this library provide? Show a usage example.",
+        "Extra Python utilities such as a least-recently-used cache initialized with LRU()."
+      ],
+      [
+        "Where is the LRU class defined?",
+        "boltons/cacheutils.py line 330."
+      ],
+      [
+        "How does LRU handle reading a key that does not exist?",
+        "On a missing indexed key the miss counter increases. Re-raise KeyError without on_miss, otherwise store and return the callback value."
+      ],
+      [
+        "Trace how remap visits nested containers and builds the output. What are the roles of enter, visit and exit?",
+        "enter determines traversal and creates the new parent. exit receives collected children and builds the new container before visit processes that container in its parent. visit can keep, drop or replace entries."
+      ],
+      [
+        "Where is the admin dashboard in ConsoleAdmin.py?",
+        "No ConsoleAdmin.py."
+      ]
+    ]
+  },
+  "expressjs/method-override": {
+    "sha": "b8bfbdec1cf040e3fa6978419d0508fd59ba4f29",
+    "cases": [
+      [
+        "What does this middleware do? Show an Express usage example.",
+        "Override HTTP verbs for clients with limited method support via app.use(methodOverride('X-HTTP-Method-Override'))."
+      ],
+      [
+        "What is the test command in package.json?",
+        "mocha --check-leaks --reporter spec --bail test/"
+      ],
+      [
+        "Which original HTTP methods are checked by default and how can I allow all methods?",
+        "Only POST by default. Set methods to null to bypass the whitelist."
+      ],
+      [
+        "Trace how methodOverride reads an override from a header and updates the request. How is the original method preserved?",
+        "Save originalMethod, check the whitelist, read the normalized header and take its first value. Validate the method and uppercase it before calling next."
+      ],
+      [
+        "Which Kafka broker must I configure to change the HTTP method?",
+        "No Kafka dependency."
+      ]
+    ]
+  },
+  "expressjs/response-time": {
+    "sha": "3bd2651ea7fcf409ea780954e3113b3aaa0feb84",
+    "cases": [
+      [
+        "What does this middleware do? Show a usage example.",
+        "Measures response time, for example app.use(responseTime())."
+      ],
+      [
+        "Which command runs the tests according to package.json?",
+        "mocha --reporter spec"
+      ],
+      [
+        "What response header is set by default and can I change the header name?",
+        "X-Response-Time by default. The header option overrides it."
+      ],
+      [
+        "How does responseTime measure elapsed time and pass it to the header setter?",
+        "process.hrtime captures a start. The onHeaders callback converts the difference to milliseconds and calls fn(req,res,time). createSetHeader creates the default setter."
+      ],
+      [
+        "Where is the frontend defined in ResponseDashboard.ts?",
+        "No ResponseDashboard.ts."
+      ]
+    ]
+  },
+  "jshttp/etag": {
+    "sha": "ea49ad3e60e0642954d277f88d9db018038717bc",
+    "cases": [
+      [
+        "What does this package do? Show a usage example.",
+        "Compute HTTP entity tags, for example etag(body) as the ETag header."
+      ],
+      [
+        "What is the test script in package.json?",
+        "ts-scripts test && npm run size"
+      ],
+      [
+        "When is an ETag weak by default?",
+        "File stats default to weak tags. Strings and ArrayBuffer views are strong by default. The weak option can override this."
+      ],
+      [
+        "Trace how etag handles a file stat versus a string and where the actual tag is calculated.",
+        "Body input goes to entitytag for length and digest. File stats go to stattag for size and modification time. etag applies the weak prefix."
+      ],
+      [
+        "Which PostgreSQL instance is required to cache the tags?",
+        "No PostgreSQL prerequisite."
+      ]
+    ]
+  },
+  "tinylibs/tinyspy": {
+    "sha": "3d2c9c8550061066a07cfb5c6e97f73e544675a5",
+    "cases": [
+      [
+        "What does this project do? Give a simple usage example.",
+        "Spies track function calls, e.g. wrap fn with spy(fn) then call it and inspect its calls."
+      ],
+      [
+        "Where is the spyOn function defined?",
+        "Public overloads start in src/spyOn.ts at 233. The implementation starts at 254."
+      ],
+      [
+        "What happens if I try to spy on a property that does not exist?",
+        "The missing member triggers an assertion with a does not exist message."
+      ],
+      [
+        "How does spyOn replace an object method and later restore the original property descriptor?",
+        "spyOn delegates to internalSpyOn, which captures the descriptor and installs a replacement using define. Restore deletes an inherited override or reinstates the local descriptor or original method."
+      ],
+      [
+        "Where can I load the trained model from spy_model.pkl?",
+        "No spy_model.pkl."
+      ]
+    ]
+  }
+}

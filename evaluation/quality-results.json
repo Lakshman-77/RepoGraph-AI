@@ -1,0 +1,1258 @@
+{
+  "repeats": 2,
+  "model": "Qwen2.5-3B-Instruct Q4_K_M",
+  "runs": [
+    {
+      "group": "framework",
+      "query": "Who renders Header?",
+      "repository": "gothinkster/react-redux-realworld-example-app",
+      "commit": "ee72eba4056392c95a27bc48d385d3f54ba38a18",
+      "answer": "js.src.components.App.App.render renders js.src.components.Header.Header. [1]\njs.src.components.App.App.render renders js.src.components.Header.Header. [2]",
+      "citations": [
+        "https://github.com/gothinkster/react-redux-realworld-example-app/blob/ee72eba4056392c95a27bc48d385d3f54ba38a18/src/components/App.js#L55-L55",
+        "https://github.com/gothinkster/react-redux-realworld-example-app/blob/ee72eba4056392c95a27bc48d385d3f54ba38a18/src/components/App.js#L74-L74"
+      ],
+      "checks": [
+        {
+          "pattern": "App.render renders .*Header",
+          "file": "src/components/App.js",
+          "line": 55,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "App.render renders .*Header",
+          "file": "src/components/App.js",
+          "line": 74,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 2,
+      "invalid": 0,
+      "strategy": "framework",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "framework",
+      "query": "Who handles POST /todo/api/v1.0/tasks?",
+      "repository": "miguelgrinberg/REST-tutorial",
+      "commit": "eefcd127cf41d90f05919f0fd6f6ce20b48eb561",
+      "answer": "Flask registers POST /todo/api/v1.0/tasks with rest-server.create_task. [1]",
+      "citations": [
+        "https://github.com/miguelgrinberg/REST-tutorial/blob/eefcd127cf41d90f05919f0fd6f6ce20b48eb561/rest-server.py#L75-L75"
+      ],
+      "checks": [
+        {
+          "pattern": "Flask registers POST .*create_task",
+          "file": "rest-server.py",
+          "line": 75,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "framework",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "framework",
+      "query": "Who handles GET /todo/api/v1.0/tasks/42?",
+      "repository": "miguelgrinberg/REST-tutorial",
+      "commit": "eefcd127cf41d90f05919f0fd6f6ce20b48eb561",
+      "answer": "Flask registers GET /todo/api/v1.0/tasks/<int:task_id> with rest-server.get_task. [1]",
+      "citations": [
+        "https://github.com/miguelgrinberg/REST-tutorial/blob/eefcd127cf41d90f05919f0fd6f6ce20b48eb561/rest-server.py#L66-L66"
+      ],
+      "checks": [
+        {
+          "pattern": "Flask registers GET .*get_task",
+          "file": "rest-server.py",
+          "line": 66,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "framework",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "generated",
+      "query": "Explain is_ipv4_address. What happens on OSError?",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "The function is_ipv4_address attempts to convert the string string_ip to an IPv4 address using socket.inet_aton. If an OSError occurs during this conversion, the exception handler catches it and returns False. [1]\nThe argument string_ip is passed directly to socket.inet_aton without any preparation. [1]\nIf the conversion is successful, the function returns True. [1]",
+      "citations": [
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/utils.py#L752-L760",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/utils.py#L839-L839",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/tests/test_utils.py#L291-L291"
+      ],
+      "checks": [
+        {
+          "pattern": "inet_aton",
+          "file": "src/requests/utils.py",
+          "line": 757,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "(OSError.*false|false.*OSError)",
+          "file": "src/requests/utils.py",
+          "line": 759,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 31.84
+    },
+    {
+      "group": "generated",
+      "query": "Explain is_ipv4_address. What happens on OSError?",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "The function is_ipv4_address attempts to convert the string string_ip to an IPv4 address using socket.inet_aton. If an OSError occurs during this conversion, the exception handler catches it and returns False. [1]\nThe argument string_ip is passed directly to socket.inet_aton without any preparation. [1]\nIf the conversion is successful, the function returns True. [1]",
+      "citations": [
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/utils.py#L752-L760",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/utils.py#L839-L839",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/tests/test_utils.py#L291-L291"
+      ],
+      "checks": [
+        {
+          "pattern": "inet_aton",
+          "file": "src/requests/utils.py",
+          "line": 757,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "(OSError.*false|false.*OSError)",
+          "file": "src/requests/utils.py",
+          "line": 759,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 25.58
+    },
+    {
+      "group": "generated",
+      "query": "Explain prepend_scheme_if_needed. What happens to an existing scheme?",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "Existing schemes are not replaced. [1]\nIt adds a new scheme if provided and not already present. [1]\nIt does not modify the URL's path or query if a new scheme is added. [1]",
+      "citations": [
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/utils.py#L1040-L1059",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/adapters.py#L538-L538",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/adapters.py#L493-L493"
+      ],
+      "checks": [
+        {
+          "pattern": "scheme",
+          "file": "src/requests/utils.py",
+          "line": 1041,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "(preserv|unchanged|not replaced|retain|keep|does not replace|already (?:has|present))",
+          "file": "src/requests/utils.py",
+          "line": 1042,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 10.35
+    },
+    {
+      "group": "generated",
+      "query": "Explain prepend_scheme_if_needed. What happens to an existing scheme?",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "Existing schemes are not replaced; they are appended to the URL. [1]\nThe function parses the URL and checks for an existing scheme. [1]\nIf no scheme is present, it appends the new scheme to the URL. [1]",
+      "citations": [
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/utils.py#L1040-L1059",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/adapters.py#L538-L538",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/adapters.py#L493-L493"
+      ],
+      "checks": [
+        {
+          "pattern": "scheme",
+          "file": "src/requests/utils.py",
+          "line": 1041,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "(preserv|unchanged|not replaced|retain|keep|does not replace|already (?:has|present))",
+          "file": "src/requests/utils.py",
+          "line": 1042,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 3.78
+    },
+    {
+      "group": "graph",
+      "query": "Trace from requests.api.get to Session.send",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "Shortest resolved path \u00b7 3 hops. This is a static path, so branches may change what executes.\nrequests.api.get calls requests.api.request at line 87. [1]\nrequests.api.request calls requests.sessions.Session.request at line 71. [2]\nrequests.sessions.Session.request calls requests.sessions.Session.send at line 651. [3]",
+      "citations": [
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/api.py#L87-L87",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/api.py#L71-L71",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/sessions.py#L651-L651"
+      ],
+      "checks": [
+        {
+          "pattern": "get calls requests.api.request",
+          "file": "src/requests/api.py",
+          "line": 87,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "request calls requests.sessions.Session.request",
+          "file": "src/requests/api.py",
+          "line": 71,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "request calls requests.sessions.Session.send",
+          "file": "src/requests/sessions.py",
+          "line": 651,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 3,
+      "invalid": 0,
+      "strategy": "symbol",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "clarify",
+      "query": "Explain get",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "Several symbols match. Choose a fully qualified name below.\nrequests.api.get [1]\nrequests.cookies.RequestsCookieJar.get [2]\nrequests.sessions.Session.get [3]\nrequests.structures.LookupDict.get [4]",
+      "citations": [
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/api.py#L74-L85",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/cookies.py#L211-L222",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/sessions.py#L655-L666",
+        "https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/structures.py#L129-L130"
+      ],
+      "checks": [
+        {
+          "pattern": "requests.api.get",
+          "file": "src/requests/api.py",
+          "line": 74,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "Session.get",
+          "file": "src/requests/sessions.py",
+          "line": 655,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 4,
+      "invalid": 0,
+      "strategy": "clarify",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "abstain",
+      "query": "Where is Session.teleport defined?",
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "answer": "I couldn't find enough evidence in the indexed files. Try a filename, symbol, or feature name.",
+      "citations": [],
+      "checks": [],
+      "valid": 0,
+      "invalid": 0,
+      "strategy": "project",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "generated",
+      "query": "Explain want_bytes. What encoding is used by default?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "The function want_bytes takes a string or bytes and encodes it to bytes using the specified encoding and error handling. [1]\nThe default encoding is 'utf-8' and the default error handling is 'strict'. [1]\nFor example, want_bytes('hello', encoding='utf-8') returns the bytes equivalent of 'hello'. [1]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L11-L17",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L32-L32",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L24-L24"
+      ],
+      "checks": [
+        {
+          "pattern": "utf.?8",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 12,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "encod.*str|str.*encod",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 15,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 6.46
+    },
+    {
+      "group": "generated",
+      "query": "Explain want_bytes. What encoding is used by default?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "The function want_bytes takes a string or bytes and encodes it into bytes using the specified encoding. [1]\nThe default encoding is UTF-8. [1]\nIf the input is a string, it is encoded into bytes using the specified encoding and error handling. [1]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L11-L17",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L32-L32",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L24-L24"
+      ],
+      "checks": [
+        {
+          "pattern": "utf.?8",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 12,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "encod.*str|str.*encod",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 15,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 4.0
+    },
+    {
+      "group": "generated",
+      "query": "Explain base64_encode. What happens to padding?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "The function takes a string or bytes and returns base64-encoded bytes, removing trailing '=' padding. [1]\nThe input is converted to bytes if it's a string. [1]\nThe base64 encoding is performed using urlsafe_b64encode. [1]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L20-L25",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L24-L24",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L220-L220",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L48-L48"
+      ],
+      "checks": [
+        {
+          "pattern": "url.?safe",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 25,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "(strip|remov|trim).*?(padding|=)",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 25,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 5.82
+    },
+    {
+      "group": "generated",
+      "query": "Explain base64_encode. What happens to padding?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "The function base64_encode takes a string or bytes and returns base64-encoded bytes, removing padding. [1]\nThe input is converted to bytes using want_bytes. [1]\nThe base64 encoding is performed using base64.urlsafe_b64encode. [1]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L20-L25",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L24-L24",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L220-L220",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L48-L48"
+      ],
+      "checks": [
+        {
+          "pattern": "url.?safe",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 25,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "(strip|remov|trim).*?(padding|=)",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 25,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 4.23
+    },
+    {
+      "group": "generated",
+      "query": "Explain base64_decode. What happens on invalid input?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "The function base64_decode takes a string or bytes as input, converts it to bytes if it's a string, appends padding if necessary, and then attempts to decode it using base64.urlsafe_b64decode. If this decoding fails due to a TypeError or ValueError, the function raises a BadData exception. [1]\nTo prepare the input, the function want_bytes is called with the input string, specifying ASCII encoding and ignoring errors. This ensures the input is treated as bytes, even if it contains non-ASCII characters. [1]\nIf the input is valid, the function returns the decoded bytes. If it's not, the exception is caught and re-raised as a BadData exception. [1]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L28-L38",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L32-L32",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L38-L38",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L230-L230",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L113-L113"
+      ],
+      "checks": [
+        {
+          "pattern": "BadData",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 38,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "padding|multiple of (?:four|4)",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 33,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 10.81
+    },
+    {
+      "group": "generated",
+      "query": "Explain base64_decode. What happens on invalid input?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "The function base64_decode first ensures that the input string is in bytes format, using want_bytes with ASCII encoding and ignoring errors. It then appends padding to make the length of the string a multiple of 4. If an exception of type TypeError or ValueError is raised during the base64.urlsafe_b64decode call, the function raises a BadData. [1]\nThe input preparation involves converting the input to bytes and ensuring it is URL-safe by padding with b\"=\" characters. This padding is added until the length of the string is a multiple of 4. [1]\nIf the input is not valid base64 data, the base64.urlsafe_b64decode function will raise a TypeError or ValueError. In this case, the exception is caught and a BadData exception is raised, indicating the input is invalid. [1]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L28-L38",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L32-L32",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L38-L38",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L230-L230",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/timed.py#L113-L113"
+      ],
+      "checks": [
+        {
+          "pattern": "BadData",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 38,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "padding|multiple of (?:four|4)",
+          "file": "src/itsdangerous/encoding.py",
+          "line": 33,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 9.18
+    },
+    {
+      "group": "graph",
+      "query": "What does Serializer.loads call?",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "Method itsdangerous.serializer.Serializer.loads is defined in src/itsdangerous/serializer.py at line 328. [1]\nFound 3 statically resolved call sites. Dynamic calls may be missing.\nitsdangerous.serializer.Serializer.loads calls itsdangerous.encoding.want_bytes at line 334. [2]\nitsdangerous.serializer.Serializer.loads calls itsdangerous.serializer.Serializer.iter_unsigners at line 337. [3]\nitsdangerous.serializer.Serializer.loads calls itsdangerous.serializer.Serializer.load_payload at line 339. [4]",
+      "citations": [
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L328-L339",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L334-L334",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L337-L337",
+        "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L339-L339"
+      ],
+      "checks": [
+        {
+          "pattern": "calls .*iter_unsigners",
+          "file": "src/itsdangerous/serializer.py",
+          "line": 337,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "calls .*load_payload",
+          "file": "src/itsdangerous/serializer.py",
+          "line": 339,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 4,
+      "invalid": 0,
+      "strategy": "symbol",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "abstain",
+      "query": "Trace from Serializer.loads to UnknownClass.missing",
+      "repository": "pallets/itsdangerous",
+      "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "answer": "I couldn't find enough evidence in the indexed files. Try a filename, symbol, or feature name.",
+      "citations": [],
+      "checks": [],
+      "valid": 0,
+      "invalid": 0,
+      "strategy": "project",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "generated",
+      "query": "Explain validateConcurrency. What inputs are accepted?",
+      "repository": "sindresorhus/p-limit",
+      "commit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "answer": "The function validateConcurrency accepts a single argument concurrency. [1]\nIt expects concurrency to be a positive integer or Number.POSITIVE_INFINITY. [1]\nIf concurrency is not a number or is less than or equal to zero, a TypeError is thrown. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L144-L148",
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L10-L10"
+      ],
+      "checks": [
+        {
+          "pattern": "positive integer|integer.*greater than (?:zero|0)|integer.*> 0",
+          "file": "index.js",
+          "line": 145,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "infinity",
+          "file": "index.js",
+          "line": 145,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "TypeError",
+          "file": "index.js",
+          "line": 146,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 9.6
+    },
+    {
+      "group": "generated",
+      "query": "Explain validateConcurrency. What inputs are accepted?",
+      "repository": "sindresorhus/p-limit",
+      "commit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "answer": "The function validateConcurrency accepts a single argument concurrency. [1]\nIt expects concurrency to be a positive integer or Number.POSITIVE_INFINITY. [1]\nIf concurrency is not a number or is less than or equal to zero, it throws a TypeError. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L144-L148",
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L10-L10"
+      ],
+      "checks": [
+        {
+          "pattern": "positive integer|integer.*greater than (?:zero|0)|integer.*> 0",
+          "file": "index.js",
+          "line": 145,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "infinity",
+          "file": "index.js",
+          "line": 145,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "TypeError",
+          "file": "index.js",
+          "line": 146,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 5.02
+    },
+    {
+      "group": "generated",
+      "query": "Explain limitFunction. How is clearQueue exposed?",
+      "repository": "sindresorhus/p-limit",
+      "commit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "answer": "In the limitFunction function, Object.defineProperty is used to attach the clearQueue method to the limitedFunction. The limitedFunction is defined as a function that wraps function_ with a limit function, and the return value is limitedFunction. The clearQueue method is exposed as a property of limitedFunction. [1]\nThe exact transformation or mechanism involves wrapping the original function function_ with a limit function using pLimit(options), and then defining limitedFunction as a function that calls function_ with the same arguments. The clearQueue method is then attached to limitedFunction as a property. [1]\nThe normal result is that limitedFunction is returned, and it has the clearQueue method exposed as a property. Edge cases include situations where function_ throws an error or pLimit fails, which are not directly addressed in the provided code snippet. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L133-L142",
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L134-L134"
+      ],
+      "checks": [
+        {
+          "pattern": "clearQueue",
+          "file": "index.js",
+          "line": 138,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "limitedFunction|wrapper|wrapped function",
+          "file": "index.js",
+          "line": 141,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 22.29
+    },
+    {
+      "group": "generated",
+      "query": "Explain limitFunction. How is clearQueue exposed?",
+      "repository": "sindresorhus/p-limit",
+      "commit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "answer": "In the limitFunction function, Object.defineProperty is used to attach the clearQueue method to the limitedFunction. The limitedFunction is defined as a function that wraps function_ with a limit function, and the return value is limitedFunction. The clearQueue method is exposed as a property of limitedFunction. [1]\nThe exact transformation or mechanism involves wrapping the original function function_ with a limit function using pLimit(options), and then defining limitedFunction as a function that calls function_ with the same arguments. The clearQueue method is then attached to limitedFunction as a property. [1]\nThe normal result is that limitedFunction is returned, and it has the clearQueue method exposed as a property. Edge cases include situations where function_ throws an error or pLimit fails, which are not directly addressed in the provided code snippet. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L133-L142",
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L134-L134"
+      ],
+      "checks": [
+        {
+          "pattern": "clearQueue",
+          "file": "index.js",
+          "line": 138,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "limitedFunction|wrapper|wrapped function",
+          "file": "index.js",
+          "line": 141,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 23.66
+    },
+    {
+      "group": "graph",
+      "query": "Trace from limitFunction to validateConcurrency",
+      "repository": "sindresorhus/p-limit",
+      "commit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "answer": "Shortest resolved path \u00b7 2 hops. This is a static path, so branches may change what executes.\njs.index.limitFunction calls js.index.pLimit at line 134. [1]\njs.index.pLimit calls js.index.validateConcurrency at line 10. [2]",
+      "citations": [
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L134-L134",
+        "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/index.js#L10-L10"
+      ],
+      "checks": [
+        {
+          "pattern": "limitFunction calls .*pLimit",
+          "file": "index.js",
+          "line": 134,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "pLimit calls .*validateConcurrency",
+          "file": "index.js",
+          "line": 10,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 2,
+      "invalid": 0,
+      "strategy": "symbol",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "abstain",
+      "query": "Explain Queue.flushEverything",
+      "repository": "sindresorhus/p-limit",
+      "commit": "a8a6fbec4e0e866d6d779b10889bb4f5567e70eb",
+      "answer": "I couldn't find enough evidence in the indexed files. Try a filename, symbol, or feature name.",
+      "citations": [],
+      "checks": [],
+      "valid": 0,
+      "invalid": 0,
+      "strategy": "project",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "generated",
+      "query": "Explain js.index.random. How are negative sizes handled?",
+      "repository": "ai/nanoid",
+      "commit": "194748e3074ecf4252bde95afabf28141b83aade",
+      "answer": "The random function generates a buffer of specified size with random bytes. [1]\nNegative sizes throw a RangeError. [1]\nThe function uses Buffer.allocUnsafe to allocate memory for the buffer. [1]",
+      "citations": [
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L15-L24",
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L22-L22"
+      ],
+      "checks": [
+        {
+          "pattern": "RangeError",
+          "file": "index.js",
+          "line": 18,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "allocUnsafe|buffer",
+          "file": "index.js",
+          "line": 21,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 14.91
+    },
+    {
+      "group": "generated",
+      "query": "Explain js.index.random. How are negative sizes handled?",
+      "repository": "ai/nanoid",
+      "commit": "194748e3074ecf4252bde95afabf28141b83aade",
+      "answer": "The random function generates a buffer of specified size with random bytes. [1]\nNegative sizes throw a RangeError. [1]\nThe function uses Buffer.allocUnsafe to allocate memory for the buffer. [1]",
+      "citations": [
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L15-L24",
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L22-L22"
+      ],
+      "checks": [
+        {
+          "pattern": "RangeError",
+          "file": "index.js",
+          "line": 18,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "allocUnsafe|buffer",
+          "file": "index.js",
+          "line": 21,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 12.91
+    },
+    {
+      "group": "generated",
+      "query": "Explain js.index.fillRandom. How does it fill the buffer?",
+      "repository": "ai/nanoid",
+      "commit": "194748e3074ecf4252bde95afabf28141b83aade",
+      "answer": "The function fillRandom fills a buffer with random values using crypto.getRandomValues. [1]\nIt iterates over the buffer in steps of GET_RANDOM_LIMIT and fills each step with random values. [1]\nThe exact number of random values to fill in each step is determined by GET_RANDOM_LIMIT. [1]",
+      "citations": [
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L9-L13",
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L22-L22"
+      ],
+      "checks": [
+        {
+          "pattern": "getRandomValues",
+          "file": "index.js",
+          "line": 11,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "chunks|subarray|segments|batches|steps of GET_RANDOM_LIMIT",
+          "file": "index.js",
+          "line": 11,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 12.6
+    },
+    {
+      "group": "generated",
+      "query": "Explain js.index.fillRandom. How does it fill the buffer?",
+      "repository": "ai/nanoid",
+      "commit": "194748e3074ecf4252bde95afabf28141b83aade",
+      "answer": "The function fillRandom fills a buffer with random values using crypto.getRandomValues. [1]\nIt iterates over the buffer in steps of GET_RANDOM_LIMIT and fills each step with random values. [1]\nThe exact number of random values to fill in each step is determined by GET_RANDOM_LIMIT. [1]",
+      "citations": [
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L9-L13",
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L22-L22"
+      ],
+      "checks": [
+        {
+          "pattern": "getRandomValues",
+          "file": "index.js",
+          "line": 11,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "chunks|subarray|segments|batches|steps of GET_RANDOM_LIMIT",
+          "file": "index.js",
+          "line": 11,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 13.21
+    },
+    {
+      "group": "graph",
+      "query": "What does js.index.random call?",
+      "repository": "ai/nanoid",
+      "commit": "194748e3074ecf4252bde95afabf28141b83aade",
+      "answer": "Function js.index.random is defined in index.js at line 15. [1]\nFound 1 statically resolved call site. Dynamic calls may be missing.\njs.index.random calls js.index.fillRandom at line 22. [2]",
+      "citations": [
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L15-L24",
+        "https://github.com/ai/nanoid/blob/194748e3074ecf4252bde95afabf28141b83aade/index.js#L22-L22"
+      ],
+      "checks": [
+        {
+          "pattern": "calls .*fillRandom",
+          "file": "index.js",
+          "line": 22,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 2,
+      "invalid": 0,
+      "strategy": "symbol",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "generated",
+      "query": "Explain getCurrentTime",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "The getCurrentTime function returns the current time in milliseconds. [1]\nIt first checks if performance.now() is available, which is a performance timing API. [1]\nIf not, it falls back to Date.now(), which is a standard JavaScript method for getting the current time. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L66-L66",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L615-L615"
+      ],
+      "checks": [
+        {
+          "pattern": "performance.*now",
+          "file": "source/core/Ky.ts",
+          "line": 66,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "Date.now",
+          "file": "source/core/Ky.ts",
+          "line": 66,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 4.81
+    },
+    {
+      "group": "generated",
+      "query": "Explain getCurrentTime",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "The getCurrentTime function returns the current time in milliseconds. [1]\nIt first checks for the performance.now() method, which is a high-resolution timer. [1]\nIf not available, it falls back to Date.now(), which is a standard JavaScript method. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L66-L66",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L615-L615"
+      ],
+      "checks": [
+        {
+          "pattern": "performance.*now",
+          "file": "source/core/Ky.ts",
+          "line": 66,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "Date.now",
+          "file": "source/core/Ky.ts",
+          "line": 66,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 4.78
+    },
+    {
+      "group": "generated",
+      "query": "Explain createTextDecoder. How is an invalid charset handled?",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "The createTextDecoder function takes a contentType string and returns a TextDecoder instance based on the charset found in the content type. [1]\nIf a charset is found, it attempts to create a TextDecoder with that charset. If the charset is invalid, a catch block is used to handle the error gracefully. [1]\nIf no charset is found or an invalid charset is provided, a default TextDecoder is created. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L129-L139",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L185-L185"
+      ],
+      "checks": [
+        {
+          "pattern": "charset",
+          "file": "source/core/Ky.ts",
+          "line": 134,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "default|without (?:an? )?(?:argument|charset)|no arguments",
+          "file": "source/core/Ky.ts",
+          "line": 138,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 8.2
+    },
+    {
+      "group": "generated",
+      "query": "Explain createTextDecoder. How is an invalid charset handled?",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "The createTextDecoder function takes a contentType string and returns a TextDecoder instance based on the charset found in the content type. [1]\nIf a charset is found, it attempts to create a TextDecoder with that charset. If the charset is invalid, it catches the error and returns a default TextDecoder. [1]\nAn invalid charset is handled by catching any errors that occur during the creation of the TextDecoder. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L129-L139",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L185-L185"
+      ],
+      "checks": [
+        {
+          "pattern": "charset",
+          "file": "source/core/Ky.ts",
+          "line": 134,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "default|without (?:an? )?(?:argument|charset)|no arguments",
+          "file": "source/core/Ky.ts",
+          "line": 138,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 6.23
+    },
+    {
+      "group": "generated",
+      "query": "Explain validateTimeoutOption. Which errors can it throw?",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "The function validates a timeout option, throwing a TypeError or RangeError if invalid. [1]\nIt checks if the value is false and returns early. [1]\nIf the value is not a non-negative number, it throws a TypeError. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L230-L243",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L235-L235",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L529-L529",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L530-L530"
+      ],
+      "checks": [
+        {
+          "pattern": "false.*(?:return|allow|skip|valid|accept|bypass)|(?:return|allow|skip|valid|accept|bypass).*false",
+          "file": "source/core/Ky.ts",
+          "line": 231,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "TypeError",
+          "file": "source/core/Ky.ts",
+          "line": 236,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "RangeError",
+          "file": "source/core/Ky.ts",
+          "line": 241,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 7.5
+    },
+    {
+      "group": "generated",
+      "query": "Explain validateTimeoutOption. Which errors can it throw?",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "The function validates a timeout option, throwing a TypeError or RangeError if invalid. [1]\nIt checks if the value is false and returns early. [1]\nIf the value is a number, it ensures it's non-negative and within the safe timeout limit. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L230-L243",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L235-L235",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L529-L529",
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L530-L530"
+      ],
+      "checks": [
+        {
+          "pattern": "false.*(?:return|allow|skip|valid|accept|bypass)|(?:return|allow|skip|valid|accept|bypass).*false",
+          "file": "source/core/Ky.ts",
+          "line": 231,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "TypeError",
+          "file": "source/core/Ky.ts",
+          "line": 236,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "RangeError",
+          "file": "source/core/Ky.ts",
+          "line": 241,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 5.16
+    },
+    {
+      "group": "graph",
+      "query": "Where is Ky.constructor defined?",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "Method ts.source.core.Ky.Ky.constructor is defined in source/core/Ky.ts at line 486. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ky/blob/1feef4d0774c3704a5bf1e36f3c9f4e10367b72a/source/core/Ky.ts#L486-L497"
+      ],
+      "checks": [
+        {
+          "pattern": "constructor is defined",
+          "file": "source/core/Ky.ts",
+          "line": 486,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "symbol",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    },
+    {
+      "group": "abstain",
+      "query": "Where is Ky.sendTelegram defined?",
+      "repository": "sindresorhus/ky",
+      "commit": "1feef4d0774c3704a5bf1e36f3c9f4e10367b72a",
+      "answer": "I couldn't find enough evidence in the indexed files. Try a filename, symbol, or feature name.",
+      "citations": [],
+      "checks": [],
+      "valid": 0,
+      "invalid": 0,
+      "strategy": "project",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 0.0
+    }
+  ]
+}

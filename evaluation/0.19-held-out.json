@@ -1,0 +1,152 @@
+{
+  "invl/retry": {
+    "sha": "c3f386aa279b130b37a4a4e91e758c7f02ec898c",
+    "cases": [
+      [
+        "What is this library for? Show a simple usage example.",
+        "Decorate a function with @retry(ZeroDivisionError, tries=3, delay=2) to retry failures."
+      ],
+      [
+        "Where is retry_call defined?",
+        "retry_call is defined in retry/api.py."
+      ],
+      [
+        "What happens when the final retry attempt raises a matching exception?",
+        "The last matching exception is raised again when attempts run out."
+      ],
+      [
+        "Trace how retry_call passes arguments to the target function and returns the result through the retry loop.",
+        "Default the arguments to [] and {}, bind them using partial(f, *args, **kwargs), and return the internal loop’s successful f() result."
+      ],
+      [
+        "What Redis server must I install to store the retry queue?",
+        "The decorator retries locally without requiring Redis."
+      ]
+    ]
+  },
+  "pallets-eco/flask-sqlalchemy": {
+    "sha": "80ac6ef26bd12a6b5472a494d541a7d2442a38a4",
+    "cases": [
+      [
+        "What does this package do? Give a usage example.",
+        "Integrate SQLAlchemy with Flask using db = SQLAlchemy(app, model_class=Base)."
+      ],
+      [
+        "Where is the SQLAlchemy class defined?",
+        "SQLAlchemy is defined in extension.py."
+      ],
+      [
+        "How does SQLAlchemy.init_app handle a second registration on the same Flask app?",
+        "An existing sqlalchemy entry in app.extensions causes RuntimeError."
+      ],
+      [
+        "Trace how SQLAlchemy.create_all selects database binds and invokes the metadata operation for each one.",
+        "__all__ selects every metadata key. Wrap a single string or None in a list, or use the supplied sequence. For each key call metadata.create_all(bind=engine) via getattr."
+      ],
+      [
+        "Where is the web dashboard implemented in BillingDashboard.py?",
+        "No BillingDashboard.py exists in the indexed snapshot."
+      ]
+    ]
+  },
+  "expressjs/serve-index": {
+    "sha": "fc0c0abd890e79c3f16b0ea9cf49551b3ee66ecb",
+    "cases": [
+      [
+        "What does this middleware do? Show an Express usage example.",
+        "Serve a directory listing in Express using app.use with serveIndex and the directory path."
+      ],
+      [
+        "Which command runs the tests in package.json?",
+        "mocha --reporter spec --check-leaks test/"
+      ],
+      [
+        "What happens for a POST request to the middleware?",
+        "POST gets 405 with Allow set to GET, HEAD, OPTIONS, Content-Length 0 and an ended response."
+      ],
+      [
+        "How does serveIndex read a directory and pass the filtered files to the response formatter? Include the callbacks.",
+        "The fs.stat callback starts fs.readdir. Its callback removes hidden entries as configured, applies the optional filter, sorts, negotiates a type with accepts(req) and calls serveIndex[mediaType[type]]."
+      ],
+      [
+        "Which Kafka broker is required to list directory entries?",
+        "Listing the local directory requires no Kafka broker."
+      ]
+    ]
+  },
+  "expressjs/errorhandler": {
+    "sha": "1922d04b78ed575ace5499b3d6f5591f2325f70b",
+    "cases": [
+      [
+        "What does this package do? Give a usage example.",
+        "Development error middleware for Express apps, installed with app.use(errorhandler())."
+      ],
+      [
+        "What test command is defined in package.json?",
+        "mocha --reporter spec --bail --check-leaks test/"
+      ],
+      [
+        "How does the middleware choose the response status code for an error?",
+        "Apply truthy err.statusCode first, then let truthy err.status override it. Set the resulting response status to 500 if below 400."
+      ],
+      [
+        "How does the middleware pass errors to a custom logging callback, and when is that callback invoked?",
+        "Schedule defer(log, err, stringify(err), req, res) asynchronously via setImmediate or nextTick."
+      ],
+      [
+        "Where is the React dashboard in ErrorDashboard.ts?",
+        "No ErrorDashboard.ts appears in this snapshot."
+      ]
+    ]
+  },
+  "tinylibs/tinypool": {
+    "sha": "2ed306417986823e7a7989fd392e9cbfeee1b0c1",
+    "cases": [
+      [
+        "What does this library do? Give a usage example.",
+        "Tinypool is a worker pool derived from Piscina. Create a Tinypool with a worker filename and await pool.run(task)."
+      ],
+      [
+        "Where is the Tinypool class defined?",
+        "Tinypool is defined in src/index.ts."
+      ],
+      [
+        "What happens when a task is submitted with an already aborted signal?",
+        "An already aborted signal rejects with AbortError before queuing."
+      ],
+      [
+        "Trace how Tinypool.run passes a task to the pool and how the result reaches the caller.",
+        "run returns this.#pool.runTask(task, options). The finish callback rejects the promise on error or resolves it with the result."
+      ],
+      [
+        "Which PostgreSQL instance is required to store worker messages?",
+        "Worker communication requires no PostgreSQL instance."
+      ]
+    ]
+  },
+  "sindresorhus/ow": {
+    "sha": "9bbb08f7ccc9c87000808ed1bce567fa2dd681f1",
+    "cases": [
+      [
+        "What does this package do? Show a basic usage example.",
+        "Validate arguments with ow(input, ow.string.minLength(5))."
+      ],
+      [
+        "What is the test script in package.json?",
+        "xo && NODE_OPTIONS='--import=tsx/esm' c8 ava"
+      ],
+      [
+        "What error does the library throw when a value fails validation?",
+        "Ordinary failing ow assertions throw ArgumentError directly after assembling messages."
+      ],
+      [
+        "How does a custom validation callback return a failure and how is its error message propagated to the caller?",
+        "custom catches a thrown failure and supplies its message to is. A failure string becomes part of the collected messages and the assertion throws ArgumentError."
+      ],
+      [
+        "Where do I load the trained model from validation_model.pkl?",
+        "No validation_model.pkl is present."
+      ]
+    ]
+  }
+}

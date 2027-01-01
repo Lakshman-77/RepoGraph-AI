@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoGraph AI · Change impact</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1016;color:#eef3fa;font:15px/1.55 system-ui;margin:auto;max-width:1100px;padding:0 5% 60px}
+header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #29303b;padding:22px 0;margin-bottom:44px}
+header strong{font-size:19px;margin-right:auto}b,label{color:#67e7c7}small,p,summary span{color:#a3b1c6}h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;margin:0}
+label{font: bold 12px monospace;letter-spacing:.1em}select,details{background:#131a24;color:inherit;border:1px solid #303949;border-radius:9px;padding:14px;max-width:100%}
+select{font:16px monospace;width:100%;margin:8px 0 18px}summary,select,button{cursor:pointer}summary{font-family:monospace;overflow-wrap:anywhere}details{margin:9px 0}summary span{float:right}
+pre{overflow:auto;background:#0b0f15;padding:14px;border-radius:6px;font-size:14px}pre span{display:block;width:max-content;min-width:100%}
+.hit{background:#144039;color:#abffeb}h2{font-size:18px;margin:30px 0 12px}button{background:none;color:#9ac5ff;border:none;padding:0;font:14px monospace;text-align:left;overflow-wrap:anywhere}
+.row{padding:14px 0;border-block:1px solid #303949;margin:24px 0;justify-content:space-between}p{margin:4px 0 25px}
+</style>
+<header><strong><b>⌘</b> RepoGraph AI</strong><small id="repo"></small></header>
+<main><h1>Change impact</h1>
+<p>Trace potential callers through Python source. A call path shows where to review a change, not proof of breakage.</p>
+<label for="picker">FUNCTION TO CHANGE</label><select id="picker"></select>
+<section id="result"></section><p id="notes"></p></main>
+<script>
+const [repoName,symbols,edges,initial,warnings]=/*DATA*/;
+const get=id=>document.getElementById(id), picker=get('picker'), result=get('result');
+get('repo').textContent=repoName+'  /  '+Object.keys(symbols).length+' functions  /  '+edges.length+' call sites';
+get('notes').textContent='Static analysis covers module-level functions and simple absolute imports. Dynamic calls and methods may be missing.'+(warnings.length?' Skipped '+warnings.join(', '):'');
+function add(parent,tag,text){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node
+}
+for(const key in symbols) add(picker,'option',key);
+if(initial)picker.value=initial;
+function source(parent,name,line){
+ const s=symbols[name], link=add(parent,'button',s.file+' • L'+line+'  ↗  '+name);
+ link.onclick=()=>{picker.value=name;render();picker.focus()};
+ const pre=add(parent,'pre','');
+ s.code.forEach((code,i)=>{
+ const n=s.line+i;
+ if(n>=line-4 && n<=line+4){
+ const row=add(pre,'span',String(n).padStart(4)+'   '+code);
+ if(n===line)row.className='hit';
+ }
+ })
+}
+function render(){
+ result.replaceChildren();
+ const target=picker.value, queue=[target], paths=new Map([[target,[]]]);
+ const incoming=new Map();
+ for(const [a,b,n] of edges){
+ if(!incoming.has(b)) incoming.set(b,[]);
+ incoming.get(b).push([a,n])
+ }
+ for(const b of queue)for(const [a,n] of incoming.get(b)||[]){
+ if(paths.has(a))continue;
+ paths.set(a,[[a,n],...paths.get(b)]);queue.push(a)
+ }
+ paths.delete(target);
+ const direct=[...paths.values()].filter(p=>p.length===1).length;
+ const stats=add(result,'div','');stats.className='row';
+ for(const item of [direct+' direct callers',paths.size-direct+' indirect callers',new Set([...paths.keys()].map(k=>symbols[k].file)).size+' caller files'])add(stats,'b',item);
+ source(result,target,symbols[target].line);
+ add(result,'h2',paths.size?'Shortest call paths':'No callers resolved');
+ for(const [key,path] of paths){
+ const panel=add(result,'details',''), summary=add(panel,'summary','');
+ add(summary,'span',path.length===1?'Direct':path.length+' hops');
+ summary.append([...path.map(([name])=>name),target].join(' → '));
+ panel.ontoggle=()=>{if(panel.open && panel.children.length===1)for(const [name,n] of path)source(panel,name,n)}
+ }
+}
+picker.onchange=render;render()
+</script></html>

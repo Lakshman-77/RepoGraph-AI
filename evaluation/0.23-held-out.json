@@ -1,0 +1,152 @@
+{
+  "litl/backoff": {
+    "sha": "d82b23c42d7a7e2402903e71e7a7f03014a00076",
+    "cases": [
+      [
+        "What does this project do in plain English?",
+        "Decorators wrap functions so they can be retried with backoff."
+      ],
+      [
+        "Where is exponential waiting implemented?",
+        "expo implements the exponential wait generator, with a configurable base, factor and optional cap."
+      ],
+      [
+        "What does full_jitter do with its input value?",
+        "Returns a uniform random value between zero and the input."
+      ],
+      [
+        "Trace how on_exception chooses a retry implementation and wraps a target function.",
+        "on_exception returns decorate, which selects async or sync retry_exception by checking the target coroutine status and returns the wrapper from retry(target, wait_gen, exception, ...)."
+      ],
+      [
+        "Which RabbitMQ queue is required for retry jobs?",
+        "No required RabbitMQ queue found in this revision."
+      ]
+    ]
+  },
+  "maxcountryman/flask-login": {
+    "sha": "c8bba84b9ba6768e878317fc46c54bd13fa1ac07",
+    "cases": [
+      [
+        "Explain the repo in brief.",
+        "User session management for Flask, including login, logout and remembered sessions."
+      ],
+      [
+        "Where is logging out a user implemented?",
+        "logout_user in flask_login.utils clears the session state."
+      ],
+      [
+        "What does login_user return if the user is inactive and force is false?",
+        "Returns False before setting up the session."
+      ],
+      [
+        "Trace how login_required checks authentication and handles an unauthorized request or calls the view.",
+        "The returned decorated view exempts certain HTTP methods. Unauthenticated non-exempt requests return unauthorized(). Otherwise it invokes the view via ensure_sync if available or directly."
+      ],
+      [
+        "Which CustomerClassifier.pkl model is loaded at startup?",
+        "No CustomerClassifier.pkl file or startup loader found."
+      ]
+    ]
+  },
+  "python-jsonschema/jsonschema": {
+    "sha": "cb35553e8e5b702b1043a90aa049e65a4573d737",
+    "cases": [
+      [
+        "What problem does this package solve?",
+        "Implements JSON Schema validation for Python."
+      ],
+      [
+        "Where is the required property check implemented?",
+        "The required keyword implementation checks object properties and yields a ValidationError for each missing property."
+      ],
+      [
+        "What happens when validate is called without a validator class?",
+        "When cls is None, validator_for selects the class using the schema dialect and a default when needed."
+      ],
+      [
+        "Trace how validate goes from a schema to checking an instance and reporting an error.",
+        "Select a validator class if omitted, check the schema, construct the validator, pick the best instance error from iter_errors and raise it if present."
+      ],
+      [
+        "Which Kafka topic receives validation errors?",
+        "No required Kafka destination found. Validation raises the selected error."
+      ]
+    ]
+  },
+  "miguelgrinberg/flask-sock": {
+    "sha": "e1e248bd170c1a4010bd673c1d7cddda136354f9",
+    "cases": [
+      [
+        "Give me a quick summary of this project.",
+        "Adds WebSocket support to Flask without requiring a greenlet server."
+      ],
+      [
+        "Where is WebSocket route registration implemented on the Python side?",
+        "Sock.route sets the websocket option and registers the wrapped view with the blueprint or app."
+      ],
+      [
+        "What does Sock.init_app do if a blueprint already exists?",
+        "Registers the existing blueprint and stores the app."
+      ],
+      [
+        "Trace how Sock.route wraps a view, opens a WebSocket and handles connection closure.",
+        "The decorator wraps the view, accepts a socket from the request environment, aborts on disallowed origins, invokes the view, catches ConnectionClosed, attempts close and returns a WebSocketResponse."
+      ],
+      [
+        "Explain the JavaScript implementation of the example client.",
+        "Client-side JavaScript is outside the implementation scope."
+      ]
+    ]
+  },
+  "miguelgrinberg/Flask-Moment": {
+    "sha": "ec32737fbcb56dfec3412f51ee82598a808ba059",
+    "cases": [
+      [
+        "What is this library for?",
+        "Provides date and time formatting in Flask templates with Moment.js."
+      ],
+      [
+        "Where is the Python implementation that includes the JavaScript library in a page?",
+        "The lowercase moment class implements include_moment and builds script tags for local or hosted JavaScript."
+      ],
+      [
+        "How does Moment.include_moment handle version if not provided?",
+        "Prompt has the wrong owner. The lowercase moment.include_moment defaults to default_moment_version, set to 2.29.4. Uppercase Moment is the extension."
+      ],
+      [
+        "Trace how Moment.init_app makes the helper available in templates.",
+        "Ensures extensions exists, stores moment, and registers a context processor that returns the current app’s helper under the moment key."
+      ],
+      [
+        "Where is the JavaScript implementation of date formatting?",
+        "JavaScript implementation is outside Python chat scope."
+      ]
+    ]
+  },
+  "python-visualization/branca": {
+    "sha": "63a99fff5e8bd45c62d42d43664bb9a281860f58",
+    "cases": [
+      [
+        "Give me the gist of this repository.",
+        "Generates HTML and JavaScript using Jinja templates."
+      ],
+      [
+        "Where is linear color interpolation implemented?",
+        "LinearColormap.rgba_floats_tuple computes the fractional interval and mixes the two adjacent RGBA colors."
+      ],
+      [
+        "How does Element.add_child handle the name when it is not provided?",
+        "When name is None it uses child.get_name()."
+      ],
+      [
+        "Trace how Element.render obtains a template result and how Figure.render incorporates child elements.",
+        "Element returns the template render with this and kwargs. Figure first renders each child, then returns its own template render."
+      ],
+      [
+        "Can you explain the JavaScript implementation of the browser controls?",
+        "Browser JavaScript implementation falls outside Python chat scope."
+      ]
+    ]
+  }
+}

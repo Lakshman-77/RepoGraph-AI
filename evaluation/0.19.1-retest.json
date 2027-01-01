@@ -1,0 +1,99 @@
+[
+  {
+    "case": 3,
+    "repository": "invl/retry",
+    "commit": "c3f386aa279b130b37a4a4e91e758c7f02ec898c",
+    "question": "What happens when the final retry attempt raises a matching exception?",
+    "strategy": "source excerpts",
+    "answer": "AI unavailable or the answer failed verification. Here are matching passages.\nretry/api.py · retry — Returns a retry decorator. [1]\nretry/api.py · __retry_internal — Executes a function and retries it if it failed. [2]\ntests/test_retry.py · test_tries_inf — def test_tries_inf(): hit = [0] target = 10 @retry(tries=float('inf')) def f(): hit[0] += 1 if hit[0] == target: return target else: raise ValueError assert f() == target [3]\nREADME.rst · README.rst — Return a retry decorator. [4]",
+    "citations": [
+      "https://github.com/invl/retry/blob/c3f386aa279b130b37a4a4e91e758c7f02ec898c/retry/api.py#L54-L73",
+      "https://github.com/invl/retry/blob/c3f386aa279b130b37a4a4e91e758c7f02ec898c/retry/api.py#L13-L32",
+      "https://github.com/invl/retry/blob/c3f386aa279b130b37a4a4e91e758c7f02ec898c/tests/test_retry.py#L45-L56",
+      "https://github.com/invl/retry/blob/c3f386aa279b130b37a4a4e91e758c7f02ec898c/README.rst#L41-L60"
+    ]
+  },
+  {
+    "case": 4,
+    "repository": "invl/retry",
+    "commit": "c3f386aa279b130b37a4a4e91e758c7f02ec898c",
+    "question": "Trace how retry_call passes arguments to the target function and returns the result through the retry loop.",
+    "strategy": "local AI",
+    "answer": "retry_call takes a function f and its arguments fargs and fkwards. [1]\nIt retries the function call if an exception is raised. [2]\nThe function is retried until tries are exhausted or no exception is raised. [2]",
+    "citations": [
+      "https://github.com/invl/retry/blob/c3f386aa279b130b37a4a4e91e758c7f02ec898c/retry/api.py#L79-L98",
+      "https://github.com/invl/retry/blob/c3f386aa279b130b37a4a4e91e758c7f02ec898c/retry/api.py#L13-L32"
+    ]
+  },
+  {
+    "case": 14,
+    "repository": "expressjs/serve-index",
+    "commit": "fc0c0abd890e79c3f16b0ea9cf49551b3ee66ecb",
+    "question": "How does serveIndex read a directory and pass the filtered files to the response formatter? Include the callbacks.",
+    "strategy": "source excerpts",
+    "answer": "AI unavailable or the answer failed verification. Here are matching passages.\nindex.js · js.index.serveIndex — function serveIndex(root, options) { var opts = options || {}; if (!root) { throw new TypeError('serveIndex() root path required'); } var rootPath = normalize(resolve(root) + sep); var filter = opts.filter; var hidden =  [1]\nindex.js · js.index.serveIndex — res.statusCode = 'OPTIONS' === req.method ? 200 : 405; res.setHeader('Allow', 'GET, HEAD, OPTIONS'); res.setHeader('Content-Length', '0'); res.end(); return; } var dir = getRequestedDir(req) if (dir === null) return next [2]\nindex.js · js.index.serveIndex — if (~path.indexOf('\\0')) return next(createError(400)); if ((path + sep).substr(0, rootPath.length) !== rootPath) { debug('malicious path \"%s\"', path); return next(createError(403)); } var showUp = normalize(resolve(path [3]\nindex.js · js.index.serveIndex — err.status = err.code === 'ENAMETOOLONG' ? 414 : 500; return next(err); } if (!stat.isDirectory()) return next(); debug('readdir \"%s\"', path); fs.readdir(path, function(err, files){ if (err) return next(err); if (!hidden [4]",
+    "citations": [
+      "https://github.com/expressjs/serve-index/blob/fc0c0abd890e79c3f16b0ea9cf49551b3ee66ecb/index.js#L83-L102",
+      "https://github.com/expressjs/serve-index/blob/fc0c0abd890e79c3f16b0ea9cf49551b3ee66ecb/index.js#L103-L122",
+      "https://github.com/expressjs/serve-index/blob/fc0c0abd890e79c3f16b0ea9cf49551b3ee66ecb/index.js#L123-L142",
+      "https://github.com/expressjs/serve-index/blob/fc0c0abd890e79c3f16b0ea9cf49551b3ee66ecb/index.js#L143-L162"
+    ]
+  },
+  {
+    "case": 18,
+    "repository": "expressjs/errorhandler",
+    "commit": "1922d04b78ed575ace5499b3d6f5591f2325f70b",
+    "question": "How does the middleware choose the response status code for an error?",
+    "strategy": "local AI",
+    "answer": "The middleware checks if res.statusCode < 400 and if so, sets res.statusCode = 500. [1]",
+    "citations": [
+      "https://github.com/expressjs/errorhandler/blob/1922d04b78ed575ace5499b3d6f5591f2325f70b/index.js#L81-L100"
+    ]
+  },
+  {
+    "case": 19,
+    "repository": "expressjs/errorhandler",
+    "commit": "1922d04b78ed575ace5499b3d6f5591f2325f70b",
+    "question": "How does the middleware pass errors to a custom logging callback, and when is that callback invoked?",
+    "strategy": "local AI",
+    "answer": "Middleware checks if log is true and sets log to logerror. [1]\nMiddleware is invoked with an error, request, response, and next function. [1]\nIf err.statusCode is set, it sets res.statusCode to err.statusCode. [1]",
+    "citations": [
+      "https://github.com/expressjs/errorhandler/blob/1922d04b78ed575ace5499b3d6f5591f2325f70b/index.js#L81-L100"
+    ]
+  },
+  {
+    "case": 23,
+    "repository": "tinylibs/tinypool",
+    "commit": "2ed306417986823e7a7989fd392e9cbfeee1b0c1",
+    "question": "What happens when a task is submitted with an already aborted signal?",
+    "strategy": "local AI",
+    "answer": "When a task is submitted with an already aborted signal, the function immediately rejects the promise with a new AbortError. [1]",
+    "citations": [
+      "https://github.com/tinylibs/tinypool/blob/2ed306417986823e7a7989fd392e9cbfeee1b0c1/src/index.ts#L975-L985"
+    ]
+  },
+  {
+    "case": 28,
+    "repository": "sindresorhus/ow",
+    "commit": "9bbb08f7ccc9c87000808ed1bce567fa2dd681f1",
+    "question": "What error does the library throw when a value fails validation?",
+    "strategy": "local AI",
+    "answer": "The library throws an ArgumentError when a value fails validation. [1] [2] [3]",
+    "citations": [
+      "https://github.com/sindresorhus/ow/blob/9bbb08f7ccc9c87000808ed1bce567fa2dd681f1/source/index.ts#L21-L40",
+      "https://github.com/sindresorhus/ow/blob/9bbb08f7ccc9c87000808ed1bce567fa2dd681f1/source/index.ts#L221-L240",
+      "https://github.com/sindresorhus/ow/blob/9bbb08f7ccc9c87000808ed1bce567fa2dd681f1/test/test.ts#L601-L620"
+    ]
+  },
+  {
+    "case": 29,
+    "repository": "sindresorhus/ow",
+    "commit": "9bbb08f7ccc9c87000808ed1bce567fa2dd681f1",
+    "question": "How does a custom validation callback return a failure and how is its error message propagated to the caller?",
+    "strategy": "local AI",
+    "answer": "If it returns a string, it is used as the error message. [1]",
+    "citations": [
+      "https://github.com/sindresorhus/ow/blob/9bbb08f7ccc9c87000808ed1bce567fa2dd681f1/source/predicates/predicate.ts#L281-L300"
+    ]
+  }
+]

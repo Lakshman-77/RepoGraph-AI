@@ -1,0 +1,2407 @@
+{
+  "repeats": 3,
+  "summary": {
+    "search": {
+      "hit1": 0.4722,
+      "recall": 0.7731,
+      "rr": 0.6551,
+      "median_ms": 7.95,
+      "p95_ms": 8.575
+    },
+    "ask": {
+      "hit1": 0.4167,
+      "recall": 0.9444,
+      "rr": 0.6644,
+      "median_ms": 9.78,
+      "p95_ms": 10.563
+    },
+    "route": {
+      "hit1": 0.9167,
+      "recall": 1.0,
+      "rr": 0.9514,
+      "median_ms": 5.75,
+      "p95_ms": 11.926
+    }
+  },
+  "projects": [
+    {
+      "repository": "psf/requests",
+      "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "stats": {
+        "python_files": 37,
+        "indexed_files": 37,
+        "classes": 72,
+        "functions": 140,
+        "call_sites": 68
+      },
+      "snapshot": "1629258076ed70a56d72a70d1f64cf6ce94fd89b202151e40f95ce85345849af",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunks": 220,
+      "call_sites": 68,
+      "summary": {
+        "search": {
+          "hit1": 0.5833,
+          "recall": 0.7917,
+          "rr": 0.7292,
+          "median_ms": 8.17,
+          "p95_ms": 8.706
+        },
+        "ask": {
+          "hit1": 0.5,
+          "recall": 1.0,
+          "rr": 0.75,
+          "median_ms": 10.08,
+          "p95_ms": 10.811
+        },
+        "route": {
+          "hit1": 1,
+          "recall": 1.0,
+          "rr": 1.0,
+          "median_ms": 6.24,
+          "p95_ms": 12.56
+        }
+      }
+    },
+    {
+      "repository": "theskumar/python-dotenv",
+      "commit": "4fbc6ff07215367ece731006855e732d1405992c",
+      "stats": {
+        "python_files": 20,
+        "indexed_files": 20,
+        "classes": 12,
+        "functions": 139,
+        "call_sites": 80
+      },
+      "snapshot": "dac161404915a3ac4fecb90cd9057669107b7e1c2dc1f811d7723c569ed2a4e2",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunks": 179,
+      "call_sites": 80,
+      "summary": {
+        "search": {
+          "hit1": 0.4167,
+          "recall": 0.75,
+          "rr": 0.5903,
+          "median_ms": 8.08,
+          "p95_ms": 8.54
+        },
+        "ask": {
+          "hit1": 0.3333,
+          "recall": 0.8333,
+          "rr": 0.5486,
+          "median_ms": 9.86,
+          "p95_ms": 10.658
+        },
+        "route": {
+          "hit1": 0.8333,
+          "recall": 1.0,
+          "rr": 0.8958,
+          "median_ms": 6.2,
+          "p95_ms": 11.245
+        }
+      }
+    },
+    {
+      "repository": "hukkin/tomli",
+      "commit": "43a86ade8b795c6ef9b4ec53372a607cd1ed426f",
+      "stats": {
+        "python_files": 14,
+        "indexed_files": 14,
+        "classes": 8,
+        "functions": 40,
+        "call_sites": 78
+      },
+      "snapshot": "84c10f75752fb546f144bb6d0186300ebcd283f20d84387fc1126cff388863b8",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunks": 70,
+      "call_sites": 78,
+      "summary": {
+        "search": {
+          "hit1": 0.4167,
+          "recall": 0.7778,
+          "rr": 0.6458,
+          "median_ms": 7.37,
+          "p95_ms": 7.655
+        },
+        "ask": {
+          "hit1": 0.4167,
+          "recall": 1.0,
+          "rr": 0.6944,
+          "median_ms": 8.84,
+          "p95_ms": 9.341
+        },
+        "route": {
+          "hit1": 0.9167,
+          "recall": 1.0,
+          "rr": 0.9583,
+          "median_ms": 5.49,
+          "p95_ms": 10.111
+        }
+      }
+    }
+  ],
+  "groups": {
+    "concept": {
+      "search": {
+        "hit1": 0.75,
+        "recall": 1.0,
+        "rr": 0.8542,
+        "median_ms": 7.96,
+        "p95_ms": 8.746
+      },
+      "ask": {
+        "hit1": 0.75,
+        "recall": 0.8333,
+        "rr": 0.7917,
+        "median_ms": 9.61,
+        "p95_ms": 10.666
+      },
+      "route": {
+        "hit1": 0.75,
+        "recall": 1.0,
+        "rr": 0.8542,
+        "median_ms": 9.29,
+        "p95_ms": 12.341
+      }
+    },
+    "definition": {
+      "search": {
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0,
+        "median_ms": 7.81,
+        "p95_ms": 8.287
+      },
+      "ask": {
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0,
+        "median_ms": 9.75,
+        "p95_ms": 10.563
+      },
+      "route": {
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0,
+        "median_ms": 1.83,
+        "p95_ms": 2.31
+      }
+    },
+    "dependency": {
+      "search": {
+        "hit1": 0,
+        "recall": 0.4861,
+        "rr": 0.2778,
+        "median_ms": 7.98,
+        "p95_ms": 8.499
+      },
+      "ask": {
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.4514,
+        "median_ms": 9.79,
+        "p95_ms": 10.811
+      },
+      "route": {
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0,
+        "median_ms": 3.08,
+        "p95_ms": 3.368
+      }
+    },
+    "impact": {
+      "search": {
+        "hit1": 0.3333,
+        "recall": 0.6667,
+        "rr": 0.6667,
+        "median_ms": 7.95,
+        "p95_ms": 8.66
+      },
+      "ask": {
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5,
+        "median_ms": 9.77,
+        "p95_ms": 10.562
+      },
+      "route": {
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0,
+        "median_ms": 11.09,
+        "p95_ms": 12.56
+      }
+    }
+  },
+  "verified": 460,
+  "cases": [
+    {
+      "group": "definition",
+      "question": "Where is requote_uri defined?",
+      "labels": [
+        "requests.utils.requote_uri"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.05,
+          8.109,
+          8.13
+        ],
+        "names": [
+          "requests.utils.requote_uri",
+          "tests.test_utils.test_requote_uri_with_unquoted_percents",
+          "requests.utils.requote_uri",
+          "requests.utils.unquote_unreserved",
+          "requests.utils.unquote_header_value"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.563,
+          10.368,
+          10.231
+        ],
+        "names": [
+          "requests.utils.requote_uri",
+          "tests.test_utils.test_requote_uri_with_unquoted_percents",
+          "requests.utils.unquote_unreserved",
+          "requests.utils.unquote_header_value",
+          "requests.utils.urldefragauth"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          2.31,
+          1.895,
+          2.038
+        ],
+        "names": [
+          "requests.utils.requote_uri"
+        ],
+        "strategy": "symbol",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "definition",
+      "question": "Locate the definition of request()",
+      "labels": [
+        "requests.api.request"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          7.93,
+          7.694,
+          8.069
+        ],
+        "names": [
+          "requests.api.request",
+          "requests.api.get",
+          "requests.api.options",
+          "requests.api.head",
+          "requests.api.request"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.089,
+          9.965,
+          10.068
+        ],
+        "names": [
+          "requests.api.request",
+          "requests.api.get",
+          "requests.api.options",
+          "requests.api.head",
+          "requests.api.post"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          1.815,
+          1.77,
+          1.992
+        ],
+        "names": [
+          "requests.api.request"
+        ],
+        "strategy": "symbol",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Extract username and password from a URL",
+      "labels": [
+        "requests.utils.get_auth_from_url"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.746,
+          8.128,
+          8.575
+        ],
+        "names": [
+          "requests.utils.get_auth_from_url",
+          "requests.utils.urldefragauth",
+          "requests.auth._basic_auth_str",
+          "tests.test_utils.test_get_auth_from_url",
+          "requests.auth._basic_auth_str"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.043,
+          10.039,
+          10.308
+        ],
+        "names": [
+          "requests.utils.get_auth_from_url",
+          "tests.test_utils.test_get_auth_from_url",
+          "requests.utils.urldefragauth",
+          "requests.auth._basic_auth_str",
+          "tests.test_lowlevel.test_digestauth_401_count_reset_on_redirect"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          9.643,
+          9.216,
+          9.758
+        ],
+        "names": [
+          "requests.utils.get_auth_from_url",
+          "requests.utils.urldefragauth",
+          "requests.auth._basic_auth_str",
+          "tests.test_utils.test_get_auth_from_url",
+          "requests.auth._basic_auth_str"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Guess the encoding of JSON bytes",
+      "labels": [
+        "requests.utils.guess_json_utf"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.188,
+          7.875,
+          7.855
+        ],
+        "names": [
+          "requests.utils.guess_json_utf",
+          "requests.utils.guess_json_utf",
+          "requests.utils.get_encoding_from_headers",
+          "requests.utils.get_encoding_from_headers",
+          "requests.utils.guess_json_utf"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          9.27,
+          9.805,
+          9.885
+        ],
+        "names": [
+          "requests.utils.guess_json_utf",
+          "requests.utils.get_encoding_from_headers",
+          "tests.test_utils.test_get_encoding_from_headers",
+          "requests.utils.get_unicode_from_response",
+          "requests.utils.get_encodings_from_content"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          9.118,
+          9.36,
+          10.911
+        ],
+        "names": [
+          "requests.utils.guess_json_utf",
+          "requests.utils.guess_json_utf",
+          "requests.utils.get_encoding_from_headers",
+          "requests.utils.get_encoding_from_headers",
+          "requests.utils.guess_json_utf"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Convert a cookie jar into a dictionary",
+      "labels": [
+        "requests.utils.dict_from_cookiejar"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.532,
+          8.494,
+          8.057
+        ],
+        "names": [
+          "requests.utils.dict_from_cookiejar",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.utils.add_dict_to_cookiejar",
+          "tests.test_utils.test_add_dict_to_cookiejar"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          9.408,
+          10.666,
+          9.82
+        ],
+        "names": [
+          "requests.utils.dict_from_cookiejar",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.utils.add_dict_to_cookiejar",
+          "tests.test_utils.test_add_dict_to_cookiejar",
+          "requests.cookies.create_cookie"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          11.544,
+          9.448,
+          9.365
+        ],
+        "names": [
+          "requests.utils.dict_from_cookiejar",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.utils.add_dict_to_cookiejar",
+          "tests.test_utils.test_add_dict_to_cookiejar"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Which helper picks a proxy for a given URL?",
+      "labels": [
+        "requests.utils.select_proxy"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.338,
+          8.681,
+          8.082
+        ],
+        "names": [
+          "requests.utils.select_proxy",
+          "requests.utils.select_proxy",
+          "tests.test_utils.test_select_proxies",
+          "requests.utils.should_bypass_proxies",
+          "tests.test_utils.test_should_bypass_proxies_win_registry_ProxyOverride_value"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.318,
+          10.093,
+          10.471
+        ],
+        "names": [
+          "requests.utils.select_proxy",
+          "tests.test_utils.test_select_proxies",
+          "requests.utils.should_bypass_proxies",
+          "tests.test_utils.test_should_bypass_proxies_win_registry_ProxyOverride_value",
+          "tests.test_utils.test_should_bypass_proxies_no_proxy"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          11.127,
+          15.369,
+          9.578
+        ],
+        "names": [
+          "requests.utils.select_proxy",
+          "requests.utils.select_proxy",
+          "tests.test_utils.test_select_proxies",
+          "requests.utils.should_bypass_proxies",
+          "tests.test_utils.test_should_bypass_proxies_win_registry_ProxyOverride_value"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "What directly calls create_cookie?",
+      "labels": [
+        "requests.cookies.morsel_to_cookie",
+        "requests.cookies.cookiejar_from_dict"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.235,
+          7.958,
+          7.783
+        ],
+        "names": [
+          "requests.cookies.create_cookie",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.utils.add_dict_to_cookiejar",
+          "requests.cookies.get_cookie_header"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.5,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          9.65,
+          9.974,
+          10.287
+        ],
+        "names": [
+          "requests.cookies.create_cookie",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.morsel_to_cookie",
+          "requests.utils.add_dict_to_cookiejar",
+          "requests.cookies.merge_cookies"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          3.285,
+          3.235,
+          3.082
+        ],
+        "names": [
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.morsel_to_cookie"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "What does merge_hooks call directly and indirectly?",
+      "labels": [
+        "requests.sessions.merge_setting",
+        "requests.utils.to_key_val_list"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          7.936,
+          8.141,
+          8.462
+        ],
+        "names": [
+          "requests.sessions.merge_hooks",
+          "requests.hooks.default_hooks",
+          "tests.test_hooks.hook",
+          "requests.sessions.merge_setting",
+          "requests.hooks.dispatch_hook"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.5,
+        "rr": 0.25
+      },
+      "ask": {
+        "ms": [
+          9.928,
+          10.184,
+          10.811
+        ],
+        "names": [
+          "requests.sessions.merge_hooks",
+          "requests.sessions.merge_setting",
+          "requests.utils.to_key_val_list",
+          "requests.hooks.default_hooks",
+          "tests.test_hooks.hook"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          3.049,
+          3.335,
+          3.087
+        ],
+        "names": [
+          "requests.sessions.merge_setting",
+          "requests.utils.to_key_val_list"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Which helpers are invoked by merge_cookies?",
+      "labels": [
+        "requests.cookies.cookiejar_from_dict",
+        "requests.cookies.create_cookie"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.448,
+          8.706,
+          8.207
+        ],
+        "names": [
+          "requests.cookies.merge_cookies",
+          "requests.cookies.merge_cookies",
+          "requests.cookies.remove_cookie_by_name",
+          "requests.sessions.merge_hooks",
+          "requests.sessions.merge_setting"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.0,
+        "rr": 0
+      },
+      "ask": {
+        "ms": [
+          10.039,
+          10.225,
+          10.335
+        ],
+        "names": [
+          "requests.cookies.merge_cookies",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.create_cookie",
+          "requests.cookies.remove_cookie_by_name",
+          "requests.sessions.merge_hooks"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          3.059,
+          3.368,
+          3.236
+        ],
+        "names": [
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.create_cookie"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Which function relies on default_user_agent?",
+      "labels": [
+        "requests.utils.default_headers"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.277,
+          8.189,
+          8.222
+        ],
+        "names": [
+          "requests.utils.default_user_agent",
+          "requests.utils.default_headers",
+          "requests.utils.get_netrc_auth",
+          "requests.auth._basic_auth_str",
+          "requests.utils.get_netrc_auth"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          10.009,
+          10.847,
+          9.713
+        ],
+        "names": [
+          "requests.utils.default_user_agent",
+          "requests.utils.default_headers",
+          "requests.utils.get_netrc_auth",
+          "requests.auth._basic_auth_str",
+          "tests.test_hooks.test_default_hooks"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          3.095,
+          3.342,
+          3.301
+        ],
+        "names": [
+          "requests.utils.default_headers"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "impact",
+      "question": "What might break if I change create_cookie?",
+      "labels": [
+        "requests.cookies.morsel_to_cookie",
+        "requests.cookies.cookiejar_from_dict",
+        "requests.cookies.merge_cookies",
+        "requests.utils.add_dict_to_cookiejar"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.138,
+          8.144,
+          8.142
+        ],
+        "names": [
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.create_cookie",
+          "requests.cookies.merge_cookies",
+          "requests.cookies._copy_cookie_jar"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 0.5,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.042,
+          10.562,
+          9.883
+        ],
+        "names": [
+          "requests.cookies.create_cookie",
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.morsel_to_cookie",
+          "requests.cookies.merge_cookies",
+          "requests.utils.add_dict_to_cookiejar"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          12.069,
+          12.079,
+          11.691
+        ],
+        "names": [
+          "requests.cookies.cookiejar_from_dict",
+          "requests.cookies.morsel_to_cookie",
+          "requests.cookies.merge_cookies",
+          "requests.utils.add_dict_to_cookiejar"
+        ],
+        "strategy": "hybrid",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "impact",
+      "question": "What is the impact of renaming default_user_agent?",
+      "labels": [
+        "requests.utils.default_headers"
+      ],
+      "repository": "psf/requests",
+      "search": {
+        "ms": [
+          8.66,
+          8.247,
+          8.275
+        ],
+        "names": [
+          "requests.utils.default_user_agent",
+          "requests.utils.default_headers",
+          "requests.auth._basic_auth_str",
+          "requests.hooks.default_hooks",
+          "requests.auth._basic_auth_str"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          10.341,
+          10.267,
+          9.991
+        ],
+        "names": [
+          "requests.utils.default_user_agent",
+          "requests.utils.default_headers",
+          "requests.auth._basic_auth_str",
+          "requests.hooks.default_hooks",
+          "tests.test_hooks.test_default_hooks"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          12.56,
+          11.926,
+          11.23
+        ],
+        "names": [
+          "requests.utils.default_headers"
+        ],
+        "strategy": "hybrid",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "definition",
+      "question": "Show me the source of load_dotenv",
+      "labels": [
+        "dotenv.main.load_dotenv"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.143,
+          7.662,
+          8.231
+        ],
+        "names": [
+          "dotenv.main.load_dotenv",
+          "dotenv.main.load_dotenv",
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values",
+          "tests.test_main.test_load_dotenv_in_current_dir"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.298,
+          9.588,
+          9.911
+        ],
+        "names": [
+          "dotenv.main.load_dotenv",
+          "dotenv.main._load_dotenv_disabled",
+          "dotenv.main.find_dotenv",
+          "dotenv.main._is_file_or_fifo",
+          "dotenv.main._walk_to_root"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          2.008,
+          1.872,
+          1.806
+        ],
+        "names": [
+          "dotenv.main.load_dotenv"
+        ],
+        "strategy": "symbol",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "definition",
+      "question": "Where is parse_binding implemented?",
+      "labels": [
+        "dotenv.parser.parse_binding"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.287,
+          7.186,
+          7.968
+        ],
+        "names": [
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_stream",
+          "dotenv.parser.parse_binding",
+          "tests.test_variables.test_parse_variables",
+          "tests.test_parser.test_parse_stream"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.115,
+          8.949,
+          9.468
+        ],
+        "names": [
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_stream",
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_key",
+          "tests.test_parser.test_parse_stream"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          1.973,
+          1.836,
+          1.918
+        ],
+        "names": [
+          "dotenv.parser.parse_binding"
+        ],
+        "strategy": "symbol",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Find a configuration file by walking up parent directories",
+      "labels": [
+        "dotenv.main.find_dotenv"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.785,
+          7.483,
+          8.133
+        ],
+        "names": [
+          "tests.test_main.prepare_file_hierarchy",
+          "dotenv.main._walk_to_root",
+          "tests.test_main.test_find_dotenv_no_file_no_raise",
+          "dotenv.main.find_dotenv",
+          "tests.test_zip_imports.walk_to_root"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.25
+      },
+      "ask": {
+        "ms": [
+          10.396,
+          9.247,
+          10.005
+        ],
+        "names": [
+          "tests.test_main.prepare_file_hierarchy",
+          "tests.test_main.test_find_dotenv_no_file_no_raise",
+          "tests.test_main.test_find_dotenv_found",
+          "tests.test_main.test_find_dotenv_no_file_raise",
+          "dotenv.main._walk_to_root"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 0.0,
+        "rr": 0
+      },
+      "route": {
+        "ms": [
+          10.12,
+          9.15,
+          9.925
+        ],
+        "names": [
+          "tests.test_main.prepare_file_hierarchy",
+          "dotenv.main._walk_to_root",
+          "tests.test_main.test_find_dotenv_no_file_no_raise",
+          "dotenv.main.find_dotenv",
+          "tests.test_zip_imports.walk_to_root"
+        ],
+        "strategy": "semantic",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.25
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Remove an existing key from an env file",
+      "labels": [
+        "dotenv.main.unset_key"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.276,
+          7.716,
+          8.156
+        ],
+        "names": [
+          "dotenv.main.unset_key",
+          "dotenv.main.set_key",
+          "dotenv.cli.unset",
+          "dotenv.main.get_key",
+          "tests.test_main.test_unset_key_symlink_to_existing_file"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          10.084,
+          9.393,
+          9.985
+        ],
+        "names": [
+          "dotenv.main.unset_key",
+          "dotenv.cli.unset",
+          "dotenv.main.rewrite",
+          "dotenv.main.with_warn_for_invalid_lines",
+          "dotenv.parser.parse_stream"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          10.165,
+          9.075,
+          12.341
+        ],
+        "names": [
+          "dotenv.main.unset_key",
+          "dotenv.main.set_key",
+          "dotenv.cli.unset",
+          "dotenv.main.get_key",
+          "tests.test_main.test_unset_key_symlink_to_existing_file"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Read an env file as a dictionary without changing the environment",
+      "labels": [
+        "dotenv.main.dotenv_values"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.381,
+          8.126,
+          8.088
+        ],
+        "names": [
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values",
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values",
+          "dotenv.main.load_dotenv"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          9.934,
+          10.107,
+          10.038
+        ],
+        "names": [
+          "dotenv.main.load_dotenv",
+          "dotenv.main._load_dotenv_disabled",
+          "dotenv.main.find_dotenv",
+          "dotenv.main._is_file_or_fifo",
+          "dotenv.main._walk_to_root"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 0.0,
+        "rr": 0
+      },
+      "route": {
+        "ms": [
+          9.578,
+          9.939,
+          10.415
+        ],
+        "names": [
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values",
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values",
+          "dotenv.main.load_dotenv"
+        ],
+        "strategy": "semantic",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Execute a command with extra environment variables",
+      "labels": [
+        "dotenv.cli.run_command"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.054,
+          7.663,
+          7.81
+        ],
+        "names": [
+          "dotenv.cli.run_command",
+          "tests.test_cli.test_run_with_existing_variable",
+          "tests.test_cli.test_run_with_path_from_env_file",
+          "tests.test_cli.test_run_with_path_from_env_file",
+          "tests.test_cli.test_run_with_existing_variable_not_overridden"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          9.349,
+          9.346,
+          11.031
+        ],
+        "names": [
+          "dotenv.cli.run_command",
+          "dotenv.cli.run",
+          "tests.test_cli.test_run_with_existing_variable",
+          "tests.test_cli.test_run_with_path_from_env_file",
+          "tests.test_cli.test_run_with_existing_variable_not_overridden"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          8.987,
+          9.005,
+          9.657
+        ],
+        "names": [
+          "dotenv.cli.run_command",
+          "tests.test_cli.test_run_with_existing_variable",
+          "tests.test_cli.test_run_with_path_from_env_file",
+          "tests.test_cli.test_run_with_path_from_env_file",
+          "tests.test_cli.test_run_with_existing_variable_not_overridden"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Which functions are called by parse_value?",
+      "labels": [
+        "dotenv.parser.decode_escapes",
+        "dotenv.parser.parse_unquoted_value"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.066,
+          8.499,
+          8.477
+        ],
+        "names": [
+          "tests.test_variables.test_parse_variables",
+          "dotenv.parser.parse_value",
+          "tests.test_parser.test_parse_stream",
+          "dotenv.variables.parse_variables",
+          "dotenv.main.dotenv_values"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.0,
+        "rr": 0
+      },
+      "ask": {
+        "ms": [
+          10.042,
+          10.118,
+          9.779
+        ],
+        "names": [
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_unquoted_value",
+          "dotenv.parser.decode_escapes",
+          "dotenv.parser.parse_stream"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.3333333333333333
+      },
+      "route": {
+        "ms": [
+          3.206,
+          3.014,
+          3.412
+        ],
+        "names": [
+          "dotenv.parser.decode_escapes",
+          "dotenv.parser.parse_unquoted_value"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Who calls parse_binding directly?",
+      "labels": [
+        "dotenv.parser.parse_stream"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          7.407,
+          7.234,
+          8.048
+        ],
+        "names": [
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_stream",
+          "tests.test_variables.test_parse_variables",
+          "dotenv.parser.parse_value"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.3333333333333333
+      },
+      "ask": {
+        "ms": [
+          9.601,
+          9.338,
+          9.809
+        ],
+        "names": [
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_stream",
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_key",
+          "tests.test_parser.test_parse_stream"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          2.907,
+          3.264,
+          3.313
+        ],
+        "names": [
+          "dotenv.parser.parse_stream"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "List the direct dependencies of find_dotenv",
+      "labels": [
+        "dotenv.main._is_file_or_fifo",
+        "dotenv.main._walk_to_root"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.198,
+          7.785,
+          8.161
+        ],
+        "names": [
+          "dotenv.main.find_dotenv",
+          "tests.test_main.test_find_dotenv_no_file_no_raise",
+          "tests.test_main.test_find_dotenv_found",
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.0,
+        "rr": 0
+      },
+      "ask": {
+        "ms": [
+          10.658,
+          9.886,
+          10.069
+        ],
+        "names": [
+          "dotenv.main.find_dotenv",
+          "dotenv.main.load_dotenv",
+          "dotenv.main.dotenv_values",
+          "dotenv.main._walk_to_root",
+          "dotenv.main._is_file_or_fifo"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.25
+      },
+      "route": {
+        "ms": [
+          3.297,
+          3.105,
+          3.093
+        ],
+        "names": [
+          "dotenv.main._is_file_or_fifo",
+          "dotenv.main._walk_to_root"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Which routines rely on parse_key?",
+      "labels": [
+        "dotenv.parser.parse_binding",
+        "dotenv.parser.parse_stream"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          8.295,
+          8.009,
+          8.129
+        ],
+        "names": [
+          "dotenv.parser.parse_key",
+          "dotenv.parser.parse_stream",
+          "tests.test_variables.test_parse_variables",
+          "dotenv.parser.parse_value",
+          "tests.test_parser.test_parse_stream"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.5,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          9.117,
+          10.356,
+          9.829
+        ],
+        "names": [
+          "dotenv.parser.parse_key",
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_stream",
+          "tests.test_variables.test_parse_variables",
+          "dotenv.parser.parse_value"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          3.078,
+          3.323,
+          3.122
+        ],
+        "names": [
+          "dotenv.parser.parse_binding",
+          "dotenv.parser.parse_stream"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "impact",
+      "question": "What could be affected by a change to decode_escapes?",
+      "labels": [
+        "dotenv.parser.parse_value",
+        "dotenv.parser.parse_binding"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          7.909,
+          8.455,
+          7.995
+        ],
+        "names": [
+          "dotenv.parser.decode_escapes",
+          "dotenv.parser.parse_value",
+          "tests.test_main.test_unset_encoding",
+          "dotenv.main.set_key",
+          "dotenv.main.dotenv_values"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.5,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          9.46,
+          10.209,
+          9.761
+        ],
+        "names": [
+          "dotenv.parser.decode_escapes",
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_binding",
+          "tests.test_main.test_unset_encoding",
+          "dotenv.main.set_key"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          10.939,
+          11.227,
+          11.051
+        ],
+        "names": [
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_binding"
+        ],
+        "strategy": "hybrid",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "impact",
+      "question": "Who would be impacted if I refactor parse_unquoted_value?",
+      "labels": [
+        "dotenv.parser.parse_value",
+        "dotenv.parser.parse_binding"
+      ],
+      "repository": "theskumar/python-dotenv",
+      "search": {
+        "ms": [
+          7.507,
+          8.54,
+          7.91
+        ],
+        "names": [
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_unquoted_value",
+          "tests.test_variables.test_parse_variables",
+          "dotenv.parser.parse_key",
+          "dotenv.parser.parse_binding"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          9.445,
+          9.786,
+          9.69
+        ],
+        "names": [
+          "dotenv.parser.parse_unquoted_value",
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_binding",
+          "tests.test_variables.test_parse_variables",
+          "dotenv.parser.parse_key"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          11.125,
+          11.245,
+          10.652
+        ],
+        "names": [
+          "dotenv.parser.parse_value",
+          "dotenv.parser.parse_binding"
+        ],
+        "strategy": "hybrid",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "definition",
+      "question": "Where is parse_inline_table declared?",
+      "labels": [
+        "tomli._parser.parse_inline_table"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.655,
+          7.308,
+          7.482
+        ],
+        "names": [
+          "tomli._parser.parse_inline_table",
+          "tomli._parser.parse_inline_table",
+          "tomli._parser.key_value_rule",
+          "tomli._parser.parse_value",
+          "tomli._parser.parse_value"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          8.894,
+          8.8,
+          8.592
+        ],
+        "names": [
+          "tomli._parser.parse_inline_table",
+          "tomli._parser.parse_value",
+          "tomli._parser.parse_key_value_pair",
+          "tomli._parser.skip_comments_and_array_ws",
+          "tomli._parser.parse_array"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          1.577,
+          1.581,
+          1.389
+        ],
+        "names": [
+          "tomli._parser.parse_inline_table"
+        ],
+        "strategy": "symbol",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "definition",
+      "question": "Show the source of match_to_datetime",
+      "labels": [
+        "tomli._re.match_to_datetime"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.433,
+          6.778,
+          7.453
+        ],
+        "names": [
+          "tomli._re.match_to_datetime",
+          "tomli._re.match_to_localtime",
+          "tomli._parser.parse_value",
+          "tomli._re.match_to_datetime",
+          "tomli._parser.parse_value"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          8.855,
+          8.742,
+          8.421
+        ],
+        "names": [
+          "tomli._re.match_to_datetime",
+          "tomli._parser.parse_value",
+          "tomli._re.cached_tz",
+          "tomli._parser.parse_key_value_pair",
+          "tomli._parser.parse_array"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          1.56,
+          1.474,
+          1.29
+        ],
+        "names": [
+          "tomli._re.match_to_datetime"
+        ],
+        "strategy": "symbol",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Read a TOML document from a binary file object",
+      "labels": [
+        "tomli._parser.load"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.692,
+          7.579,
+          7.313
+        ],
+        "names": [
+          "tomli._parser.load",
+          "benchmark.run.run",
+          "scripts.use_setuptools.use_setuptools",
+          "fuzzer.fuzz.test_one_input",
+          "tomli._parser.parse_basic_str_escape"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          9.109,
+          9.064,
+          8.381
+        ],
+        "names": [
+          "tomli._parser.load",
+          "tomli._parser.loads",
+          "tomli._parser.create_dict_rule",
+          "tomli._parser.make_safe_parse_float",
+          "tomli._parser.skip_chars"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          8.755,
+          8.796,
+          8.257
+        ],
+        "names": [
+          "tomli._parser.load",
+          "benchmark.run.run",
+          "scripts.use_setuptools.use_setuptools",
+          "fuzzer.fuzz.test_one_input",
+          "tomli._parser.parse_basic_str_escape"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Check whether a code point is a valid Unicode scalar",
+      "labels": [
+        "tomli._parser.is_unicode_scalar_value"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.598,
+          7.347,
+          7.183
+        ],
+        "names": [
+          "tomli._parser.is_unicode_scalar_value",
+          "tomli._parser.parse_hex_char",
+          "fuzzer.fuzz.test_one_input",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          8.771,
+          9.159,
+          8.498
+        ],
+        "names": [
+          "tomli._parser.is_unicode_scalar_value",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str_escape",
+          "fuzzer.fuzz.test_one_input",
+          "tomli._parser.parse_basic_str"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          8.561,
+          8.306,
+          8.315
+        ],
+        "names": [
+          "tomli._parser.is_unicode_scalar_value",
+          "tomli._parser.parse_hex_char",
+          "fuzzer.fuzz.test_one_input",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Convert a matched numeric literal into a number",
+      "labels": [
+        "tomli._re.match_to_number"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.458,
+          7.385,
+          7.175
+        ],
+        "names": [
+          "tomli._re.match_to_number",
+          "tomli._parser.parse_value",
+          "tomli._parser.parse_value",
+          "tests.burntsushi.convert",
+          "tests.burntsushi._normalize_float_str"
+        ],
+        "strategy": "search",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "ask": {
+        "ms": [
+          9.341,
+          8.813,
+          8.637
+        ],
+        "names": [
+          "tomli._re.match_to_number",
+          "tomli._parser.parse_value",
+          "tomli._parser.parse_key_value_pair",
+          "tomli._parser.parse_array",
+          "tests.burntsushi.convert"
+        ],
+        "strategy": "ask",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "route": {
+        "ms": [
+          8.422,
+          8.295,
+          8.886
+        ],
+        "names": [
+          "tomli._re.match_to_number",
+          "tomli._parser.parse_value",
+          "tomli._parser.parse_value",
+          "tests.burntsushi.convert",
+          "tests.burntsushi._normalize_float_str"
+        ],
+        "strategy": "semantic",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "concept",
+      "question": "Build a timezone from an hour and minute offset",
+      "labels": [
+        "tomli._re.cached_tz"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.263,
+          7.348,
+          7.11
+        ],
+        "names": [
+          "tomli._re.match_to_datetime",
+          "tomli._re.cached_tz",
+          "tomli._re.match_to_localtime",
+          "tests.burntsushi._normalize_datetime_str",
+          "tomli._re.match_to_datetime"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          8.734,
+          8.979,
+          8.488
+        ],
+        "names": [
+          "tomli._re.match_to_datetime",
+          "tomli._re.cached_tz",
+          "tomli._parser.parse_value",
+          "tomli._parser.parse_array",
+          "tomli._parser.parse_key_value_pair"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          8.641,
+          8.389,
+          8.09
+        ],
+        "names": [
+          "tomli._re.match_to_datetime",
+          "tomli._re.cached_tz",
+          "tomli._re.match_to_localtime",
+          "tests.burntsushi._normalize_datetime_str",
+          "tomli._re.match_to_datetime"
+        ],
+        "strategy": "semantic",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "What calls skip_comment directly?",
+      "labels": [
+        "tomli._parser.loads",
+        "tomli._parser.skip_comments_and_array_ws"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.145,
+          7.446,
+          7.033
+        ],
+        "names": [
+          "tomli._parser.skip_comment",
+          "tomli._parser.skip_comments_and_array_ws",
+          "tomli._parser.loads",
+          "tomli._parser.parse_inline_table",
+          "tomli._parser.parse_array"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          8.594,
+          8.731,
+          8.119
+        ],
+        "names": [
+          "tomli._parser.skip_comment",
+          "tomli._parser.skip_comments_and_array_ws",
+          "tomli._parser.loads",
+          "tomli._parser.skip_until",
+          "tomli._parser.parse_inline_table"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          2.752,
+          2.814,
+          2.363
+        ],
+        "names": [
+          "tomli._parser.loads",
+          "tomli._parser.skip_comments_and_array_ws"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Which helpers does parse_hex_char invoke?",
+      "labels": [
+        "tomli._parser.is_unicode_scalar_value"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.304,
+          7.393,
+          7.215
+        ],
+        "names": [
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str_escape",
+          "tomli._parser.parse_basic_str_escape",
+          "tomli._parser.parse_basic_str"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.0,
+        "rr": 0
+      },
+      "ask": {
+        "ms": [
+          8.837,
+          8.998,
+          9.088
+        ],
+        "names": [
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str_escape",
+          "tomli._parser.is_unicode_scalar_value",
+          "tomli._parser.parse_basic_str_escape_multiline",
+          "tomli._parser.parse_basic_str"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.3333333333333333
+      },
+      "route": {
+        "ms": [
+          2.673,
+          2.89,
+          2.634
+        ],
+        "names": [
+          "tomli._parser.is_unicode_scalar_value"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "Which functions directly depend on parse_key_part?",
+      "labels": [
+        "tomli._parser.parse_key"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.318,
+          7.583,
+          7.531
+        ],
+        "names": [
+          "tomli._parser.parse_key_part",
+          "tomli._parser.parse_key",
+          "tomli._parser.parse_key_value_pair",
+          "tomli._parser.parse_inline_table",
+          "tomli._parser.parse_key"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          8.85,
+          8.872,
+          8.992
+        ],
+        "names": [
+          "tomli._parser.parse_key_part",
+          "tomli._parser.parse_key",
+          "tomli._parser.parse_literal_str",
+          "tomli._parser.parse_one_line_basic_str",
+          "tomli._parser.skip_chars"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          2.598,
+          2.755,
+          2.708
+        ],
+        "names": [
+          "tomli._parser.parse_key"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "dependency",
+      "question": "What does parse_basic_str_escape_multiline call within two hops?",
+      "labels": [
+        "tomli._parser.parse_basic_str_escape",
+        "tomli._parser.skip_chars",
+        "tomli._parser.parse_hex_char"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.236,
+          7.177,
+          7.196
+        ],
+        "names": [
+          "tomli._parser.parse_basic_str_escape_multiline",
+          "tomli._parser.parse_basic_str",
+          "tomli._parser.parse_one_line_basic_str",
+          "tomli._parser.parse_basic_str_escape",
+          "tomli._parser.parse_value"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.3333333333333333,
+        "rr": 0.25
+      },
+      "ask": {
+        "ms": [
+          8.892,
+          8.725,
+          8.876
+        ],
+        "names": [
+          "tomli._parser.parse_basic_str_escape_multiline",
+          "tomli._parser.parse_basic_str_escape",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.skip_chars",
+          "tomli._parser.parse_basic_str"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          2.802,
+          2.744,
+          2.531
+        ],
+        "names": [
+          "tomli._parser.parse_basic_str_escape",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.skip_chars"
+        ],
+        "strategy": "graph",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "impact",
+      "question": "What might break if I modify is_unicode_scalar_value?",
+      "labels": [
+        "tomli._parser.parse_hex_char",
+        "tomli._parser.parse_basic_str_escape"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.587,
+          7.514,
+          7.41
+        ],
+        "names": [
+          "tomli._parser.is_unicode_scalar_value",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_hex_char",
+          "fuzzer.fuzz.test_one_input",
+          "tests.burntsushi._normalize_float_str"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.5,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          10.058,
+          8.871,
+          8.729
+        ],
+        "names": [
+          "tomli._parser.is_unicode_scalar_value",
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str_escape",
+          "fuzzer.fuzz.test_one_input",
+          "tests.burntsushi._normalize_float_str"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          10.202,
+          10.029,
+          9.969
+        ],
+        "names": [
+          "tomli._parser.parse_hex_char",
+          "tomli._parser.parse_basic_str_escape"
+        ],
+        "strategy": "hybrid",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    },
+    {
+      "group": "impact",
+      "question": "Which functions are impacted if I refactor cached_tz?",
+      "labels": [
+        "tomli._re.match_to_datetime",
+        "tomli._parser.parse_value"
+      ],
+      "repository": "hukkin/tomli",
+      "search": {
+        "ms": [
+          7.207,
+          7.644,
+          7.505
+        ],
+        "names": [
+          "tomli._re.cached_tz",
+          "tomli._re.match_to_datetime",
+          "benchmark.run.benchmark",
+          "benchmark.run.benchmark",
+          "fuzzer.fuzz.main"
+        ],
+        "strategy": "search",
+        "hit1": 0,
+        "recall": 0.5,
+        "rr": 0.5
+      },
+      "ask": {
+        "ms": [
+          9.019,
+          8.814,
+          8.894
+        ],
+        "names": [
+          "tomli._re.cached_tz",
+          "tomli._re.match_to_datetime",
+          "tomli._parser.parse_value",
+          "benchmark.run.benchmark",
+          "fuzzer.fuzz.main"
+        ],
+        "strategy": "ask",
+        "hit1": 0,
+        "recall": 1.0,
+        "rr": 0.5
+      },
+      "route": {
+        "ms": [
+          9.857,
+          9.502,
+          10.111
+        ],
+        "names": [
+          "tomli._re.match_to_datetime",
+          "tomli._parser.parse_value"
+        ],
+        "strategy": "hybrid",
+        "hit1": 1,
+        "recall": 1.0,
+        "rr": 1.0
+      }
+    }
+  ]
+}

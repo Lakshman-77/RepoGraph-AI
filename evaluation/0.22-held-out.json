@@ -1,0 +1,152 @@
+{
+  "lepture/mistune": {
+    "sha": "f7ec702edfc1ad5579a76f881238841af266d93c",
+    "cases": [
+      [
+        "Explain this repo in brief.",
+        "Python Markdown parser with renderers and plugins."
+      ],
+      [
+        "Where is inline code span parsing implemented?",
+        "InlineParser.parse_codespan handles backtick spans."
+      ],
+      [
+        "How does InlineParser.parse_codespan handle an unmatched opening backtick?",
+        "Without a closing delimiter, append the opening marker as plain text and return the position just past it."
+      ],
+      [
+        "Trace how Markdown.__call__ passes text to the parser and returns the rendered result.",
+        "__call__ selects index zero of parse(s). parse processes text into state, runs block parsing and rendering with hooks, and returns result and state."
+      ],
+      [
+        "What Redis server does the Markdown renderer require?",
+        "No Redis requirement found in the archive. Rendering uses a configured renderer or token list."
+      ]
+    ]
+  },
+  "marshmallow-code/webargs": {
+    "sha": "40fc5f2754983c021d99a1da667a32115ba05423",
+    "cases": [
+      [
+        "What problem does this library solve?",
+        "Parses and validates HTTP request arguments across web frameworks."
+      ],
+      [
+        "Where is JSON request body parsing implemented for Flask?",
+        "FlaskParser._raw_load_json checks the MIME type and parses cached request bytes for the inherited loader."
+      ],
+      [
+        "What happens if the request is not JSON when FlaskParser.load_json is called?",
+        "Inherited load_json calls the Flask hook, which returns core.missing for non-JSON MIME types."
+      ],
+      [
+        "Trace how Parser.parse loads input for a location, validates it with a schema and returns data.",
+        "parse prepares the schema and location, loads location data, and processes it through preprocessing, schema.load and validators before returning data."
+      ],
+      [
+        "Where is the database model file CustomerLedger.pkl loaded?",
+        "No such file or loader found in the archive. The parser handles request data."
+      ]
+    ]
+  },
+  "jd/tenacity": {
+    "sha": "72a0d432ffbd14ef7f5d8d41798a3c296db53cfd",
+    "cases": [
+      [
+        "Summarize this project in plain English.",
+        "Python retry library for handling transient failures."
+      ],
+      [
+        "Where is exponential backoff implemented?",
+        "wait_exponential computes bounded exponential waits. Random and jitter variants also exist."
+      ],
+      [
+        "What does stop_after_attempt do when the attempt number equals the configured limit?",
+        "Equality stops retries because the comparison is greater than or equal."
+      ],
+      [
+        "Trace how Retrying.__call__ executes a function and records success or failure before deciding what to do next.",
+        "The loop asks iter for an action. DoAttempt invokes fn and records an exception or result on retry_state. The loop consults iter again, sleeps after preparing another attempt on DoSleep, or returns the outcome."
+      ],
+      [
+        "What Kafka topic is required to store retry attempts?",
+        "No required Kafka topic found. Results and exceptions are recorded in retry state."
+      ]
+    ]
+  },
+  "pallets-eco/flask-debugtoolbar": {
+    "sha": "5751c9ddac8d9571c0bcb25ff586a9eac27af022",
+    "cases": [
+      [
+        "What is this project about?",
+        "A Flask extension that adds a debugging sidebar to rendered HTML."
+      ],
+      [
+        "Where is the debug toolbar injected into the response?",
+        "DebugToolbarExtension.process_response renders the toolbar, inserts it in the response HTML and updates the bytes and length."
+      ],
+      [
+        "Which responses does DebugToolbarExtension.process_response skip?",
+        "Skip requests without a toolbar, disallowed status codes after redirect processing, non-sequences, non-HTML and HTML lacking both a closing body and a leading HTML doctype."
+      ],
+      [
+        "Trace how DebugToolbarExtension.init_app registers request and response hooks and how the toolbar reaches HTML.",
+        "init_app registers process_request and process_response. Eligible requests get a toolbar. The response hook checks eligibility, renders it and inserts it before the final closing body or appends it to doctype HTML, then updates the response."
+      ],
+      [
+        "Explain the JavaScript implementation of the front end.",
+        "JavaScript implementation is outside Python chat scope."
+      ]
+    ]
+  },
+  "miguelgrinberg/Flask-SocketIO": {
+    "sha": "5b2b529ee7e4e17e715df82b9dea44673f5dadbe",
+    "cases": [
+      [
+        "Give me a quick overview of this project.",
+        "Socket.IO integration for Flask applications."
+      ],
+      [
+        "Where is event handler registration implemented?",
+        "SocketIO.event delegates to SocketIO.on, which wraps handlers and registers them with the server or queues them for initialization."
+      ],
+      [
+        "How does SocketIO.emit handle the namespace if one is not provided?",
+        "SocketIO.emit defaults to the root namespace /. The module helper instead uses the current request namespace."
+      ],
+      [
+        "Trace how the module-level emit helper determines the recipient and delegates to SocketIO.emit.",
+        "The helper uses to or room, falling back to the request SID when neither is set and broadcast is off. It calls the current app extension’s emit with namespace, recipient and options."
+      ],
+      [
+        "Can you explain the JavaScript client implementation?",
+        "Client JavaScript is outside Python chat scope. The example template contains browser code."
+      ]
+    ]
+  },
+  "python-eel/Eel": {
+    "sha": "e779b244b2f944e801f69dfc9b43179acd852938",
+    "cases": [
+      [
+        "Give me the gist of this repo.",
+        "Eel connects Python to a local HTML and JavaScript GUI via a web server and exposed functions."
+      ],
+      [
+        "Where is exposing a Python function to JavaScript implemented on the Python side?",
+        "Python exposure is implemented in eel.expose and _expose."
+      ],
+      [
+        "What does expose return when used directly as a decorator on a Python function?",
+        "Direct decoration returns the original function after registration."
+      ],
+      [
+        "Trace how expose registers a Python function by name and what it returns to the decorator caller.",
+        "expose passes the function name or explicit alias to _expose, which asserts uniqueness and stores the function in _exposed_functions. The applied decorator returns the original function."
+      ],
+      [
+        "Where is the JavaScript implementation of the browser bridge?",
+        "JavaScript bridge implementation is outside Python chat scope."
+      ]
+    ]
+  }
+}

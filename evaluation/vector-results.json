@@ -1,0 +1,94 @@
+{
+  "repository": "pallets/itsdangerous",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "warnings": [],
+  "snapshot": "16c57ff36e3918476c6e8b7ab47b617207f76929cad10eb3fc1b2e0e36cf334a",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks": 16,
+  "top_1_hit_rate": 0.4,
+  "mean_recall_at_5": 1.0,
+  "median_search_ms": 8.63,
+  "cases": [
+    {
+      "query": "Where is data encoded and decoded?",
+      "expected": [
+        "itsdangerous.encoding.base64_encode",
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "retrieved": [
+        "itsdangerous.encoding.base64_encode",
+        "itsdangerous.encoding.base64_decode",
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "itsdangerous.encoding.want_bytes",
+        "tests.test_itsdangerous.test_serializer.coerce_str"
+      ],
+      "first_hit": true,
+      "recall_at_5": 1.0,
+      "latency_ms": 9.68
+    },
+    {
+      "query": "How is base64 decoded?",
+      "expected": [
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "retrieved": [
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "itsdangerous.encoding.base64_decode",
+        "itsdangerous.encoding.base64_encode",
+        "tests.test_itsdangerous.test_encoding.test_base64_bad",
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "first_hit": false,
+      "recall_at_5": 1.0,
+      "latency_ms": 8.75
+    },
+    {
+      "query": "Convert an integer to bytes",
+      "expected": [
+        "itsdangerous.encoding.int_to_bytes"
+      ],
+      "retrieved": [
+        "itsdangerous.encoding.bytes_to_int",
+        "itsdangerous.encoding.int_to_bytes",
+        "itsdangerous.encoding.want_bytes",
+        "tests.test_itsdangerous.test_encoding.test_int_bytes",
+        "tests.test_itsdangerous.test_encoding.test_want_bytes"
+      ],
+      "first_hit": false,
+      "recall_at_5": 1.0,
+      "latency_ms": 8.38
+    },
+    {
+      "query": "Convert text to bytes",
+      "expected": [
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "retrieved": [
+        "itsdangerous.encoding.bytes_to_int",
+        "itsdangerous.encoding.int_to_bytes",
+        "itsdangerous.encoding.want_bytes",
+        "tests.test_itsdangerous.test_serializer.coerce_str",
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "first_hit": false,
+      "recall_at_5": 1.0,
+      "latency_ms": 8.23
+    },
+    {
+      "query": "Turn bytes into an integer",
+      "expected": [
+        "itsdangerous.encoding.bytes_to_int"
+      ],
+      "retrieved": [
+        "itsdangerous.encoding.bytes_to_int",
+        "itsdangerous.encoding.int_to_bytes",
+        "itsdangerous.encoding.want_bytes",
+        "tests.test_itsdangerous.test_encoding.test_int_bytes",
+        "tests.test_itsdangerous.test_encoding.test_want_bytes"
+      ],
+      "first_hit": true,
+      "recall_at_5": 1.0,
+      "latency_ms": 8.63
+    }
+  ]
+}

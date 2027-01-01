@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoGraph AI · Call explorer</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1016;color:#ecf2fa;font:15px/1.55 system-ui;margin:auto;max-width:1060px;padding:0 5% 60px}
+header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #29303b;padding:22px 0;margin-bottom:36px}
+header strong{font-size:19px;margin-right:auto}b,a{color:#67e7c7}small,p,label,summary{color:#afbed3}h1{font-size:clamp(30px,4vw,42px);letter-spacing:-.04em;margin:0}
+input,select,button,article,details{background:#131a24;color:inherit;border:1px solid #344054;border-radius:9px;padding:12px;max-width:100%;font:inherit}
+input[type=text]{flex:1 1 300px}button{background:#66e6c4;font-weight:650;color:#0a2420;cursor:pointer;padding:12px 20px}
+button:disabled{opacity:.45}article,details{margin:12px 0;overflow-wrap:anywhere}summary{cursor:pointer}form{margin-top:26px}form .row{margin:12px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0f15;padding:14px;border-radius:6px;font-size:14px}
+a{text-decoration:none}a:hover{text-decoration:underline}article a{font:14px monospace}h2{font-size:18px;margin:24px 0 12px}
+#status{color:#67e7c7}#results{overflow-wrap:anywhere}#results p{margin:5px 0}#repo{font:14px monospace}
+#examples button, .choice{font-size:13px;padding:6px 10px;background:#192331;color:#b9d9fa;border-color:#36465c}
+#examples{gap:7px}#examples[hidden]{display:none}.choice{margin:4px;overflow-wrap:anywhere}
+</style>
+<header><strong><b>⌘</b> RepoGraph AI</strong><a href="/docs">API docs ↗</a></header>
+<h1>Ask about your code</h1>
+<p>Find definitions, explore code, or trace the impact of a change.</p>
+<details><summary id="repo">pallets/itsdangerous · 672971d</summary>
+<form id="index" class="row"><input type="text" aria-label="GitHub URL" id="url" required value="https://github.com/pallets/itsdangerous"><button>Index repository</button></form></details>
+<form id="ask">
+<div class="row" id="examples"></div>
+<div class="row"><input id="query" type="text" aria-label="Question" required maxlength="500" value="What could be affected if I change want_bytes?"><button>Ask RepoGraph</button></div>
+<div class="row"><select id="direction" aria-label="Direction"><option value="auto">Auto route</option><option value="callers">Called by</option><option value="callees">Calls</option><option value="both">Both directions</option></select>
+<select id="depth" aria-label="Depth"><option value="1">1 hop</option><option value="2" selected>2 hops</option><option value="3">3 hops</option><option value="4">4 hops</option></select>
+<label><input type="checkbox" id="generate"> Highlight a path with local AI</label></div>
+</form>
+<p id="status" role="status"></p><section id="results"></section>
+<script>
+const el=id=>document.getElementById(id), output=el('results')
+let snapshot='0c1c75402ea78808490bd0a74d8d9cc446e3655668dc9dac00b6e21f768998a9'
+function add(parent,tag,text,url){
+ const node=document.createElement(tag);node.textContent=text
+ if(url){node.href=url;node.target='_blank';node.rel='noopener noreferrer'}
+ parent.append(node);return node
+}
+async function run(path,body,display){
+ output.replaceChildren()
+ document.querySelectorAll('button').forEach(b=>b.disabled=true)
+ el('status').textContent=path==='index'?'Indexing repository…':'Finding evidence…'
+ try{
+ const response=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ const data=await response.json()
+ if(!response.ok)throw Error(typeof data.detail==='string'?data.detail:'Check the request fields.')
+ display(data)
+ }catch(error){el('status').textContent=error.message}
+ finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+el('index').onsubmit=e=>{
+ e.preventDefault()
+ run('index',{url:el('url').value},data=>{
+ el('examples').hidden=data.repository!=='pallets/itsdangerous';snapshot=data.snapshot;el('repo').textContent=data.repository+' · '+data.commit.slice(0,7)
+ el('status').textContent=data.chunks+' chunks · '+data.call_sites+' call sites · '+data.warnings.length+' warnings'
+ el('query').value='';el('query').placeholder='Enter a function name or question'
+ })
+}
+const examples={
+ 'Definition':'Where is base64_decode defined?',
+ 'Concept':'How does encoding work?',
+ 'Callers':'What calls base64_decode?',
+ 'Callees':'What does base64_decode call?',
+ 'Impact':'What could break if I change encoding?'
+}
+for(const [label,question] of Object.entries(examples)){
+ const button=add(el('examples'),'button',label)
+ button.type='button'
+ button.onclick=()=>{el('query').value=question;el('direction').value='auto';submitQuestion()}
+}
+el('ask').onsubmit=e=>{e.preventDefault();submitQuestion()}
+function submitQuestion(target){
+ const direction=el('direction').value, auto=direction==='auto'
+ const body={snapshot,query:el('query').value,depth:Number(el('depth').value),target,
+             limit:20,generate:el('generate').checked}
+ if(!auto)body.direction=direction
+ run(auto?'route':'ask',body,data=>{
+ el('status').textContent=auto?data.strategy.toUpperCase()+'  ·  '+data.tools.join(' → '):'Manual graph traversal'
+ if(!data.target){
+  add(output,'p',data.answer)
+  for(const choice of data.choices||[]){
+   const button=add(output,'button',choice);button.className='choice'
+   button.onclick=()=>{el('query').value=data.query;el('direction').value='auto';submitQuestion(choice)}
+  }
+  return
+ }
+ add(output,'h2',data.target,null)
+ add(output,'a','View target source',data.citations[0])
+ if(data.generated_summary){
+ add(output,'h2','Highlighted evidence')
+ add(output,'p',data.generated_summary.text)
+ data.generated_summary.sources.forEach((url,i)=>add(output,'a',' ['+(i+1)+'] ',url))
+ }
+ if(data.direction){
+  const label=data.direction==='callers'?'callers':data.direction==='callees'?'callees':'related functions'
+  add(output,'p',data.reachable+' '+label+' · '+data.selection+' match · up to '+(data.depth||body.depth)+' hops')
+  if(data.selection==='semantic')add(output,'p','The target was inferred. Check its source before relying on the paths.')
+  if(data.direction==='callers')add(output,'p','Calls indicate potential impact. Runtime behavior may differ.')
+ }else add(output,'p',data.answer.replace(' [1]',''))
+ if(data.results.length===20)add(output,'p','Showing the first 20 results.')
+ for(const row of data.results){
+ const card=add(output,'article','')
+ add(card,'small',row.path.length?row.path.length===1?'Direct':'Indirect · '+row.path.length+' hops':row.relation)
+ const route=add(card,'p','')
+ for(const edge of row.path){
+ add(route,'a',edge.caller+' · L'+edge.line,edge.url);route.append(' → ')
+ }
+ if(row.path.length)add(route,'span',row.path.at(-1).callee)
+ const source=add(card,'details','');source.open=!data.direction && row===data.results[0]
+ add(source,'summary',row.name+' · '+row.file+' · L'+row.first_line)
+ add(source,'pre',row.snippet);add(source,'a','Open on GitHub ↗',row.url)
+ }
+ })
+}
+</script></html>

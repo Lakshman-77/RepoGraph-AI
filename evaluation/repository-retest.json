@@ -1,0 +1,191 @@
+{
+  "Lakshman-77/Fertility-Prediction-ML": {
+    "sha": "a2ae6344750edd90bc989877beaadc1f7a697d4c",
+    "cases": [
+      [
+        "What does this project do and how does it work?",
+        "Purpose and pipeline"
+      ],
+      [
+        "How do I install the dependencies and run this project locally?",
+        "Install command and Jupyter, flag data paths"
+      ],
+      [
+        "What dataset is used? How many samples and features does it have?",
+        "Raw 1256 x 18, cleaned 633/148/149 with 12 input features"
+      ],
+      [
+        "Which machine learning models are compared, and which one performed best?",
+        "Four models, include best SVM tie"
+      ],
+      [
+        "What accuracy did the best model achieve? Show the evidence.",
+        "98.66%, cite stored scores"
+      ],
+      [
+        "How is the data preprocessed before training?",
+        "Cleaning, imputation and scaling"
+      ],
+      [
+        "Where is the train-test split defined? Show the exact line and random seed.",
+        "Stratified 70/15/15, seed 42, locate source"
+      ],
+      [
+        "How can I use the trained model to predict a new sample?",
+        "No confirmed serialized model, no fabricated path"
+      ],
+      [
+        "Which features are most important for the predictions?",
+        "Count, motility and morphology"
+      ],
+      [
+        "What dependencies does this project require? List the packages.",
+        "All seven dependencies"
+      ],
+      [
+        "Does the project use PCA? How many components are kept at 95% and 99% variance?",
+        "6 and 7 components respectively"
+      ],
+      [
+        "What are the best Random Forest hyperparameters?",
+        "100 trees, depth None, min_samples_leaf 5"
+      ],
+      [
+        "Does the SVM notebook agree with the accuracy reported in the README?",
+        "README ~96\u201398% vs SVM 98.66%"
+      ],
+      [
+        "Where is the Flask API endpoint for making predictions defined?",
+        "Reject unverified Flask premise"
+      ],
+      [
+        "What exactly is the target variable, and how is it created?",
+        "Comment to Target via cleaning and encoding"
+      ],
+      [
+        "Why is the reported accuracy so high? Is there any risk of data leakage?",
+        "Assess test reuse with evidence and avoid asserting leakage"
+      ],
+      [
+        "What does the report conclude?",
+        "Report conclusion, page 46"
+      ],
+      [
+        "How are outliers handled in transform_data?",
+        "Outlier treatment in cell 50"
+      ],
+      [
+        "Is there a saved estimator called classifier.joblib?",
+        "Absent"
+      ],
+      [
+        "How many columns and rows are in val_clean.csv?",
+        "148 rows and 13 columns"
+      ],
+      [
+        "Why might comparing the logistic regression score with the other results be unfair?",
+        "Different training or holdout splits"
+      ]
+    ]
+  },
+  "justmarkham/scikit-learn-videos": {
+    "sha": "8545c74961398def7724501648fd504dbf061b41",
+    "cases": [
+      [
+        "In 05_model_evaluation.ipynb, what train-test split and random state are used?",
+        "Cell 24 test_size=0.4, random_state=4"
+      ],
+      [
+        "How many rows are in Advertising.csv and what columns does it have?",
+        "200, TV Radio Newspaper Sales plus unnamed field"
+      ],
+      [
+        "What K does the final KNeighborsClassifier in 05_model_evaluation.ipynb use?",
+        "11, cell 41"
+      ],
+      [
+        "What is the purpose of cross-validation in the examples?",
+        "Estimate performance on unseen data"
+      ],
+      [
+        "Where is the neural_net.py training script?",
+        "Absent"
+      ]
+    ]
+  },
+  "mwaskom/seaborn-data": {
+    "sha": "71e2436a092d714350de0fc409ca8a8714e7e78f",
+    "cases": [
+      [
+        "How many rows and columns does tips.csv contain?",
+        "244 x 7"
+      ],
+      [
+        "What are the columns and number of samples in iris.csv?",
+        "150, four length/width fields and species"
+      ],
+      [
+        "Where is the Django prediction endpoint in views.py?",
+        "Reject unsupported endpoint"
+      ],
+      [
+        "What does this repository contain?",
+        "Datasets for seaborn examples"
+      ],
+      [
+        "What is the schema of penguins.csv?",
+        "344 rows, seven fields"
+      ]
+    ]
+  },
+  "sloria/TextBlob": {
+    "sha": "097833126e808787cbb4e08cf070dbed0dd15e69",
+    "cases": [
+      [
+        "What runtime dependencies are declared in pyproject.toml?",
+        "nltk>=3.9 at line 20"
+      ],
+      [
+        "Where is the TextBlob class defined?",
+        "src/textblob/blob.py line 610"
+      ],
+      [
+        "What is TextBlob used for?",
+        "Text processing and NLP"
+      ],
+      [
+        "Where is the BaseBlob class defined?",
+        "src/textblob/blob.py"
+      ],
+      [
+        "How does TextBlob split text into sentences?",
+        "sent_tokenize and construction of Sentence objects"
+      ]
+    ]
+  },
+  "sindresorhus/p-map": {
+    "sha": "0efc93a561d6b6953153eca1b610d3cf3488a95d",
+    "cases": [
+      [
+        "Which command runs the tests in package.json?",
+        "xo && ava && nz at line 23"
+      ],
+      [
+        "Where is pMapIterable defined?",
+        "index.js line 282"
+      ],
+      [
+        "How does pMap handle rejected promises?",
+        "stopOnError default and AggregateError"
+      ],
+      [
+        "What is the implementation location of pMapIterable?",
+        "index.js line 282"
+      ],
+      [
+        "What prevents pMapIterable from buffering unlimited results?",
+        "backpressure limit applies to pending promises"
+      ]
+    ]
+  }
+}

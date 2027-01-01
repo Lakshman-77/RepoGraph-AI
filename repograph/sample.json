@@ -1,0 +1,173 @@
+{
+  "repository": "pallets/itsdangerous",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "stats": {
+    "python_files": 15,
+    "indexed_files": 15,
+    "classes": 26,
+    "functions": 15,
+    "call_sites": 11
+  },
+  "warnings": [],
+  "functions": [
+    {
+      "name": "itsdangerous.encoding.base64_decode",
+      "file": "src/itsdangerous/encoding.py",
+      "line": 28,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L28"
+    },
+    {
+      "name": "itsdangerous.encoding.base64_encode",
+      "file": "src/itsdangerous/encoding.py",
+      "line": 20,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L20"
+    },
+    {
+      "name": "itsdangerous.encoding.bytes_to_int",
+      "file": "src/itsdangerous/encoding.py",
+      "line": 53,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L53"
+    },
+    {
+      "name": "itsdangerous.encoding.int_to_bytes",
+      "file": "src/itsdangerous/encoding.py",
+      "line": 49,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L49"
+    },
+    {
+      "name": "itsdangerous.encoding.want_bytes",
+      "file": "src/itsdangerous/encoding.py",
+      "line": 11,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L11"
+    },
+    {
+      "name": "itsdangerous.serializer.is_text_serializer",
+      "file": "src/itsdangerous/serializer.py",
+      "line": 33,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L33"
+    },
+    {
+      "name": "itsdangerous.signer._lazy_sha1",
+      "file": "src/itsdangerous/signer.py",
+      "line": 40,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L40"
+    },
+    {
+      "name": "itsdangerous.signer._make_keys_list",
+      "file": "src/itsdangerous/signer.py",
+      "line": 67,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L67"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_encoding.test_base64",
+      "file": "tests/test_itsdangerous/test_encoding.py",
+      "line": 18,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L18"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_encoding.test_base64_bad",
+      "file": "tests/test_itsdangerous/test_encoding.py",
+      "line": 25,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L25"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_encoding.test_int_bytes",
+      "file": "tests/test_itsdangerous/test_encoding.py",
+      "line": 33,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L33"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_encoding.test_want_bytes",
+      "file": "tests/test_itsdangerous/test_encoding.py",
+      "line": 12,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L12"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_serializer.coerce_str",
+      "file": "tests/test_itsdangerous/test_serializer.py",
+      "line": 28,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_serializer.py#L28"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_serializer.test_digests",
+      "file": "tests/test_itsdangerous/test_serializer.py",
+      "line": 186,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_serializer.py#L186"
+    },
+    {
+      "name": "tests.test_itsdangerous.test_signer.test_abstract_algorithm",
+      "file": "tests/test_itsdangerous/test_signer.py",
+      "line": 105,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_signer.py#L105"
+    }
+  ],
+  "calls": [
+    {
+      "caller": "itsdangerous.encoding.base64_decode",
+      "callee": "itsdangerous.encoding.want_bytes",
+      "line": 32,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L32"
+    },
+    {
+      "caller": "itsdangerous.encoding.base64_encode",
+      "callee": "itsdangerous.encoding.want_bytes",
+      "line": 24,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/encoding.py#L24"
+    },
+    {
+      "caller": "itsdangerous.signer._make_keys_list",
+      "callee": "itsdangerous.encoding.want_bytes",
+      "line": 71,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L71"
+    },
+    {
+      "caller": "itsdangerous.signer._make_keys_list",
+      "callee": "itsdangerous.encoding.want_bytes",
+      "line": 73,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/signer.py#L73"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_base64",
+      "callee": "itsdangerous.encoding.base64_decode",
+      "line": 21,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L21"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_base64",
+      "callee": "itsdangerous.encoding.base64_encode",
+      "line": 19,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L19"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_base64",
+      "callee": "itsdangerous.encoding.want_bytes",
+      "line": 22,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L22"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_base64_bad",
+      "callee": "itsdangerous.encoding.base64_decode",
+      "line": 27,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L27"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_int_bytes",
+      "callee": "itsdangerous.encoding.bytes_to_int",
+      "line": 36,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L36"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_int_bytes",
+      "callee": "itsdangerous.encoding.int_to_bytes",
+      "line": 34,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L34"
+    },
+    {
+      "caller": "tests.test_itsdangerous.test_encoding.test_want_bytes",
+      "callee": "itsdangerous.encoding.want_bytes",
+      "line": 13,
+      "url": "https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/tests/test_itsdangerous/test_encoding.py#L13"
+    }
+  ],
+  "snapshot": "206396dc31363d63a94e5907ae52ca6c096331bf19e5d90a3b3b06dcda0ea63c"
+}

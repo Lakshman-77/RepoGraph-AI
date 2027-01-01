@@ -1,0 +1,467 @@
+{
+  "snapshot": "0c1c75402ea78808490bd0a74d8d9cc446e3655668dc9dac00b6e21f768998a9",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "summary": {
+    "correct": 13,
+    "questions": 13,
+    "search": {
+      "recall_at_5": 0.8487,
+      "top1": 0.1538,
+      "median_ms": 7.86
+    },
+    "route": {
+      "recall_at_5": 0.9872,
+      "top1": 0.7692,
+      "median_ms": 8.43
+    }
+  },
+  "cases": [
+    {
+      "question": "Where is data encoded and decoded?",
+      "expected": "semantic",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.base64_encode",
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "search": {
+        "names": [
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 9.96
+      },
+      "route": {
+        "names": [
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 8.88
+      },
+      "selected": "semantic",
+      "selected_direction": null,
+      "correct": true
+    },
+    {
+      "question": "How is base64 decoded?",
+      "expected": "semantic",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "route": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 8.84
+      },
+      "selected": "semantic",
+      "selected_direction": null,
+      "correct": true,
+      "search": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 7.58
+      }
+    },
+    {
+      "question": "Convert an integer to bytes",
+      "expected": "semantic",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.int_to_bytes"
+      ],
+      "search": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 7.39
+      },
+      "route": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 8.47
+      },
+      "selected": "semantic",
+      "selected_direction": null,
+      "correct": true
+    },
+    {
+      "question": "Convert text to bytes",
+      "expected": "semantic",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "route": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str",
+          "itsdangerous.encoding.base64_decode"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 8.43
+      },
+      "selected": "semantic",
+      "selected_direction": null,
+      "correct": true,
+      "search": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str",
+          "itsdangerous.encoding.base64_decode"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 7.22
+      }
+    },
+    {
+      "question": "Turn bytes into an integer",
+      "expected": "semantic",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.bytes_to_int"
+      ],
+      "search": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 7.22
+      },
+      "route": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 8.49
+      },
+      "selected": "semantic",
+      "selected_direction": null,
+      "correct": true
+    },
+    {
+      "question": "What calls base64_decode?",
+      "expected": "graph",
+      "direction": "callers",
+      "labels": [
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "tests.test_itsdangerous.test_encoding.test_base64_bad"
+      ],
+      "route": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 3.1
+      },
+      "selected": "graph",
+      "selected_direction": "callers",
+      "correct": true,
+      "search": {
+        "names": [
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 7.21
+      }
+    },
+    {
+      "question": "What does base64_encode call?",
+      "expected": "graph",
+      "direction": "callees",
+      "labels": [
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "search": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 7.58
+      },
+      "route": {
+        "names": [
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 2.84
+      },
+      "selected": "graph",
+      "selected_direction": "callees",
+      "correct": true
+    },
+    {
+      "question": "What functions does test_int_bytes call?",
+      "expected": "graph",
+      "direction": "callees",
+      "labels": [
+        "itsdangerous.encoding.bytes_to_int",
+        "itsdangerous.encoding.int_to_bytes"
+      ],
+      "route": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 2.55
+      },
+      "selected": "graph",
+      "selected_direction": "callees",
+      "correct": true,
+      "search": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "tests.test_itsdangerous.test_encoding.test_base64"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 8.86
+      }
+    },
+    {
+      "question": "What could be affected if I change want_bytes?",
+      "expected": "hybrid",
+      "direction": "callers",
+      "labels": [
+        "itsdangerous.encoding.base64_decode",
+        "itsdangerous.encoding.base64_encode",
+        "itsdangerous.signer._make_keys_list",
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "tests.test_itsdangerous.test_encoding.test_base64_bad",
+        "tests.test_itsdangerous.test_encoding.test_want_bytes"
+      ],
+      "search": {
+        "names": [
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.encoding.bytes_to_int",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "itsdangerous.encoding.base64_encode"
+        ],
+        "recall": 0.3333333333333333,
+        "top1": false,
+        "ms": 8.5
+      },
+      "route": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.signer._make_keys_list"
+        ],
+        "recall": 0.8333333333333334,
+        "top1": true,
+        "ms": 10.27
+      },
+      "selected": "hybrid",
+      "selected_direction": "callers",
+      "correct": true
+    },
+    {
+      "question": "What does test_base64_bad call directly or indirectly?",
+      "expected": "graph",
+      "direction": "callees",
+      "labels": [
+        "itsdangerous.encoding.base64_decode",
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "route": {
+        "names": [
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 3.1
+      },
+      "selected": "graph",
+      "selected_direction": "callees",
+      "correct": true,
+      "search": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_serializer.test_digests"
+        ],
+        "recall": 0.5,
+        "top1": false,
+        "ms": 8.03
+      }
+    },
+    {
+      "question": "Where is base64_decode defined?",
+      "expected": "symbol",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "search": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 8.42
+      },
+      "route": {
+        "names": [
+          "itsdangerous.encoding.base64_decode"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 1.57
+      },
+      "selected": "symbol",
+      "selected_direction": null,
+      "correct": true
+    },
+    {
+      "question": "Find the definition of int_to_bytes()",
+      "expected": "symbol",
+      "direction": null,
+      "labels": [
+        "itsdangerous.encoding.int_to_bytes"
+      ],
+      "route": {
+        "names": [
+          "itsdangerous.encoding.int_to_bytes"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 1.62
+      },
+      "selected": "symbol",
+      "selected_direction": null,
+      "correct": true,
+      "search": {
+        "names": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "recall": 1.0,
+        "top1": false,
+        "ms": 7.86
+      }
+    },
+    {
+      "question": "What could break if I change encoding?",
+      "expected": "hybrid",
+      "direction": "callers",
+      "labels": [
+        "tests.test_itsdangerous.test_encoding.test_int_bytes",
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "tests.test_itsdangerous.test_encoding.test_base64_bad",
+        "tests.test_itsdangerous.test_encoding.test_want_bytes",
+        "itsdangerous.signer._make_keys_list"
+      ],
+      "search": {
+        "names": [
+          "tests.test_itsdangerous.test_serializer.coerce_str",
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad"
+        ],
+        "recall": 0.2,
+        "top1": false,
+        "ms": 7.9
+      },
+      "route": {
+        "names": [
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.signer._make_keys_list"
+        ],
+        "recall": 1.0,
+        "top1": true,
+        "ms": 10.25
+      },
+      "selected": "hybrid",
+      "selected_direction": "callers",
+      "correct": true
+    }
+  ]
+}

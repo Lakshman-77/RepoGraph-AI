@@ -1,0 +1,353 @@
+{
+  "repository": "pallets/itsdangerous",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "warnings": [],
+  "snapshot": "0c1c75402ea78808490bd0a74d8d9cc446e3655668dc9dac00b6e21f768998a9",
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks": 16,
+  "call_sites": 11,
+  "summary": {
+    "lookup": {
+      "search": {
+        "top1": 0.4,
+        "recall_at_5": 1.0,
+        "median_ms": 8.88
+      },
+      "ask": {
+        "top1": 0.4,
+        "recall_at_5": 1.0,
+        "median_ms": 10.55
+      }
+    },
+    "dependency": {
+      "search": {
+        "top1": 0,
+        "recall_at_5": 0.7667,
+        "median_ms": 9.2
+      },
+      "ask": {
+        "top1": 1,
+        "recall_at_5": 0.9667,
+        "median_ms": 11.15
+      }
+    }
+  },
+  "cases": [
+    {
+      "query": "Where is data encoded and decoded?",
+      "expected": [
+        "itsdangerous.encoding.base64_encode",
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "direction": "both",
+      "group": "lookup",
+      "search": {
+        "retrieved": [
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str"
+        ],
+        "latency_ms": 9.55,
+        "top1": true,
+        "recall": 1.0
+      },
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.want_bytes",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_serializer.coerce_str"
+        ],
+        "latency_ms": 12.83,
+        "top1": true,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "How is base64 decoded?",
+      "expected": [
+        "itsdangerous.encoding.base64_decode"
+      ],
+      "direction": "both",
+      "group": "lookup",
+      "ask": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad"
+        ],
+        "latency_ms": 10.79,
+        "top1": false,
+        "recall": 1.0
+      },
+      "search": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "latency_ms": 8.73,
+        "top1": false,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "Convert an integer to bytes",
+      "expected": [
+        "itsdangerous.encoding.int_to_bytes"
+      ],
+      "direction": "both",
+      "group": "lookup",
+      "search": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "latency_ms": 8.98,
+        "top1": false,
+        "recall": 1.0
+      },
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "latency_ms": 10.41,
+        "top1": false,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "Convert text to bytes",
+      "expected": [
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "direction": "both",
+      "group": "lookup",
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str"
+        ],
+        "latency_ms": 10.36,
+        "top1": false,
+        "recall": 1.0
+      },
+      "search": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_serializer.coerce_str",
+          "itsdangerous.encoding.base64_decode"
+        ],
+        "latency_ms": 8.83,
+        "top1": false,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "Turn bytes into an integer",
+      "expected": [
+        "itsdangerous.encoding.bytes_to_int"
+      ],
+      "direction": "both",
+      "group": "lookup",
+      "search": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "latency_ms": 8.88,
+        "top1": true,
+        "recall": 1.0
+      },
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "itsdangerous.encoding.int_to_bytes",
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes"
+        ],
+        "latency_ms": 10.55,
+        "top1": true,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "What calls base64_decode?",
+      "expected": [
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "tests.test_itsdangerous.test_encoding.test_base64_bad"
+      ],
+      "direction": "callers",
+      "group": "dependency",
+      "ask": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad"
+        ],
+        "latency_ms": 11.44,
+        "top1": true,
+        "recall": 1.0
+      },
+      "search": {
+        "retrieved": [
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "latency_ms": 8.56,
+        "top1": false,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "What does base64_encode call?",
+      "expected": [
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "direction": "callees",
+      "group": "dependency",
+      "search": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "latency_ms": 9.2,
+        "top1": false,
+        "recall": 1.0
+      },
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "latency_ms": 10.58,
+        "top1": true,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "What functions does test_int_bytes call?",
+      "expected": [
+        "itsdangerous.encoding.bytes_to_int",
+        "itsdangerous.encoding.int_to_bytes"
+      ],
+      "direction": "callees",
+      "group": "dependency",
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes"
+        ],
+        "latency_ms": 11.22,
+        "top1": true,
+        "recall": 1.0
+      },
+      "search": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.encoding.bytes_to_int",
+          "itsdangerous.encoding.int_to_bytes",
+          "tests.test_itsdangerous.test_encoding.test_base64"
+        ],
+        "latency_ms": 9.3,
+        "top1": false,
+        "recall": 1.0
+      }
+    },
+    {
+      "query": "What could be affected if I change want_bytes?",
+      "expected": [
+        "itsdangerous.encoding.base64_decode",
+        "itsdangerous.encoding.base64_encode",
+        "itsdangerous.signer._make_keys_list",
+        "tests.test_itsdangerous.test_encoding.test_base64",
+        "tests.test_itsdangerous.test_encoding.test_base64_bad",
+        "tests.test_itsdangerous.test_encoding.test_want_bytes"
+      ],
+      "direction": "callers",
+      "group": "dependency",
+      "search": {
+        "retrieved": [
+          "itsdangerous.encoding.want_bytes",
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.encoding.bytes_to_int",
+          "tests.test_itsdangerous.test_encoding.test_int_bytes",
+          "itsdangerous.encoding.base64_encode"
+        ],
+        "latency_ms": 9.32,
+        "top1": false,
+        "recall": 0.3333333333333333
+      },
+      "ask": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_want_bytes",
+          "itsdangerous.encoding.base64_encode",
+          "itsdangerous.encoding.base64_decode",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.signer._make_keys_list"
+        ],
+        "latency_ms": 10.07,
+        "top1": true,
+        "recall": 0.8333333333333334
+      }
+    },
+    {
+      "query": "What does test_base64_bad call directly or indirectly?",
+      "expected": [
+        "itsdangerous.encoding.base64_decode",
+        "itsdangerous.encoding.want_bytes"
+      ],
+      "direction": "callees",
+      "group": "dependency",
+      "ask": {
+        "retrieved": [
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.want_bytes"
+        ],
+        "latency_ms": 11.15,
+        "top1": true,
+        "recall": 1.0
+      },
+      "search": {
+        "retrieved": [
+          "tests.test_itsdangerous.test_encoding.test_base64_bad",
+          "tests.test_itsdangerous.test_encoding.test_base64",
+          "itsdangerous.encoding.base64_decode",
+          "itsdangerous.encoding.base64_encode",
+          "tests.test_itsdangerous.test_serializer.test_digests"
+        ],
+        "latency_ms": 8.85,
+        "top1": false,
+        "recall": 0.5
+      }
+    }
+  ]
+}

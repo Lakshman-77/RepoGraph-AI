@@ -1,0 +1,4 @@
+-r requirements.txt
+sentence-transformers==5.7.0
+psycopg[binary]==3.3.10
+pypdf==7.4.2

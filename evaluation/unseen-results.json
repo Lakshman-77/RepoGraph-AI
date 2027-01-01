@@ -1,0 +1,448 @@
+{
+  "repeats": 2,
+  "model": "Qwen2.5-3B-Instruct Q4_K_M",
+  "runs": [
+    {
+      "group": "generated",
+      "query": "Explain escape_silent. What happens for None and other inputs?",
+      "repository": "pallets/markupsafe",
+      "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "answer": "For None, it returns an empty Markup. [1]\nFor other inputs, it calls escape function. [1]\nIt treats None as the empty string. [1]",
+      "citations": [
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L48-L61",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L59-L59",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L61-L61",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L178-L178",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L180-L180"
+      ],
+      "checks": [
+        {
+          "pattern": "None.*(?:empty|Markup\\()|empty.*None",
+          "file": "src/markupsafe/__init__.py",
+          "line": 59,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "\\bescape\\b",
+          "file": "src/markupsafe/__init__.py",
+          "line": 61,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 6.23
+    },
+    {
+      "group": "generated",
+      "query": "Explain escape_silent. What happens for None and other inputs?",
+      "repository": "pallets/markupsafe",
+      "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "answer": "For None, it returns an empty Markup object. [1]\nFor other inputs, it escapes the input and returns a Markup object. [1]\nFor example, escape_silent(None) returns Markup('') and escape_silent('safe string') returns Markup('safe string'). [1]",
+      "citations": [
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L48-L61",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L59-L59",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L61-L61",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L178-L178",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L180-L180"
+      ],
+      "checks": [
+        {
+          "pattern": "None.*(?:empty|Markup\\()|empty.*None",
+          "file": "src/markupsafe/__init__.py",
+          "line": 59,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "\\bescape\\b",
+          "file": "src/markupsafe/__init__.py",
+          "line": 61,
+          "matched": false,
+          "supported": false
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": false,
+      "attempt": 2,
+      "seconds": 5.27
+    },
+    {
+      "group": "generated",
+      "query": "Explain soft_str. What happens to an existing string?",
+      "repository": "pallets/markupsafe",
+      "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "answer": "For an existing string, soft_str returns the string unchanged. [1]\nFor other types, it converts them to a string. [1]\nIt preserves the Markup class for strings. [1]",
+      "citations": [
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L64-L81",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L206-L206",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L207-L207"
+      ],
+      "checks": [
+        {
+          "pattern": "unchanged|original|as.is|preserv|itself|same (?:string|object)|without (?:conversion|modification)",
+          "file": "src/markupsafe/__init__.py",
+          "line": 81,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "str\\(|convert.*string",
+          "file": "src/markupsafe/__init__.py",
+          "line": 79,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 6.88
+    },
+    {
+      "group": "generated",
+      "query": "Explain soft_str. What happens to an existing string?",
+      "repository": "pallets/markupsafe",
+      "commit": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "answer": "For an existing string, soft_str returns the string unchanged. [1]\nFor other types, it converts them to a string. [1]\nIt preserves the Markup class for strings. [1]",
+      "citations": [
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/src/markupsafe/__init__.py#L64-L81",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L206-L206",
+        "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/tests/test_markupsafe.py#L207-L207"
+      ],
+      "checks": [
+        {
+          "pattern": "unchanged|original|as.is|preserv|itself|same (?:string|object)|without (?:conversion|modification)",
+          "file": "src/markupsafe/__init__.py",
+          "line": 81,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "str\\(|convert.*string",
+          "file": "src/markupsafe/__init__.py",
+          "line": 79,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 3.95
+    },
+    {
+      "group": "generated",
+      "query": "Explain escapeStringRegexp. What happens to non-string input and hyphens?",
+      "repository": "sindresorhus/escape-string-regexp",
+      "commit": "a7f7dabaf336bda98d2166848af15d9168b10bcf",
+      "answer": "EscapeStringRegexp takes a string input and escapes special characters. [1]\nNon-string inputs throw a TypeError. [1]\nHyphens are escaped with '\\x2d' to avoid special meaning in regex. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/escape-string-regexp/blob/a7f7dabaf336bda98d2166848af15d9168b10bcf/index.js#L1-L11"
+      ],
+      "checks": [
+        {
+          "pattern": "TypeError",
+          "file": "index.js",
+          "line": 3,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "x2d",
+          "file": "index.js",
+          "line": 10,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 6.51
+    },
+    {
+      "group": "generated",
+      "query": "Explain escapeStringRegexp. What happens to non-string input and hyphens?",
+      "repository": "sindresorhus/escape-string-regexp",
+      "commit": "a7f7dabaf336bda98d2166848af15d9168b10bcf",
+      "answer": "EscapeStringRegexp takes a string and escapes characters with special meaning in regular expressions. [1]\nIf the input is not a string, it throws a TypeError. [1]\nIt replaces special characters with their escaped versions. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/escape-string-regexp/blob/a7f7dabaf336bda98d2166848af15d9168b10bcf/index.js#L1-L11"
+      ],
+      "checks": [
+        {
+          "pattern": "TypeError",
+          "file": "index.js",
+          "line": 3,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "x2d",
+          "file": "index.js",
+          "line": 10,
+          "matched": false,
+          "supported": false
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": false,
+      "attempt": 2,
+      "seconds": 4.68
+    },
+    {
+      "group": "generated",
+      "query": "Explain decimalDigits. How are fractions and NaN handled?",
+      "repository": "sindresorhus/pretty-ms",
+      "commit": "a0410bb189906b25000fc118ce06ba84c07971c6",
+      "answer": "The decimalDigits function checks if value is a number and not NaN, then truncates and limits it to a maximum of MAX_DECIMAL_DIGITS. [1]\nFor non-NaN numbers, it truncates the number and ensures it's within the range of 0 to MAX_DECIMAL_DIGITS. [1]\nFor NaN, it returns the defaultValue. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/pretty-ms/blob/a0410bb189906b25000fc118ce06ba84c07971c6/index.js#L11-L13",
+        "https://github.com/sindresorhus/pretty-ms/blob/a0410bb189906b25000fc118ce06ba84c07971c6/index.js#L127-L127",
+        "https://github.com/sindresorhus/pretty-ms/blob/a0410bb189906b25000fc118ce06ba84c07971c6/index.js#L157-L157"
+      ],
+      "checks": [
+        {
+          "pattern": "trunc",
+          "file": "index.js",
+          "line": 12,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "defaultValue|default value",
+          "file": "index.js",
+          "line": 13,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "NaN",
+          "file": "index.js",
+          "line": 11,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 7.8
+    },
+    {
+      "group": "generated",
+      "query": "Explain decimalDigits. How are fractions and NaN handled?",
+      "repository": "sindresorhus/pretty-ms",
+      "commit": "a0410bb189906b25000fc118ce06ba84c07971c6",
+      "answer": "The decimalDigits function checks if the input is a number and not NaN. [1]\nIf valid, it truncates the number, ensures it's non-negative, and limits it to a maximum of MAX_DECIMAL_DIGITS. [1]\nOtherwise, it returns the provided default value. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/pretty-ms/blob/a0410bb189906b25000fc118ce06ba84c07971c6/index.js#L11-L13",
+        "https://github.com/sindresorhus/pretty-ms/blob/a0410bb189906b25000fc118ce06ba84c07971c6/index.js#L127-L127",
+        "https://github.com/sindresorhus/pretty-ms/blob/a0410bb189906b25000fc118ce06ba84c07971c6/index.js#L157-L157"
+      ],
+      "checks": [
+        {
+          "pattern": "trunc",
+          "file": "index.js",
+          "line": 12,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "defaultValue|default value",
+          "file": "index.js",
+          "line": 13,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "NaN",
+          "file": "index.js",
+          "line": 11,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 5.83
+    },
+    {
+      "group": "generated",
+      "query": "Explain assertDefined. How is a function-valued message handled?",
+      "repository": "sindresorhus/ts-extras",
+      "commit": "ce1c164b52906b77dd76522f2c5ecef12b251087",
+      "answer": "The assertDefined function ensures that the provided value is not undefined. If value is undefined, it throws a TypeError with a message. The message is either a function that returns a string or a string literal. If message is a function, it is invoked to generate the error message. If message is a string, it is used directly. [1]\nThe function checks if value is undefined using the isDefined function. If value is undefined, it throws a TypeError with the message generated from message. The entire accepted range for value includes undefined, null, and any object type. The function does not accept null as a valid value. [1]\nWhen typeof message === 'function', the function invokes message(), which is the callback function. If message is a string, it is used directly. The function throws a TypeError with the message if value is undefined. The entire accepted range for value includes undefined, null, and any object type. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-defined.ts#L32-L36",
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-defined.ts#L33-L33"
+      ],
+      "checks": [
+        {
+          "pattern": "TypeError",
+          "file": "source/assert-defined.ts",
+          "line": 34,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "message\\(\\)|(?:call|invok|execut).*message|message.*(?:call|invok|execut)",
+          "file": "source/assert-defined.ts",
+          "line": 34,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 30.18
+    },
+    {
+      "group": "generated",
+      "query": "Explain assertDefined. How is a function-valued message handled?",
+      "repository": "sindresorhus/ts-extras",
+      "commit": "ce1c164b52906b77dd76522f2c5ecef12b251087",
+      "answer": "The assertDefined function ensures that the provided value is not undefined. If value is undefined, it throws a TypeError with a message. The message is either a function that returns a string or a string literal. If message is a function, it is invoked to generate the error message. If message is a string, it is used directly. [1]\nThe function checks if value is undefined using the isDefined function. If value is undefined, it throws a TypeError with the message generated from message. The entire accepted range for value includes undefined, null, and any object type. The function does not accept null as a valid value. [1]\nWhen typeof message === 'function', the function invokes message(), which is the callback function. If message is a string, it is used directly. The function throws a TypeError with the message if value is undefined. The entire accepted range for value includes undefined, null, and any object type. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-defined.ts#L32-L36",
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-defined.ts#L33-L33"
+      ],
+      "checks": [
+        {
+          "pattern": "TypeError",
+          "file": "source/assert-defined.ts",
+          "line": 34,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "message\\(\\)|(?:call|invok|execut).*message|message.*(?:call|invok|execut)",
+          "file": "source/assert-defined.ts",
+          "line": 34,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 58.39
+    },
+    {
+      "group": "generated",
+      "query": "Explain assertNever. What appears in the thrown error?",
+      "repository": "sindresorhus/ts-extras",
+      "commit": "ce1c164b52906b77dd76522f2c5ecef12b251087",
+      "answer": "The assertNever function throws an error with a message indicating the value is unreachable. [1]\nThe function takes a parameter value of type never. [1]\nThe error message includes the interpolated value using describeValue. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-never.ts#L39-L41",
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-never.ts#L40-L40"
+      ],
+      "checks": [
+        {
+          "pattern": "Unreachable",
+          "file": "source/assert-never.ts",
+          "line": 40,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "describeValue",
+          "file": "source/assert-never.ts",
+          "line": 40,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 1,
+      "seconds": 28.73
+    },
+    {
+      "group": "generated",
+      "query": "Explain assertNever. What appears in the thrown error?",
+      "repository": "sindresorhus/ts-extras",
+      "commit": "ce1c164b52906b77dd76522f2c5ecef12b251087",
+      "answer": "The assertNever function throws an error with a message indicating the value is unreachable. [1]\nThe function takes a parameter value of type never. [1]\nThe error message includes the interpolated value using describeValue. [1]",
+      "citations": [
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-never.ts#L39-L41",
+        "https://github.com/sindresorhus/ts-extras/blob/ce1c164b52906b77dd76522f2c5ecef12b251087/source/assert-never.ts#L40-L40"
+      ],
+      "checks": [
+        {
+          "pattern": "Unreachable",
+          "file": "source/assert-never.ts",
+          "line": 40,
+          "matched": true,
+          "supported": true
+        },
+        {
+          "pattern": "describeValue",
+          "file": "source/assert-never.ts",
+          "line": 40,
+          "matched": true,
+          "supported": true
+        }
+      ],
+      "valid": 1,
+      "invalid": 0,
+      "strategy": "local AI",
+      "modeOK": true,
+      "forbidden": false,
+      "passed": true,
+      "attempt": 2,
+      "seconds": 28.88
+    }
+  ]
+}

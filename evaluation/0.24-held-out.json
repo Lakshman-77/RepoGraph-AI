@@ -1,0 +1,152 @@
+{
+  "pallets-eco/flask-mail": {
+    "sha": "98203358d836788ab96e6125489895d71e9d99a3",
+    "cases": [
+      [
+        "Explain this repository in brief.",
+        "Flask extension for sending email from an application."
+      ],
+      [
+        "Where is sending an email to an SMTP server implemented?",
+        "Connection.send hands message bytes and addresses to self.host.sendmail when a host exists. configure_host sets up the SMTP connection."
+      ],
+      [
+        "What happens when Connection.send is called without recipients?",
+        "With assertions enabled, the first assertion rejects an empty send_to with an AssertionError before sending."
+      ],
+      [
+        "Trace how Mail.send opens a connection and passes the message along for delivery.",
+        "Mail inherits send from _MailMixin. It enters self.connect(), calls message.send(connection), which invokes connection.send(self). After validation the connection calls sendmail if a host is present."
+      ],
+      [
+        "Which Kafka topic is required for outgoing email?",
+        "No required Kafka topic found. The implementation uses SMTP."
+      ]
+    ]
+  },
+  "python-excel/xlrd": {
+    "sha": "a95e462c3fe43d282d0a46e3ab41a883f6b0b12f",
+    "cases": [
+      [
+        "What problem does this package solve?",
+        "Reads data and formatting from historical .xls workbooks."
+      ],
+      [
+        "Where is looking up a worksheet by its name implemented?",
+        "Book.sheet_by_name looks up the sheet name, then calls sheet_by_index."
+      ],
+      [
+        "What does Book.sheet_by_name do if the sheet does not exist?",
+        "A failed list lookup raises ValueError, which the method translates to XLRDError with the missing sheet name."
+      ],
+      [
+        "Trace how open_workbook checks the spreadsheet format and loads an Excel workbook.",
+        "open_workbook uses inspect_format, rejects recognized non-xls formats with XLRDError, calls open_workbook_xls otherwise and returns the book."
+      ],
+      [
+        "Where does the reader load ExpenseModel.pkl?",
+        "No ExpenseModel.pkl loader found. The reader opens spreadsheets."
+      ]
+    ]
+  },
+  "matthewwithanm/python-markdownify": {
+    "sha": "dc6ad25cf1f7f4925b202f141d9de4c464d479c6",
+    "cases": [
+      [
+        "Give me the gist of this project.",
+        "Converts HTML to Markdown."
+      ],
+      [
+        "Where is converting an HTML link into Markdown implemented?",
+        "MarkdownConverter.convert_a reads href and link text, handling link formatting."
+      ],
+      [
+        "What does MarkdownConverter.convert_img return when there is no alt text?",
+        "The alt text defaults to an empty string. Returns that string for suppressed inline images and otherwise an image with empty brackets and the source and optional title."
+      ],
+      [
+        "Trace how markdownify passes HTML to the converter and produces Markdown text.",
+        "markdownify creates MarkdownConverter with the options, calls convert, parses with BeautifulSoup, and delegates via convert_soup to process_tag to produce the result."
+      ],
+      [
+        "Which Redis database is required to convert headings?",
+        "No required Redis database found for HTML conversion."
+      ]
+    ]
+  },
+  "helloflask/flask-dropzone": {
+    "sha": "ecfc4156c6d10c46c0b3a1243d17b9d9f388d411",
+    "cases": [
+      [
+        "What is this library for?",
+        "Integrates Dropzone.js with Flask file uploads."
+      ],
+      [
+        "Where is rendering the file upload form implemented on the Python side?",
+        "_Dropzone.create constructs the upload form, or a div when used within a form."
+      ],
+      [
+        "What does Dropzone.init_app do with the Flask application?",
+        "Registers the static blueprint, stores the helper under extensions, registers a template context processor and sets application defaults."
+      ],
+      [
+        "Trace how Dropzone.load_js chooses a JavaScript resource and returns markup on the Python side.",
+        "The prompt uses the extension class name. The actual helper is _Dropzone.load_js. It chooses a local or versioned CDN script, lets js_url override that choice and returns Markup."
+      ],
+      [
+        "Explain the JavaScript implementation of drag and drop.",
+        "JavaScript implementation is outside Python chat scope."
+      ]
+    ]
+  },
+  "codingjoe/django-select2": {
+    "sha": "8f03e2cac8ac50b325c834f62826d8855ee6a437",
+    "cases": [
+      [
+        "Can you summarize this repo in plain English?",
+        "Adds autocomplete fields for Django using Select2."
+      ],
+      [
+        "Where is filtering search results by a search term implemented?",
+        "ModelSelect2Mixin.filter_queryset applies search fields and term matching to a queryset."
+      ],
+      [
+        "How does AutoResponseView.get handle a missing search term?",
+        "The term keyword takes priority, followed by the request query parameter. Absence of both gives the empty string."
+      ],
+      [
+        "Trace how AutoResponseView.get obtains results and returns JSON to the browser.",
+        "Get the widget and term, filter the queryset using the widget, get paginated context, map objects with result_from_instance, and return JSON containing results and more."
+      ],
+      [
+        "Where is the JavaScript implementation of the widget?",
+        "The widget JavaScript is outside the Python implementation scope."
+      ]
+    ]
+  },
+  "miguelgrinberg/Flask-PageDown": {
+    "sha": "172c15ddb20f2d04ced229803506b93599948033",
+    "cases": [
+      [
+        "What is this project about?",
+        "Integrates the PageDown Markdown editor with Flask and Flask-WTF."
+      ],
+      [
+        "Where is the Python code that includes the editor scripts in a page?",
+        "_pagedown.include_pagedown returns Markup for the converter and sanitizer script tags."
+      ],
+      [
+        "What does PageDown.init_app register with Flask?",
+        "Registers a _pagedown instance under the pagedown extension key and a context processor."
+      ],
+      [
+        "Trace how PageDown.init_app makes the editor helper available in templates.",
+        "Ensure the extensions map exists, store the helper, and register a context processor returning the current app’s helper to templates."
+      ],
+      [
+        "How does the JavaScript preview implementation work?",
+        "Browser preview JavaScript is outside the Python implementation scope."
+      ]
+    ]
+  }
+}

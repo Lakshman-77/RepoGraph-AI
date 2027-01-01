@@ -1,0 +1,152 @@
+{
+  "more-itertools/more-itertools": {
+    "sha": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+    "cases": [
+      [
+        "What is this library for? Give a usage example and its result.",
+        "Additional tools for iterables, e.g. flattening [(0,1),(2,3)] produces 0,1,2,3."
+      ],
+      [
+        "Where is the chunked function defined?",
+        "more_itertools/more.py line 215."
+      ],
+      [
+        "What happens to the last group in chunked when strict is true and the group is too short?",
+        "Iteration raises ValueError before yielding an incomplete final group."
+      ],
+      [
+        "How does peekable let me inspect the next item without losing it when I call next?",
+        "peek fills an empty cache from the underlying iterator and reads the head without removing it. next pops the cache first."
+      ],
+      [
+        "Which Redis database should I configure before grouping items?",
+        "No Redis requirement for grouping."
+      ]
+    ]
+  },
+  "HBNetwork/python-decouple": {
+    "sha": "0573e6f96637f08fb4cb85e0552f0622d36827d4",
+    "cases": [
+      [
+        "What does this package do? Give a usage example.",
+        "Separate configuration from code, for example config('DEBUG', default=False, cast=bool)."
+      ],
+      [
+        "Where is the Config class defined?",
+        "decouple.py line 61."
+      ],
+      [
+        "If a variable exists both in the environment and the configuration file, which value wins?",
+        "Environment variable wins because the environment is checked before the repository."
+      ],
+      [
+        "How does Config.get handle a missing key with no default, and when does it apply the cast?",
+        "Missing key without default raises UndefinedValueError. A found or default value is cast after selection."
+      ],
+      [
+        "Where does admin_server.py implement the dashboard?",
+        "No admin_server.py."
+      ]
+    ]
+  },
+  "visionmedia/bytes.js": {
+    "sha": "9ddc13b6c66e0cb293616fba246e05db4b6cef4d",
+    "cases": [
+      [
+        "What does this package do? Show a conversion and its result.",
+        "Convert byte counts and size strings. bytes('1KB') gives 1024."
+      ],
+      [
+        "What command runs the tests according to package.json?",
+        "mocha --check-leaks --reporter spec"
+      ],
+      [
+        "What does parse return for a string with no numeric prefix such as \"hello\"?",
+        "hello returns null because parseInt gives NaN after the unit match fails."
+      ],
+      [
+        "How does the exported bytes function decide whether to parse or format a value?",
+        "Strings go to parse, numbers to format with options, other types return null."
+      ],
+      [
+        "Which Kafka broker must I install before converting values?",
+        "No Kafka requirement."
+      ]
+    ]
+  },
+  "component/escape-html": {
+    "sha": "b42947eefa79efff01b3fe988c4c7e7b051ec8d8",
+    "cases": [
+      [
+        "What does this library do? Give a usage example and its result.",
+        "Escape special HTML characters, for example < becomes &lt;."
+      ],
+      [
+        "What command runs the tests in package.json?",
+        "mocha test/"
+      ],
+      [
+        "Which characters are escaped and what happens if the input has no matching characters?",
+        "Double and single quotes, ampersand, less-than and greater-than. No match returns the converted string unchanged."
+      ],
+      [
+        "How does escapeHtml rebuild the string around multiple matches without losing the text between them?",
+        "Scan from the first match. Append untouched slices between matches, advance lastIndex, append replacements then remaining suffix."
+      ],
+      [
+        "Where is the React interface in AdminConsole.ts?",
+        "No AdminConsole.ts."
+      ]
+    ]
+  },
+  "sindresorhus/p-throttle": {
+    "sha": "a0d20bf8c1a5f0067b1dce529b1ff013878591d3",
+    "cases": [
+      [
+        "What does this package do? Give a short usage example.",
+        "Rate-limit promise-returning calls without discarding them. Create a throttle with limit and interval, then wrap a function."
+      ],
+      [
+        "Where is the pThrottle function defined?",
+        "index.js line 21."
+      ],
+      [
+        "What is the difference between strict mode and the default throttling algorithm?",
+        "Windowed default versus more expensive strict tracking of individual calls over the interval."
+      ],
+      [
+        "What happens to queued calls when the abort signal fires and how are timers handled?",
+        "Clears queued timers, rejects queued calls with signal.reason, empties the queue and resets timing state."
+      ],
+      [
+        "Which PostgreSQL server is required to persist the queue?",
+        "No PostgreSQL requirement."
+      ]
+    ]
+  },
+  "tinylibs/tinybench": {
+    "sha": "6b79b610c31f5ffebf478681f5981974e4453a59",
+    "cases": [
+      [
+        "What does this project do? Show a simple usage example.",
+        "JavaScript benchmarking. Create Bench, add a task and run the benchmark."
+      ],
+      [
+        "What is the test script in package.json?",
+        "vitest run"
+      ],
+      [
+        "What is the difference between run and runSync in Bench?",
+        "run is asynchronous and returns a promise. runSync returns tasks synchronously and disallows concurrency."
+      ],
+      [
+        "How does Bench.add register a task and what happens if I reuse a task name?",
+        "Creates a Task and stores it by name in the tasks map. Duplicate names throw Error."
+      ],
+      [
+        "How do I load the trained model from benchmark.pkl?",
+        "No benchmark.pkl."
+      ]
+    ]
+  }
+}

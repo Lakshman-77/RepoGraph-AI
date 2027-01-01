@@ -1,0 +1,236 @@
+{
+  "python-hyper/h11": {
+    "sha": "db194cfc436a6f803cc5f0640029f5453d025f0e",
+    "cases": [
+      [
+        "What does this project do in plain English?",
+        "Python HTTP/1.1 protocol implementation with application-provided I/O."
+      ],
+      [
+        "Where is parsing an incoming HTTP request implemented?",
+        "maybe_read_from_IDLE_client extracts lines, validates the request line and constructs a Request from headers and matches."
+      ],
+      [
+        "What does Connection.next_event do if there is not enough data for a complete event?",
+        "Normally returns NEED_DATA. An oversized incomplete buffer or unexpected peer closure raises RemoteProtocolError."
+      ],
+      [
+        "Trace how Connection.send turns an event into bytes and what it returns on connection closure.",
+        "send delegates to send_with_data_passthrough. After processing the event that helper returns None on ConnectionClosed or collects bytes via the writer. send preserves None or joins the byte pieces."
+      ],
+      [
+        "Which Redis database does the HTTP parser require?",
+        "No Redis dependency found for parsing."
+      ]
+    ],
+    "retrieval": {
+      "Where is parsing an incoming HTTP request implemented?": [
+        "h11/_readers.py",
+        "h11._readers.maybe_read_from_IDLE_client"
+      ],
+      "What does Connection.next_event do if there is not enough data for a complete event?": [
+        "h11/_connection.py",
+        "h11._connection.Connection.next_event"
+      ],
+      "Trace how Connection.send turns an event into bytes and what it returns on connection closure.": [
+        "h11/_connection.py",
+        "h11._connection.Connection.send"
+      ]
+    }
+  },
+  "corydolphin/flask-cors": {
+    "sha": "ad4f355791dc251227a48a35419f5f144e44a22f",
+    "cases": [
+      [
+        "Explain this repository in brief.",
+        "Flask extension to handle cross-origin requests."
+      ],
+      [
+        "Where is deciding which request origins are allowed implemented?",
+        "get_cors_origins checks wildcard policy and request origin pattern matches."
+      ],
+      [
+        "What happens when get_cors_origins receives no request origin?",
+        "With no origin, always_send disabled returns None. With it enabled, a wildcard returns None for credentials or a wildcard otherwise. Explicit origins return sorted strings."
+      ],
+      [
+        "Trace how set_cors_headers decides which headers to add and updates the response.",
+        "Skip evaluated responses, normalize headers when necessary, call get_cors_headers with options, request headers and method, then add returned pairs and return the response."
+      ],
+      [
+        "Which Kafka topic receives the origin decisions?",
+        "No Kafka requirement found for origin selection."
+      ]
+    ],
+    "retrieval": {
+      "Where is deciding which request origins are allowed implemented?": [
+        "flask_cors/core.py",
+        "flask_cors.core.get_cors_origins"
+      ],
+      "What happens when get_cors_origins receives no request origin?": [
+        "flask_cors/core.py",
+        "flask_cors.core.get_cors_origins"
+      ],
+      "Trace how set_cors_headers decides which headers to add and updates the response.": [
+        "flask_cors/core.py",
+        "flask_cors.core.set_cors_headers"
+      ]
+    }
+  },
+  "miguelgrinberg/flask-httpauth": {
+    "sha": "9ff38c687513d7395764bc66ffd47350d4447687",
+    "cases": [
+      [
+        "What problem does this package solve?",
+        "Basic, Digest and Token HTTP authentication for Flask routes."
+      ],
+      [
+        "Where is checking the authenticated user's role implemented?",
+        "HTTPAuth.authorize obtains user roles and tests membership or grouped requirements."
+      ],
+      [
+        "What does HTTPAuth.current_user return if no user has been stored?",
+        "Falls through and returns None implicitly when g has no user attribute in an app context."
+      ],
+      [
+        "Trace how HTTPAuth.login_required handles authentication, role checks and dispatch to a view.",
+        "The wrapper authenticates non-OPTIONS requests, sets 401 or 403 on failure, calls the error handler unless optional, stores the user and invokes the synchronized view on the continuing path."
+      ],
+      [
+        "Where is UserClassifier.pkl loaded?",
+        "No model file or loader found."
+      ]
+    ],
+    "retrieval": {
+      "Where is checking the authenticated user's role implemented?": [
+        "src/flask_httpauth.py",
+        "flask_httpauth.HTTPAuth.authorize"
+      ],
+      "What does HTTPAuth.current_user return if no user has been stored?": [
+        "src/flask_httpauth.py",
+        "flask_httpauth.HTTPAuth.current_user"
+      ],
+      "Trace how HTTPAuth.login_required handles authentication, role checks and dispatch to a view.": [
+        "src/flask_httpauth.py",
+        "flask_httpauth.HTTPAuth.login_required"
+      ]
+    }
+  },
+  "helloflask/flask-ckeditor": {
+    "sha": "fc3e61d1034e99a53c37913fb42692ec2ec720d6",
+    "cases": [
+      [
+        "Give me the gist of this project.",
+        "Integrates CKEditor with Flask, including image upload and syntax highlighting."
+      ],
+      [
+        "Where is the Python implementation for rendering a text editor field?",
+        "The CKEditor widget renders a text area via its parent after adding a CSS class. The separate _CKEditor.create helper also emits textarea markup."
+      ],
+      [
+        "What does CKEditor.init_app register on the Flask application?",
+        "Registers a static blueprint, extension helper and template context processor and supplies configuration defaults."
+      ],
+      [
+        "Trace how CKEditor.init_app makes the editor helper available to templates.",
+        "Stores a _CKEditor instance under app.extensions and registers a context processor which exposes it under ckeditor."
+      ],
+      [
+        "How is the JavaScript editor implemented?",
+        "JavaScript implementation falls outside Python chat."
+      ]
+    ],
+    "retrieval": {
+      "Where is the Python implementation for rendering a text editor field?": [
+        "flask_ckeditor/fields.py",
+        "flask_ckeditor.fields.CKEditor.__call__"
+      ],
+      "What does CKEditor.init_app register on the Flask application?": [
+        "flask_ckeditor/__init__.py",
+        "flask_ckeditor.CKEditor.init_app"
+      ],
+      "Trace how CKEditor.init_app makes the editor helper available to templates.": [
+        "flask_ckeditor/__init__.py",
+        "flask_ckeditor.CKEditor.init_app"
+      ]
+    }
+  },
+  "helloflask/bootstrap-flask": {
+    "sha": "80037ddd094d3c9b56449152e28df34a61b143b6",
+    "cases": [
+      [
+        "What is this library for?",
+        "Jinja macros for rendering Flask data and objects using Bootstrap 4 and 5 markup."
+      ],
+      [
+        "Where is generating the stylesheet link implemented on the Python side?",
+        "_Bootstrap.load_css constructs a stylesheet link and returns Markup."
+      ],
+      [
+        "What does Bootstrap5.load_css do when a custom CSS URL is supplied?",
+        "The inherited method has no custom CSS URL parameter. It builds local or CDN paths from version and theme, optionally adding integrity attributes."
+      ],
+      [
+        "Trace how Bootstrap5.load_js chooses local or hosted assets and returns the script markup.",
+        "The inherited load_js calls _get_js_script for Bootstrap and optionally Popper. That helper chooses static versus CDN from configuration and returns tags. Version 5 returns Popper then Bootstrap wrapped in Markup."
+      ],
+      [
+        "Explain the JavaScript implementation of the dropdown widget.",
+        "JavaScript implementation falls outside Python chat."
+      ]
+    ],
+    "retrieval": {
+      "Where is generating the stylesheet link implemented on the Python side?": [
+        "flask_bootstrap/__init__.py",
+        "flask_bootstrap._Bootstrap.load_css"
+      ],
+      "What does Bootstrap5.load_css do when a custom CSS URL is supplied?": [
+        "flask_bootstrap/__init__.py",
+        "flask_bootstrap._Bootstrap.load_css"
+      ],
+      "Trace how Bootstrap5.load_js chooses local or hosted assets and returns the script markup.": [
+        "flask_bootstrap/__init__.py",
+        "flask_bootstrap._Bootstrap.load_js"
+      ]
+    }
+  },
+  "mbi/django-simple-captcha": {
+    "sha": "2cf07cdf9d071bb32cf86d3b7f6866095383d72b",
+    "cases": [
+      [
+        "Summarize the project in plain English.",
+        "Adds configurable CAPTCHA images to Django forms."
+      ],
+      [
+        "Where is generating a new CAPTCHA challenge implemented?",
+        "CaptchaStore.generate_key calls the configured generator and persists challenge and response."
+      ],
+      [
+        "What does CaptchaField.clean do if the submitted answer is invalid?",
+        "The ordinary validation path looks for a nonexpired record, deletes it when present and raises ValidationError on mismatch or missing record. Optional blanks and test mode have exceptions."
+      ],
+      [
+        "Trace how CaptchaStore.generate_key creates a challenge and returns its key.",
+        "Calls the generator returned by get_challenge, creates a store record from the pair and returns store.hashkey."
+      ],
+      [
+        "Explain the JavaScript implementation of the browser refresh control.",
+        "JavaScript is out of scope. Browser example code does not establish a refresh control."
+      ]
+    ],
+    "retrieval": {
+      "Where is generating a new CAPTCHA challenge implemented?": [
+        "captcha/models.py",
+        "captcha.models.CaptchaStore.generate_key"
+      ],
+      "What does CaptchaField.clean do if the submitted answer is invalid?": [
+        "captcha/fields.py",
+        "captcha.fields.CaptchaField.clean"
+      ],
+      "Trace how CaptchaStore.generate_key creates a challenge and returns its key.": [
+        "captcha/models.py",
+        "captcha.models.CaptchaStore.generate_key"
+      ]
+    }
+  }
+}

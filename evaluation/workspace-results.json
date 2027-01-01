@@ -1,0 +1,167 @@
+{
+  "snapshots": 61,
+  "prompts_per_snapshot": 12,
+  "readme_routing_misses": 0,
+  "encoder_results": [
+    {
+      "repo": "c0fec0de/anytree",
+      "sha": "2e0a1b956172654d75aff93277ce3d883355e0bf",
+      "symbols": 345,
+      "queries": 61,
+      "top1": 19,
+      "top5": 37
+    },
+    {
+      "repo": "datasets/gdp",
+      "sha": "f25fd68097e2e0e7503b4395e1a3d459f3835320",
+      "symbols": 15,
+      "queries": 5,
+      "top1": 4,
+      "top5": 5
+    },
+    {
+      "repo": "dbader/schedule",
+      "sha": "82a43db1b938d8fdf60103bd41f329e06c8d3651",
+      "symbols": 143,
+      "queries": 30,
+      "top1": 15,
+      "top5": 21
+    },
+    {
+      "repo": "HBNetwork/python-decouple",
+      "sha": "0573e6f96637f08fb4cb85e0552f0622d36827d4",
+      "symbols": 86,
+      "queries": 11,
+      "top1": 5,
+      "top5": 9
+    },
+    {
+      "repo": "invl/retry",
+      "sha": "c3f386aa279b130b37a4a4e91e758c7f02ec898c",
+      "symbols": 12,
+      "queries": 3,
+      "top1": 2,
+      "top5": 3
+    },
+    {
+      "repo": "jmespath/jmespath.py",
+      "sha": "2812594e69d43098ef60f81f4efc404c071b0418",
+      "symbols": 284,
+      "queries": 2,
+      "top1": 0,
+      "top5": 0
+    },
+    {
+      "repo": "jpvanhal/inflection",
+      "sha": "1d1699df2a988bc3038326d1663ee2510df33a69",
+      "symbols": 40,
+      "queries": 13,
+      "top1": 6,
+      "top5": 11
+    },
+    {
+      "repo": "mahmoud/boltons",
+      "sha": "d31d821d56c8f7756af9c30a864077f2e5855321",
+      "symbols": 1410,
+      "queries": 406,
+      "top1": 124,
+      "top5": 248
+    },
+    {
+      "repo": "more-itertools/more-itertools",
+      "sha": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+      "symbols": 1058,
+      "queries": 288,
+      "top1": 109,
+      "top5": 173
+    },
+    {
+      "repo": "msiemens/tinydb",
+      "sha": "8acf76cc753a0a2d9d7e607de0a921f905800453",
+      "symbols": 303,
+      "queries": 74,
+      "top1": 28,
+      "top5": 43
+    },
+    {
+      "repo": "pallets-eco/blinker",
+      "sha": "c3364059663df1ddce32799d6b1922af89a345f6",
+      "symbols": 55,
+      "queries": 18,
+      "top1": 6,
+      "top5": 15
+    },
+    {
+      "repo": "pallets-eco/flask-caching",
+      "sha": "4cf63a0e822e27e5e9d1327fae6204ce6050b24a",
+      "symbols": 372,
+      "queries": 54,
+      "top1": 19,
+      "top5": 31
+    },
+    {
+      "repo": "pallets-eco/flask-sqlalchemy",
+      "sha": "80ac6ef26bd12a6b5472a494d541a7d2442a38a4",
+      "symbols": 244,
+      "queries": 74,
+      "top1": 23,
+      "top5": 47
+    },
+    {
+      "repo": "pallets/itsdangerous",
+      "sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "symbols": 104,
+      "queries": 27,
+      "top1": 11,
+      "top5": 23
+    },
+    {
+      "repo": "pallets/markupsafe",
+      "sha": "4e111271b1494995708a9e878a10829b5e10c7ba",
+      "symbols": 90,
+      "queries": 11,
+      "top1": 5,
+      "top5": 7
+    },
+    {
+      "repo": "psf/requests",
+      "sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+      "symbols": 614,
+      "queries": 224,
+      "top1": 93,
+      "top5": 155
+    },
+    {
+      "repo": "python-humanize/humanize",
+      "sha": "5455ef847853c62582bcb03092e85b042ab45ad8",
+      "symbols": 111,
+      "queries": 33,
+      "top1": 23,
+      "top5": 30
+    },
+    {
+      "repo": "sloria/TextBlob",
+      "sha": "097833126e808787cbb4e08cf070dbed0dd15e69",
+      "symbols": 548,
+      "queries": 179,
+      "top1": 49,
+      "top5": 105
+    },
+    {
+      "repo": "tkem/cachetools",
+      "sha": "e1d6511a04d61a819c61691965b5bbdc7511418c",
+      "symbols": 426,
+      "queries": 23,
+      "top1": 1,
+      "top5": 9
+    },
+    {
+      "repo": "un33k/python-slugify",
+      "sha": "1993bc32d58d5ef1d4dcd3aaf740369c9671cdb2",
+      "symbols": 171,
+      "queries": 16,
+      "top1": 6,
+      "top5": 11
+    }
+  ]
+}
