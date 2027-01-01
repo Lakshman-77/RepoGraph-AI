@@ -102,7 +102,7 @@ Use Python 3.12 for the API. From the project root, create the environment once.
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements-test.txt
 ```
 
 Run all tests offline and start the local server.

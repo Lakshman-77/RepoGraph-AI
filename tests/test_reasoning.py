@@ -89,6 +89,9 @@ class ReasoningTests(TestCase):
         )
 
     def test_bounded_wait_for_search(self):
+        # Keep first-time driver initialization outside the semaphore timing check.
+        import psycopg  # noqa: F401
+
         ready = Event()
 
         def run():

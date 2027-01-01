@@ -10,7 +10,7 @@ Start from a checkout, create a branch with `git switch -c fix/short-description
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -r requirements-test.txt
 .venv/bin/python -m unittest discover -s tests -v
 .venv/bin/python -m repograph examples/checkout pricing.calculate_tax
 npm ci --prefix web
