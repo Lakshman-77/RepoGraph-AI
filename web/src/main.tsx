@@ -283,7 +283,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
                 </div>
               )}
               {!!repo.warnings.length && (
-                <details className="warnings">
+                <details className="warnings" open={repo.warnings.some((msg) => msg.includes("excluded from the browser index"))}>
                   <summary>{repo.warnings.length} indexing warnings</summary>
                   {repo.warnings.map((msg, i) => (
                     <p key={i}>{msg}</p>

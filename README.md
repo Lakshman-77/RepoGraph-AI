@@ -8,7 +8,7 @@
 
 Paste a public GitHub URL or enter `pallets/markupsafe`. Select **Analyze**, open **Source assistant** and ask **Where is escape implemented?** Follow the numbered links to the indexed commit. You can also [open the preloaded sample](https://lakshman-77.github.io/RepoGraph-AI/#demo) to explore the call graph and impact analysis.
 
-The hosted app downloads public default-branch archives up to 16 MiB. Python analysis, source search and questions run in your browser. It also reads notebooks, README files and CSV summaries. Use the local setup for JavaScript and TypeScript graphs, PDF extraction, vector search and optional model-generated drafts.
+The hosted app downloads public default-branch archives up to 16 MiB. Python files over 512 KiB are skipped with a coverage warning. Python analysis, source search and questions run in your browser. It also reads notebooks, README files and CSV summaries. Use the local setup for JavaScript and TypeScript graphs, PDF extraction, vector search and optional model-generated drafts.
 
 [Quick start](#quick-start) · [One-minute demo](#one-minute-demo) · [Architecture](#architecture) · [Evaluation](#answer-quality) · [Contributing](CONTRIBUTING.md)
 
@@ -82,6 +82,10 @@ Try `Explain the repo in brief`, `Where is order tracking implemented?` or `Summ
 [See the routing and retrieval checks](evaluation/WORKSPACE_CHECKS.md) for the scope of these tests.
 
 ## Answer quality
+
+In the [1.0.6 browser evaluation](evaluation/PUBLIC_REVIEW.md), the assistant answered all six project summary and definition questions on three fresh repositories. It declined three unsupported premises, partially explained one trace and missed five usage or behavior questions. Use the numbered citations to check implementation details.
+
+For a notebook demo, analyze [Fertility-Prediction-ML](https://github.com/Lakshman-77/Fertility-Prediction-ML) and ask **How does the raw CSV become the input to the random forest? Trace it across notebooks.** Check the matching filenames in the linked cells. The app reads saved code and outputs without executing notebooks.
 
 The [v0.25 held-out evaluation](evaluation/INDEX_REVIEW.md) covered six new public projects. Of 18 code questions, the expected definition ranked first 14 times and in the top five 17 times. Chat fully answered nine. Twelve questions named a symbol. On the six feature descriptions, the target ranked first twice. Only two of twelve behavior and trace explanations met the clarity standard.
 

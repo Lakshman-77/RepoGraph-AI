@@ -70,7 +70,7 @@ class Evidence:
 def manifest_answers(ev, rows, q):
     deps = re.search(r"\b(dependenc\w*|requirements|packages|libraries)\b", q)
     setup = re.search(
-        r"\b(install|installation|set up|setup|run locally|getting started|how (?:do i|to) run)\b",
+        r"\b(install|installation|set up|setup|run (?:this |the )?(?:(?:project|repo|app|application) )?locally|getting started|how (?:do i|to) run)\b",
         q,
     )
     scripts = re.search(r"\b(tests?|testing|scripts?)\b", q) and re.search(
@@ -805,7 +805,7 @@ def _single(repo, sha, project, query, previous):
     if re.search(
         r"\b(flask|django|fastapi|express|api|endpoint|endpoints)\b", q
     ) and re.search(r"\b(endpoint|endpoints|routes?|api|server)\b", q):
-        framework = re.search(r"\b(flask|django|fastapi|express)\b", q)
+        framework = re.search(r"\b(flask|django|fastapi|express|openai)\b", q)
         code = [
             r
             for r in rows
@@ -816,18 +816,20 @@ def _single(repo, sha, project, query, previous):
             re.search(r"\b" + framework[1] + r"\b", r[3], re.I) for r in code
         ):
             return ev.result(
-                f"I couldn't verify a {framework[1]} endpoint in this revision. No matching framework code was indexed."
+                f"I couldn't verify an endpoint for {framework[1]} in this revision. No matching framework code was indexed."
             )
     if explicit and not any(basename(r).lower() in explicit for r in rows):
         return ev.result(
             "The file is listed, but its contents were not indexed. I cannot verify its behavior."
         )
     from .reasoning import prerequisite
+    from .explanations import explain
 
     answer = (
         prerequisite(ev, project, query)
         or documented_behavior(ev, rows, repo, query)
         or manifest_answers(ev, rows, q)
+        or explain(ev, project, query)
     )
     if answer:
         return answer

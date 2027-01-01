@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.6 — Browser answer quality
+
+- Trace CSV handoffs between notebooks and label static inferences.
+- Explain documented examples, error conditions and direct Python calls with source references.
+- Keep smaller files searchable when a Python file exceeds the browser limit and flag partial coverage.
+
 ## 1.0.5 — Source answer reliability
 
 - Skip quoted sample output when selecting README summaries and recognize project descriptions with parenthetical aliases.

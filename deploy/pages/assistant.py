@@ -11,7 +11,8 @@ from repograph.overview import describe
 from repograph.workspaces import source_lines
 from pathlib import Path
 from repograph.chat import answer, rank, references
-from repograph.evidence import repository_context
+from repograph.evidence import Evidence, repository_context
+from repograph.explanations import documented_fact
 from repograph.intent import prepare
 from repograph.symbols import symbol_context
 from repograph.hybrid import rank as rank_symbols
@@ -110,6 +111,8 @@ def respond(payload):
             ctx = repository_context(repo, sha, scoped, query, previous)
         if not ctx:
             ctx = symbol_context(repo, sha, scoped, query, previous)
+        if not ctx:
+            ctx = documented_fact(Evidence(repo, sha), scoped["rows"], query)
         if not ctx:
             rows = rank(scoped["rows"], query, previous, calls=scoped["calls"])
             ctx = "project", list(references(repo, sha, rows))

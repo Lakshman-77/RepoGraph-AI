@@ -482,6 +482,10 @@ export function Assistant({
       ? target
       : short(target);
   }, [repo]);
+  const inventory = repo.inventory;
+  const notebooks = inventory?.files.filter((file) => file.endsWith(".ipynb")) ?? [];
+  const hasModels = notebooks.some((file) => /forest|regression|classifier|svm|xgboost/i.test(file));
+  const excluded = repo.warnings.filter((w) => w.includes("excluded from the browser index"));
   const prompts = search
     ? [
         { icon: Search, title: "Find a symbol", q: popular },
@@ -499,18 +503,18 @@ export function Assistant({
         {
           icon: BookOpen,
           title: "Get oriented",
-          q: "How does this repository work?",
+          q: "What does this repository do?",
         },
-        {
-          icon: Workflow,
-          title: "Trace the flow",
-          q: "Walk me through the main execution flow",
-        },
-        {
-          icon: FlaskConical,
-          title: "Explore tests",
-          q: "How is this project tested?",
-        },
+        ...(hasModels
+          ? [{ icon: Workflow, title: "Identify models", q: "Which machine learning models are used?" }]
+          : popular
+            ? [{ icon: Workflow, title: "Find implementation", q: "Where is " + popular + " implemented?" }]
+            : []),
+        ...(inventory?.files.some((file) => file.endsWith(".csv"))
+          ? [{ icon: FileCode2, title: "Explore data", q: "What columns are in the dataset?" }]
+          : inventory?.tests
+            ? [{ icon: FlaskConical, title: "Explore tests", q: "How is this project tested?" }]
+            : []),
         ...(popular
           ? [
               {
@@ -605,6 +609,9 @@ export function Assistant({
               </small>
             </div>
           </div>
+          {!!excluded.length && (
+            <small role="status">Partial coverage · {excluded[0]}{excluded.length > 1 && " See all indexing warnings below."}</small>
+          )}
           {!search && !!history.length && (
             <div className="row wrap">
               <button

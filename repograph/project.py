@@ -91,6 +91,8 @@ def collect(archive, warnings, web=None, graph_only=False):
             continue
         if path.name.endswith(("-lock.json", "-lock.yaml", ".min.js", ".min.css")):
             continue
+        if path.suffix==".py" and entry.file_size>512*1024:
+            continue
         if path.suffix != ".py":
             if entry.file_size > min(remaining, 512 * 1024) or count >= 500:
                 warnings.append(f"{path} (outside assistant budget)")

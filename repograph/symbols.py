@@ -2,7 +2,7 @@
 
 import re
 from collections import defaultdict, deque
-from .chat import references
+from .chat import references, is_test
 from .framework_answers import describe_link, evidence, framework_context
 from .grounding import call_evidence, focus_blocks
 
@@ -123,6 +123,26 @@ def symbol_context(repo, sha, project, query, previous):
             )
         )
 
+    if (
+        len(matches) > 1
+        and not route
+        and not re.search(
+            r"(?i)\b(?:tests?|fixtures?|examples?|compare|both|all)\b", query
+        )
+    ):
+        production = [m for m in matches if not is_test(nodes[m]["file"])]
+        if len(production) == 1 and "." in query.rstrip(".? "):
+            matches = production
+        explicit_call = re.search(r"(?i)\bhow does (\w+)\(\)", query)
+        if explicit_call:
+            roots = [
+                m
+                for m in production
+                if m.split(".")[-1] == explicit_call[1]
+                and nodes[m]["kind"] == "function"
+            ]
+            if len(roots) == 1:
+                matches = roots
     if len(matches) > 1 and not route and re.match(r"(?i)^how does ", query):
         # An explicitly named class and its member outweigh unrelated verbs.
         members = [m for m in matches if nodes[m].get("owner") in matches]

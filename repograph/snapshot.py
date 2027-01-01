@@ -12,7 +12,7 @@ from .objects import PythonGraph
 from .index import analyze, included
 
 
-def sources(archive):
+def sources(archive, skipped=None):
     if len(archive.infolist()) > 10000:
         raise ValueError("Too many archive entries")
     total = count = 0
@@ -29,6 +29,9 @@ def sources(archive):
         if rel in seen:
             raise ValueError("Duplicate archive path")
         seen.add(rel)
+        if skipped is not None and info.file_size > 512 * 1024:
+            skipped.append(f"{rel} exceeds 512 KiB and was excluded from the browser index.")
+            continue
         total += info.file_size
         count += 1
         if count > 500 or info.file_size > 512 * 1024 or total > 5 * 1024**2:
@@ -39,7 +42,9 @@ def sources(archive):
 def inspect(data, include_source=False, *, python_only=False):
     with ZipFile(io.BytesIO(data)) as archive:
         graph = PythonGraph()
-        symbols, edges, warnings, stats = analyze(sources(archive), graph)
+        skipped = []
+        symbols, edges, warnings, stats = analyze(sources(archive, skipped if python_only else None), graph)
+        warnings.extend(skipped)
         structure = graph.finish()
         web = None
         if not python_only:

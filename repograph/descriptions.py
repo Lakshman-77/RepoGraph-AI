@@ -123,6 +123,10 @@ def introduction(rows):
                 text,
             ):
                 score += 10
+            if re.match(r"(?i)^this \([^)]+\) is (?:a|an|the) ", text):
+                score += 12
+            if title and start + i <= 5 and re.search(r"^\S+ [-–—] [Aa]n? .{8,}", text):
+                score += 11
             if section in (
                 "overview",
                 "about",

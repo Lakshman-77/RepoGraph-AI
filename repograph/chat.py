@@ -825,11 +825,12 @@ def _answer(ctx, question, previous, source_only=False):
             kind = "source excerpts"
             hits = hits[:5]
             lines = [
-                "I found related passages. Open a source below to check how it works."
+                "I found related code or documentation, but couldn't verify a direct answer."
             ]
             for i, r in enumerate(hits, 1):
                 place = r.get("location") or f"line {r['first_line']}"
-                lines.append(f"{r['name']} · {r['file']} · {place} [{i}]")
+                label = "" if r["name"] in (r["file"], r["file"].split("/")[-1]) else r["name"] + " · "
+                lines.append(f"{label}{r['file']} · {place} [{i}]")
     if not lines:
         lines = [
             "I couldn't find enough evidence in the indexed files. Try a filename, symbol, or feature name."
