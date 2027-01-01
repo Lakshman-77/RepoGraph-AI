@@ -4,6 +4,10 @@
 
 [Open the demo](https://lakshman-77.github.io/RepoGraph-AI/) in a modern browser with WebAssembly enabled. GitHub Pages serves static assets. Questions run in a web worker using Pyodide. No application server, GitHub credentials or model keys are shipped to the browser.
 
+The [import worker](../deploy/import/index.mjs) handles public repository downloads from GitHub codeload. The browser reads the archive in memory and uses its commit ID for citations. Reloading a repository checks its current default branch. The preloaded sample stays pinned. The hosted analyzer limits archives to 16 MiB compressed, 10,000 entries, 500 Python files and 5 MiB of Python source. Individual Python files are limited to 512 KiB. Browser graphs support up to 3,000 symbols and 10,000 call sites.
+
+The backend is deployed separately as a Cloudflare Worker. To self-host, deploy the ES module in `deploy/import/index.mjs`, set its allowed origin to your Pages origin and update the backend URL in `web/src/pages.ts`. The worker requires no secrets. It only serves downloads and health information. Do not expose the local Docker API to the internet.
+
 The [Pages workflow](../.github/workflows/pages.yml) builds the UI with the project URL prefix, downloads the revision in `repograph/sample.json`, runs static analysis, packages the source with its license and tests the browser engine before deployment. To redeploy, run **Live demo** in GitHub Actions. Forks must enable GitHub Pages with GitHub Actions and adjust the base path if the repository name changes.
 
 ## Local deployment

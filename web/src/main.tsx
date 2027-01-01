@@ -62,7 +62,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
       !Number.isInteger(index) ||
       !pages[index] ||
       (index === 4 && !repo.functions.length) ||
-      (!repo.functions.length && index !== 0 && index !== 5)
+      (!repo.functions.length && index !== 0 && index !== 1 && index !== 5)
     )
       return 1;
     return index;
@@ -147,7 +147,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
           ? i === 5
             ? "#evaluation"
             : "#demo"
-          : "#workspace/" + repo.snapshot,
+          : hosted ? "#repo/" + repo.repository : "#workspace/" + repo.snapshot,
       );
     if (menu) requestAnimationFrame(() => menuButton.current?.focus());
     go(i);
@@ -206,8 +206,9 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
         <div className="bottom">
           {hosted ? (
             <>
+              <button onClick={close}><Plus /> New repository</button>
               <a href="https://github.com/Lakshman-77/RepoGraph-AI" target="_blank" rel="noreferrer"><BookOpen /> View on GitHub <ExternalLink /></a>
-              <a href="./itsdangerous-license.txt" target="_blank" rel="noreferrer">Source license</a>
+              {repo.demo && <a href="./itsdangerous-license.txt" target="_blank" rel="noreferrer">Source license</a>}
             </>
           ) : <>
           <button onClick={close}>
@@ -260,7 +261,8 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
           </div>
           {page === 0 && (
             <>
-              {hosted && <div className="demo-guide">
+              {hosted && !repo.demo && <div className="demo-guide"><div><strong>Explore {repo.repository}</strong><p>Ask about the README, Python code or notebooks. Answers link to the indexed revision.</p></div><button className="quiet" onClick={() => navigate(1)}>Ask a question</button></div>}
+              {hosted && repo.demo && <div className="demo-guide">
                 <div><strong>Explore a real Python project</strong>
                   <p>Trace a method through ItsDangerous or ask a question about this snapshot. Everything runs in your browser.</p>
                 </div>
@@ -497,7 +499,7 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
 }
 function App() {
   const [repo, set] = useState<Repo | null>(null),
-    [loading, load] = useState(hosted || !!location.hash),
+    [loading, load] = useState(!!location.hash),
     [message, notify] = useState("");
   const current = useRef<Repo | null>(null);
   useEffect(() => {
@@ -508,8 +510,9 @@ function App() {
       const id =
         /^#workspace\/([a-f0-9]{64})$/.exec(location.hash)?.[1] ||
         (location.hash === "#workspace" ? history.state?.snapshot : null);
-      if (hosted || id || location.hash === "#demo" || location.hash === "#evaluation") {
-        if (id ? current.current?.snapshot === id : current.current?.demo) {
+      const name = hosted && location.hash.startsWith("#repo/") ? location.hash.slice(6) : "";
+      if (name || (!hosted && id) || location.hash === "#demo" || location.hash === "#evaluation") {
+        if (name ? current.current?.repository === name && !current.current?.demo : id ? current.current?.snapshot === id : current.current?.demo) {
           set(current.current);
           load(false);
           return;
@@ -518,7 +521,7 @@ function App() {
         const ctrl = new AbortController();
         active = ctrl;
         load(true);
-        api<Repo>(!hosted && id ? "workspace/" + id : "demo", undefined, ctrl.signal)
+        api<Repo>(name ? "workspace" : id ? "workspace/" + id : "demo", name ? {url:name} : undefined, ctrl.signal)
           .then((r) => {
             if (!ctrl.signal.aborted) {
               current.current = r;
@@ -547,13 +550,13 @@ function App() {
     notify("");
     if (r) {
       current.current = r;
-      if (!r.demo) saveRecent(r);
+      if (!hosted && !r.demo) saveRecent(r);
     }
     set(r);
     history.pushState(
       r ? { page: 0, snapshot: r.snapshot } : null,
       "",
-      r ? (r.demo ? "#demo" : "#workspace/" + r.snapshot) : "/",
+      r ? (r.demo ? "#demo" : hosted ? "#repo/" + r.repository : "#workspace/" + r.snapshot) : "/",
     );
     window.scrollTo(0, 0);
   }

@@ -9,7 +9,6 @@ from zipfile import BadZipFile, ZipFile
 
 from .project import collect
 from .objects import PythonGraph
-from .ecma import WebGraph
 from .index import analyze, included
 
 
@@ -37,15 +36,18 @@ def sources(archive):
         yield rel, lambda entry=info: archive.read(entry)
 
 
-def inspect(data, include_source=False):
+def inspect(data, include_source=False, *, python_only=False):
     with ZipFile(io.BytesIO(data)) as archive:
         graph = PythonGraph()
         symbols, edges, warnings, stats = analyze(sources(archive), graph)
         structure = graph.finish()
-        web = WebGraph()
+        web = None
+        if not python_only:
+            from .ecma import WebGraph
+            web = WebGraph()
         content = collect(archive, warnings, web, graph_only=not include_source)
         project = content if include_source else None
-        count = web.merge(structure)
+        count = web.merge(structure) if web else 0
         if count:
             stats["web_files"] = count
             for node in structure["symbols"]:

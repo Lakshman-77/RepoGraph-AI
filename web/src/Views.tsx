@@ -760,7 +760,7 @@ export function Assistant({
         )}
         {!search && (
           <p>
-            {hosted ? "This demo analyzes the pinned Python source. Run locally to import another repository or enable model-generated drafts." : "Ask about Python, notebooks and indexed documents. Use Code search for JavaScript and TypeScript."}
+            {hosted ? "Answers use the indexed source and static analysis. Check each claim against the linked code." : "Ask about Python, notebooks and indexed documents. Use Code search for JavaScript and TypeScript."}
             </p>
         )}
         {!search && !hosted && (

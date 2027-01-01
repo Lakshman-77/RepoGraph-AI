@@ -119,6 +119,9 @@ def pdf(data):
 
 def extract(archive, entry, path, rows, warnings, budget):
     suffix = path.suffix.lower()
+    if suffix == ".pdf" and sys.platform == "emscripten":
+        warnings.append(f"{path} (PDF extraction requires the local application)")
+        return
     if (
         entry.file_size > min(budget[0], 6 * 1024**2)
         or budget[1] <= 0

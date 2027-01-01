@@ -1,6 +1,8 @@
 # Security and privacy
 
-RepoGraph AI is a single-user development tool. Use it on a trusted machine. The API has no authentication, tenant isolation or per-client quotas. Anyone able to reach it may request indexing and query available snapshots. A snapshot ID is a lookup key, not an access control.
+The hosted demo sends the public repository owner and name to the [import service](https://repograph-import-l77.insightfuldart1024.chatgpt.site/). GitHub receives the corresponding archive request. The browser analyzes source without importing or executing repository code. Questions and answers remain in the browser tab. Use only public repositories and avoid entering confidential data. The service does not require a GitHub token.
+
+The local Docker stack is a single-user development tool. Use it on a trusted machine. The API has no authentication, tenant isolation or per-client quotas. Anyone able to reach it may request indexing and query available snapshots. A snapshot ID is a lookup key, not an access control.
 
 ## Data flow
 

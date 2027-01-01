@@ -12,7 +12,7 @@ import {
   Braces,
   Workflow,
 } from "lucide-react";
-import { api, type Repo } from "./model";
+import { api, hosted, type Repo } from "./model";
 
 export function Logo() {
   return (
@@ -192,7 +192,7 @@ export function Landing({ open }: { open: (r: Repo) => void }) {
         ? "Opening saved revision…"
         : demo
           ? "Opening the sample repository…"
-          : "Indexing source files and documentation…",
+          : hosted ? "Fetching public source and starting the browser analyzer…" : "Indexing source files and documentation…",
     );
     setError("");
     try {
@@ -216,9 +216,9 @@ export function Landing({ open }: { open: (r: Repo) => void }) {
       <header>
         <Logo />
         <nav>
-          <a href="/docs" target="_blank">
+          <a href={hosted ? "https://github.com/Lakshman-77/RepoGraph-AI" : "/docs"} target="_blank" rel="noreferrer">
             <BookOpen />
-            API docs
+            {hosted ? "GitHub" : "API docs"}
           </a>
           <button disabled={!!busy} onClick={() => load(true)}>
             Open demo <ArrowUpRight />
@@ -280,11 +280,12 @@ export function Landing({ open }: { open: (r: Repo) => void }) {
               </button>
             </form>
             <div className="sample">
-              <span>Python · JavaScript · TypeScript</span>
+              <span>{hosted ? "Python · Notebooks · README · CSV" : "Python · JavaScript · TypeScript"}</span>
               <button disabled={!!busy} onClick={() => load(true)}>
                 Try pallets/itsdangerous <ArrowUpRight />
               </button>
             </div>
+            {hosted && <p className="import-note">Public repositories up to 16 MiB compressed. The import service fetches the default branch. Questions stay in this tab.</p>}
             <div
               id="import-status"
               role="status"
@@ -307,7 +308,7 @@ export function Landing({ open }: { open: (r: Repo) => void }) {
           </section>
           <Orb />
         </div>
-        {!!recent.length && (
+        {!hosted && !!recent.length && (
           <section className="recent">
             <div className="row between wrap">
               <strong>Recent repositories</strong>
@@ -347,7 +348,7 @@ export function Landing({ open }: { open: (r: Repo) => void }) {
             ],
             [
               Search,
-              "Hybrid search",
+              hosted ? "Code search" : "Hybrid search",
               "Find code by name or behavior.",
             ],
             [Waypoints, "Change impact", "Find direct and indirect callers."],

@@ -38,7 +38,7 @@ jobs:
           revision=$(python -c 'import json; print(json.load(open("repograph/sample.json"))["commit"])')
           curl --fail --silent --show-error --location --retry 3 "https://codeload.github.com/pallets/itsdangerous/zip/$revision" -o "$RUNNER_TEMP/demo.zip"
           python -m deploy.pages.build "$RUNNER_TEMP/demo.zip"
-          node deploy/pages/smoke.mjs
+          node deploy/pages/smoke.mjs "$RUNNER_TEMP/demo.zip"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist

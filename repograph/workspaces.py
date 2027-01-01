@@ -43,19 +43,23 @@ def source(snapshot, path):
     if not record:
         return
     # Use indexed text only. The path is never interpreted as a filesystem location.
+    return source_lines(record[2], path)
+
+
+def source_lines(project, path):
     from .artifacts import FORMATS
 
     if "." + path.lower().split(".")[-1] in FORMATS:
         parts = [
             f"── {name} ──\n{body}"
-            for file, name, _, body in record[2]["rows"]
+            for file, name, _, body in project["rows"]
             if file == path
         ]
         if parts:
             return dict(path=path, lines="\n\n".join(parts).splitlines())
         return
     lines = {}
-    for file, _, start, body in record[2]["rows"]:
+    for file, _, start, body in project["rows"]:
         if file == path:
             lines.update(enumerate(body.split("\n"), start))
     if lines:
