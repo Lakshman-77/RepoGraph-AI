@@ -9,6 +9,7 @@ import textwrap
 from .chat import is_test, words
 from .descriptions import readme
 from .objects import dotted
+from .usage import guarded_call, usage
 
 
 def notebook_path(ev, rows, query):
@@ -423,6 +424,8 @@ def explain(ev, project, query):
     return (
         notebook_path(ev, rows, q)
         or documented_error(ev, rows, q)
+        or guarded_call(ev, function_rows(rows), q)
+        or usage(ev, rows, q)
         or examples(ev, rows, q)
         or branch_answer(ev, rows, q)
         or returned_calls(ev, project, query)

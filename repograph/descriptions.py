@@ -96,6 +96,8 @@ def introduction(rows):
             ):
                 continue
             score = 1
+            if path.lower().endswith(".rst") and raw.startswith("*") and raw.endswith("*") and start+i <= 15 and re.search(r"(?i)\b(library|package|tool|framework)\b",text):
+                score += 10
             if start + i <= 15:
                 score += 2
             if re.match(

@@ -305,7 +305,7 @@ def code_symbols(row):
 def locate(ev, rows, query, graph=None, search=None):
     """Distinguish a definition from a use. Preserve cells and exact source lines."""
     if not LOCATE.search(query) or re.search(
-        r"\b(?:calls?|caller|impact|tests?|docs?|readme|pdf|report|csv|tsv|dataset|columns?|rows?|route|endpoint|api)\b|\.[a-z]+\b",
+        r"\b(?:calls?|caller|impact|tests?|docs?|readme|pdf|report|csv|tsv|dataset|columns?|rows?|route|endpoint|api)\b|\.[a-z_]\w*\b",
         query,
         re.I,
     ):

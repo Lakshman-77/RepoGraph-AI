@@ -345,6 +345,9 @@ function Response({
   reuse: (q: string) => void;
   busy: boolean;
 }) {
+  const [explanation, example] = h.strategy === "repository evidence" && h.answer.includes("\nPython example\n    ")
+    ? h.answer.split("\nPython example\n    ", 2)
+    : [h.answer, ""];
   return (
     <section className="panel response">
       <div className="row between wrap">
@@ -372,7 +375,7 @@ function Response({
             <span className="basis">{h.strategy === "partial trace" ? "Partial trace" : h.strategy === "source excerpts" ? "Related sources" : h.strategy === "local AI" || h.strategy === "remote AI" ? "Generated draft" : h.strategy === "clarify" ? "Choose a symbol" : !h.results.length ? "No supporting source" : /possible (match|implementation)/i.test(h.answer) ? "Possible matches" : "Source analysis"}</span>
             <small className="route">{h.tools.join(" → ")}</small>
           </div>
-          {h.answer.split("\n").map((line, j) =>
+          {explanation.split("\n").map((line, j) =>
             line === "Resolved calls in the code graph" ||
             line === "One example from the call graph" ? (
               <h4 key={j}>{line}</h4>
@@ -399,6 +402,15 @@ function Response({
                 })}
               </p>
             ),
+          )}
+          {example && (
+            <>
+              <div className="row between wrap">
+                <small>Python example · Review before running</small>
+                <CopyButton label="Copy example" text={example.replace(/^    /gm, "")} />
+              </div>
+              <pre><code>{example.replace(/^    /gm, "")}</code></pre>
+            </>
           )}
         </>
       )}

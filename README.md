@@ -83,6 +83,8 @@ Try `Explain the repo in brief`, `Where is order tracking implemented?` or `Summ
 
 ## Answer quality
 
+The [1.0.7 usage and behavior review](evaluation/USAGE_REVIEW.md) shows five previously missed questions now answered with citations. On four additional projects, all eight summaries and definition lookups passed. None of the 16 usage and behavior answers met the full standard. For these questions, check examples and control flow against the source.
+
 In the [1.0.6 browser evaluation](evaluation/PUBLIC_REVIEW.md), the assistant answered all six project summary and definition questions on three fresh repositories. It declined three unsupported premises, partially explained one trace and missed five usage or behavior questions. Use the numbered citations to check implementation details.
 
 For a notebook demo, analyze [Fertility-Prediction-ML](https://github.com/Lakshman-77/Fertility-Prediction-ML) and ask **How does the raw CSV become the input to the random forest? Trace it across notebooks.** Check the matching filenames in the linked cells. The app reads saved code and outputs without executing notebooks.

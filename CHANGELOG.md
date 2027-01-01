@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7 — Python usage and behavior
+
+- Extract Python examples from documentation and display the referenced setup and call in a copyable block.
+- Link repeated calls to persistent state checks and match documented exceptions to ordered operations on the same object.
+- Resolve qualified method names with underscores and distinguish overloaded signatures from their implementation.
+- Publish the [blind review and known failures](evaluation/USAGE_REVIEW.md).
+
 ## 1.0.6 — Browser answer quality
 
 - Trace CSV handoffs between notebooks and label static inferences.
