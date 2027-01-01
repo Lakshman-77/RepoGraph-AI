@@ -4,6 +4,12 @@
 
 **Find a symbol, trace its callers and inspect the source before changing code.** RepoGraph turns a public GitHub repository into a local, searchable call graph pinned to one commit.
 
+**[Try the live demo](https://lakshman-77.github.io/RepoGraph-AI/)** · No installation or sign-in required.
+
+Select **Trace Serializer.loads** to explore the call graph, then open **Impact analysis** to see which callers depend on it. In **Source assistant**, ask **What does Serializer.loads call?** and follow the numbered links to the code.
+
+The demo uses a pinned snapshot of [ItsDangerous](https://github.com/pallets/itsdangerous/tree/672971d66a2ef9f85151e53283113f33d642dabd). It runs Python analysis in your browser and ranks symbols using source terms and graph neighbors. The first question downloads a Python runtime. Use the local setup for other repositories, vector search and optional model-generated drafts.
+
 [Quick start](#quick-start) · [One-minute demo](#one-minute-demo) · [Architecture](#architecture) · [Evaluation](#answer-quality) · [Contributing](CONTRIBUTING.md)
 
 ![The call graph and source preview for Serializer.loads](docs/screenshots/graph.png)

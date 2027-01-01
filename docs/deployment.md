@@ -1,4 +1,12 @@
-# Local deployment
+# Deployment
+
+## Public demo
+
+[Open the demo](https://lakshman-77.github.io/RepoGraph-AI/) in a modern browser with WebAssembly enabled. GitHub Pages serves static assets. Questions run in a web worker using Pyodide. No application server, GitHub credentials or model keys are shipped to the browser.
+
+The [Pages workflow](../.github/workflows/pages.yml) builds the UI with the project URL prefix, downloads the revision in `repograph/sample.json`, runs static analysis, packages the source with its license and tests the browser engine before deployment. To redeploy, run **Live demo** in GitHub Actions. Forks must enable GitHub Pages with GitHub Actions and adjust the base path if the repository name changes.
+
+## Local deployment
 
 Use a current Docker installation with the Compose plugin, a POSIX shell and OpenSSL. The build targets Linux CPU wheels for ARM64 and x86-64. Allow several GB of disk space for image layers and models. The Compose app has a 4 GB memory limit. Use a trusted, single-user host.
 
