@@ -1,28 +1,68 @@
 # RepoGraph AI
 
-[![Release checks](https://github.com/Lakshman-77/RepoGraph-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/Lakshman-77/RepoGraph-AI/actions) · [MIT license](LICENSE) · [Security](SECURITY.md)
+**Before you change a Python method, see which functions and tests call it.** RepoGraph turns a public GitHub repository into an interactive call graph. Every source link points to the commit you analyzed.
 
-**Find a symbol, trace its callers and inspect the source before changing code.** RepoGraph turns a public GitHub repository into a local, searchable call graph pinned to one commit.
+[**Explore the live demo →**](https://lakshman-77.github.io/RepoGraph-AI/#demo) · [Analyze your own public repository](https://lakshman-77.github.io/RepoGraph-AI/) · [Architecture](#architecture) · [Evaluation](#answer-quality) · [Run locally](#quick-start)
 
-**[Try the live demo](https://lakshman-77.github.io/RepoGraph-AI/)** · No installation or sign-in required.
+[![Release checks](https://github.com/Lakshman-77/RepoGraph-AI/actions/workflows/tests.yml/badge.svg)](https://github.com/Lakshman-77/RepoGraph-AI/actions/workflows/tests.yml) [![Live demo](https://github.com/Lakshman-77/RepoGraph-AI/actions/workflows/pages.yml/badge.svg)](https://github.com/Lakshman-77/RepoGraph-AI/actions/workflows/pages.yml) [![License MIT](https://img.shields.io/badge/license-MIT-168270)](LICENSE)
 
-Paste a public GitHub URL or enter `pallets/markupsafe`. Select **Analyze**, open **Source assistant** and ask **Where is escape implemented?** Follow the numbered links to the indexed commit. You can also [open the preloaded sample](https://lakshman-77.github.io/RepoGraph-AI/#demo) to explore the call graph and impact analysis.
+[![RepoGraph showing Serializer.loads in ItsDangerous with seven callers, three callees and a linked source preview](docs/screenshots/graph.png)](https://lakshman-77.github.io/RepoGraph-AI/#demo)
 
-The hosted app downloads public default-branch archives up to 16 MiB. Python files over 512 KiB are skipped with a coverage warning. Python analysis, source search and questions run in your browser. It also reads notebooks, README files and CSV summaries. Use the local setup for JavaScript and TypeScript graphs, PDF extraction, vector search and optional model-generated drafts.
+## One-minute demo
 
-[Quick start](#quick-start) · [One-minute demo](#one-minute-demo) · [Architecture](#architecture) · [Evaluation](#answer-quality) · [Contributing](CONTRIBUTING.md)
+Suppose you’re changing how ItsDangerous loads signed data. Which tests should you read first?
 
-![The call graph and source preview for Serializer.loads](docs/screenshots/graph.png)
+1. [Open the preloaded project](https://lakshman-77.github.io/RepoGraph-AI/#demo) and select **Trace Serializer.loads**. No installation, account or API key is required.
+2. The graph shows **seven callers and three callees** with tests included. Toggle **Include tests** to distinguish library code from test coverage.
+3. Select **Analyze impact** to inspect caller paths. Follow a source link to the [implementation at line 328](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L328-L345).
+4. Open **Source assistant** and ask `What does Serializer.loads call?` Check the citations against that same revision.
 
-[Home](docs/screenshots/landing.png) · [Overview](docs/screenshots/overview.png) · [Search](docs/screenshots/search.png) · [Impact](docs/screenshots/impact.png) · [Source assistant](docs/screenshots/assistant.png) · [Evaluation](docs/screenshots/evaluation.png) · [Mobile](docs/screenshots/mobile.png)
+[Impact preview](docs/screenshots/impact.png) · [Code search](docs/screenshots/search.png) · [Source assistant](docs/screenshots/assistant.png) · [Walkthrough](docs/demo.md)
 
-| Task | How it works |
+## What runs where
+
+| Capability | [Live app](https://lakshman-77.github.io/RepoGraph-AI/) | Local Docker |
+| --- | --- | --- |
+| Public GitHub imports | Default branch, up to 16 MiB compressed | Revision-scoped workspace |
+| Call graphs and impact analysis | Python | Python, JavaScript and TypeScript |
+| Search | Symbols and source text | Hybrid search with MiniLM and pgvector |
+| Source assistant | Static analysis, notebooks, README files and CSV summaries | Also supports PDF text and optional model drafts |
+| Processing | Import service fetches the ZIP. Questions stay in the browser. | FastAPI and PostgreSQL on your machine |
+
+The browser skips individual Python files over 512 KiB and displays coverage warnings. Static analysis can miss dynamic dispatch and runtime imports. Use the graph to choose what to inspect and confirm behavior with tests.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    G[GitHub archive] --> B[Browser worker · Pyodide]
+    G --> L[Local service · FastAPI]
+    B --> A[Python AST]
+    L --> A
+    L --> T[Tree-sitter]
+    A --> C[Symbols and call edges]
+    T --> C
+    C --> UI[React graph and source viewer]
+    L --> V[MiniLM and pgvector]
+    V --> R[Ranked source excerpts]
+    C --> R
+    R --> Q[Optional model draft]
+    Q --> S[Source and citation checks]
+    S --> UI
+```
+
+| Engineering decision | Implementation |
 | --- | --- |
-| Locate a feature | Hybrid search ranks functions, methods and classes using MiniLM embeddings, source terms and nearby calls. |
-| Assess a change | Follow direct and indirect callers, including tests, and inspect each call site. |
-| Check the evidence | Open a source preview or an exact GitHub permalink. The browser uses static analysis and indexed excerpts by default. |
+| Keep links reproducible | [Snapshot indexing](repograph/snapshot.py) builds the graph from an archive without executing repository code. Links include the revision and source range. |
+| Explain why a caller appears | [Graph traversal](repograph/graph.py) retains a shortest directed path to each reachable function. |
+| Find code from natural language | [Search](repograph/search.py) stores embeddings of overlapping source windows beside revision-specific metadata. |
+| Check model output | [Investigation](repograph/investigation.py) reranks passages, expands graph neighbors and asks the model for source IDs. [Verification](repograph/verification.py) checks candidate statements before display. These checks can miss errors. |
 
-Python, JavaScript and TypeScript support code exploration. The source assistant focuses on Python, notebooks and documents. No paid API key is required.
+## Answer quality
+
+The most reliable starting points are exact symbol searches, caller paths and source previews. Treat generated explanations as drafts, especially for mutation, exception handling and behavior across files.
+
+[Latest blind comparison](evaluation/SEMANTIC_REVIEW.md) · [Usage and behavior review](evaluation/USAGE_REVIEW.md) · [Notebook evaluation](evaluation/PUBLIC_REVIEW.md) · [Retrieval benchmarks](evaluation/README.md)
 
 ## Quick start
 
@@ -56,86 +96,12 @@ In **Source assistant**, turn on **Allow experimental AI drafts** to allow gener
 
 The browser sends `source_only: true` by default. Direct API clients can set this field on `POST /chat` to skip generation. Omitting it retains the earlier API behavior. An [optional remote provider](docs/deployment.md#optional-remote-generation) can receive selected source passages and questions when enabled. Weights are excluded from Git. See [model terms](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE).
 
-## One-minute demo
+## Notebook example
 
-1. Select **Open demo** to load `pallets/itsdangerous` at revision `672971d`.
-2. Open **Code search** and enter `Serializer.loads`. Expand the first match at line 328 and choose **Open in graph**.
-3. Choose **Explain method**. Follow citation **[1]** to check the [retry loop at lines 337–343](https://github.com/pallets/itsdangerous/blob/672971d66a2ef9f85151e53283113f33d642dabd/src/itsdangerous/serializer.py#L337-L343).
-4. Select **View loads in graph → Analyze impact**. The pinned revision has seven direct and five indirect callers with tests included.
-
-See the [walkthrough](docs/demo.md) for the architecture, trade-offs and benchmark interpretation.
-
-## Trace a call across files
-
-Open a repository and ask one of these questions in **Source assistant**. The graph finds a shortest directed path and cites each call. Changing branches or upgrading the parser requires analyzing the URL again.
-
-| Repository | Question |
-| --- | --- |
-| [Requests](https://github.com/psf/requests) | Trace from requests.api.get to Session.send |
-
-[Language coverage and limits](docs/usage.md#language-coverage) describes which links the parser can resolve.
-
-## Ask about mixed repositories
-
-Try `Explain the repo in brief`, `Where is order tracking implemented?` or `Summarize the PDF report`. Implementation answers use Python and notebook source. For other languages use the README for context and the separate graph or search views for supported symbols. The assistant can locate notebook calls without running cells. Table answers use summaries and headers. Scanned PDFs require a text layer.
-
-[See the routing and retrieval checks](evaluation/WORKSPACE_CHECKS.md) for the scope of these tests.
-
-## Answer quality
-
-The [1.0.7 usage and behavior review](evaluation/USAGE_REVIEW.md) shows five previously missed questions now answered with citations. On four additional projects, all eight summaries and definition lookups passed. None of the 16 usage and behavior answers met the full standard. For these questions, check examples and control flow against the source.
-
-In the [1.0.6 browser evaluation](evaluation/PUBLIC_REVIEW.md), the assistant answered all six project summary and definition questions on three fresh repositories. It declined three unsupported premises, partially explained one trace and missed five usage or behavior questions. Use the numbered citations to check implementation details.
-
-For a notebook demo, analyze [Fertility-Prediction-ML](https://github.com/Lakshman-77/Fertility-Prediction-ML) and ask **How does the raw CSV become the input to the random forest? Trace it across notebooks.** Check the matching filenames in the linked cells. The app reads saved code and outputs without executing notebooks.
-
-The [v0.25 held-out evaluation](evaluation/INDEX_REVIEW.md) covered six new public projects. Of 18 code questions, the expected definition ranked first 14 times and in the top five 17 times. Chat fully answered nine. Twelve questions named a symbol. On the six feature descriptions, the target ranked first twice. Only two of twelve behavior and trace explanations met the clarity standard.
-
-These results motivated the source-first browser workflow in v1.0. They describe the earlier build. Search and chat were tested separately. [Earlier retrieval benchmarks](evaluation/README.md) and [answer checks](evaluation/QUALITY.md) used different datasets.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    UI["React + TypeScript"] --> API["FastAPI"]
-    API -->|index| GH["GitHub snapshot pinned to SHA"]
-    GH --> AST["Python AST and Tree-sitter worker"]
-    AST -->|call sites| DB[("PostgreSQL + pgvector")]
-    AST -->|symbol windows| ML["MiniLM embeddings"]
-    ML --> DB
-    API -->|chat| T["Symbol resolution and source retrieval"]
-    T --> DB
-    T --> Q["Optional model explanation"]
-    Q --> C["Citation validation"]
-    C --> UI
-    API -->|route| R["Rule-based router"]
-    R --> S["Symbol lookup"]
-    R --> V["Vector search"]
-    R --> G["Forward or reverse BFS"]
-    S --> DB
-    V --> DB
-    G --> DB
-    DB --> E["Ranked snippets and cited call paths"]
-    E --> UI
-```
-
-- [Indexing](repograph/snapshot.py) scans a bounded ZIP in a separate process. [The parser](repograph/index.py) resolves simple absolute and relative imports and records call locations.
-- [Search](repograph/search.py) embeds 192-token windows with a 32-token overlap. Embeddings and call edges share a snapshot key and transaction.
-- [Routing](repograph/router.py) chooses exact lookup, vector retrieval, directed calls or a hybrid. Ambiguous names can trigger clarification. [Graph traversal](repograph/graph.py) retains one shortest path per reachable function.
-- [Workspace chat](repograph/chat.py) returns graph facts or generates explanations from retrieved excerpts with the configured model. The server constructs citation URLs. The separate [path selector](repograph/answer.py) can rank verified paths for the graph API.
-
-## Notebook and dataset questions
-
-With the chat profile running, import a small public notebook project. Ask `What files were indexed?` to check coverage. Try `Where is the train-test split defined?`, `How many rows are in train.csv?` or `Does the README agree with the saved test accuracy?`. Substitute a filename from Overview. Open a citation to inspect the notebook cell, table summary or PDF page. Reimport older snapshots to collect this evidence.
-
-The assistant can answer directly from indexed facts, retrieve graph locations, or request a model explanation. Some questions return excerpts or an explicit lack of evidence. Check the [repository review](evaluation/REPOSITORY_REVIEW.md) and [extraction limits](docs/usage.md#document-coverage) before interpreting a result.
-
-## Scope and privacy
-
-The workspace is designed for small public repositories. The knowledge graph covers module-level functions, classes and their methods. Filter by symbol type, open a class and select a method to trace its callers or ask for a Python explanation. Try `What does Serializer.loads call?` in the demo. Hybrid search indexes functions, class previews and methods. It ranks distinct symbols using vectors, source words and direct graph neighbors. Reimport older repository URLs to build the new index. The local limit of 1,000 chunks includes methods and classes. The retrieval benchmark covers Python. The explanation benchmark also covers JavaScript and TypeScript. Method dispatch, dynamic calls, re-exports and runtime behavior can produce missed or incorrect links. A path indicates potential impact. Confirm actual behavior with tests.
-
-This is a single-user local application. Indexed snippets and vectors persist on your machine. Read [security and privacy](SECURITY.md) before loading sensitive code or considering hosted access. The interface has no authentication.
+[Open Fertility-Prediction-ML](https://lakshman-77.github.io/RepoGraph-AI/#repo/Lakshman-77/Fertility-Prediction-ML) and ask `How does the raw CSV become the input to the random forest? Trace it across notebooks.` Check the matching filenames in the cited cells. RepoGraph reads saved code and outputs without running the notebook.
 
 ## Project resources
 
-[API and CLI guide](docs/usage.md) · [Release checklist](docs/release.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party components](NOTICE.md)
+[API and CLI guide](docs/usage.md) · [Deployment](docs/deployment.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Third-party components](NOTICE.md)
+
+The local server is intended for one user and has no authentication. Keep it bound to localhost. Indexed snippets and vectors persist locally. A configured remote model receives the question and selected source excerpts when drafts are enabled.

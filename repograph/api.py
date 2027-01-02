@@ -296,7 +296,7 @@ def chat(request: ChatQuery, stream: bool = False):
     query = request.query.strip()
     if not query:
         raise HTTPException(422, "Enter a question")
-    ctx = run_search_task(context, request.snapshot, query, request.previous)
+    ctx = run_search_task(context, request.snapshot, query, request.previous, request.source_only)
     if ctx is None:
         raise HTTPException(404, "Reopen the GitHub URL to build the assistant index.")
     def result():

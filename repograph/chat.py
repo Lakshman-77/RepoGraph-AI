@@ -279,7 +279,7 @@ def references(repo, sha, rows):
         )
 
 
-def context(snapshot, query, previous):
+def context(snapshot, query, previous, source_only=False):
     from .search import connect, retrieve
 
     with connect() as db:
@@ -291,6 +291,16 @@ def context(snapshot, query, previous):
         return None
     repo, sha, blocks = row
     project = json.loads(blocks)
+    from .investigation import assemble
+    from .intent import python_view
+    fallback = _context(snapshot, repo, sha, project, query, previous)
+    if source_only or not os.getenv("REPOGRAPH_LLM_URL"):
+        return fallback
+    return assemble(repo, sha, python_view(project), query, fallback, semantic=True)
+
+
+def _context(snapshot, repo, sha, project, query, previous):
+    from .search import retrieve
     from .intent import prepare, semantic_summary, summary, related
     from .evidence import Evidence
 
@@ -703,6 +713,9 @@ def answer(ctx, question, previous, *, source_only=False):
 
 def _answer(ctx, question, previous, source_only=False):
     kind, hits = ctx[:2]
+    if kind == "investigate":
+        from .investigation import respond
+        return respond(ctx, question, previous, source_only)
     if kind == "planned":
         plan = ctx[2]
         instructions = (

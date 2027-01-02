@@ -263,8 +263,8 @@ function Workspace({ repo: raw, close }: { repo: Repo; close: () => void }) {
             <>
               {hosted && !repo.demo && <div className="demo-guide"><div><strong>Explore {repo.repository}</strong><p>Ask about the README, Python code or notebooks. Answers link to the indexed revision.</p></div><button className="quiet" onClick={() => navigate(1)}>Ask a question</button></div>}
               {hosted && repo.demo && <div className="demo-guide">
-                <div><strong>Explore a real Python project</strong>
-                  <p>Trace a method through ItsDangerous or ask a question about this snapshot. Everything runs in your browser.</p>
+                <div><strong>What could a change to Serializer.loads affect?</strong>
+                  <p>Follow callers in ItsDangerous, compare tests with library code and inspect the source at the indexed commit.</p>
                 </div>
                 <button className="quiet" onClick={() => inspect("itsdangerous.serializer.Serializer.loads")}>Trace Serializer.loads →</button>
               </div>}

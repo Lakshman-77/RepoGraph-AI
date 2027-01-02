@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8 — Evidence retrieval and demo walkthrough
+
+- Rank Python implementation, documentation and test passages together. Local AI mode adds MiniLM reranking and model-selected source IDs.
+- Follow graph neighbors and inspect possible decorators. Reject invalid citations and fall back to source analysis when a draft fails checks.
+- Add a browser walkthrough and [blind comparison](evaluation/SEMANTIC_REVIEW.md) covering 12 questions on three public repositories.
+
 ## 1.0.7 — Python usage and behavior
 
 - Extract Python examples from documentation and display the referenced setup and call in a copyable block.

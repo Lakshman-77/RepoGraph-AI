@@ -116,5 +116,7 @@ def respond(payload):
         if not ctx:
             rows = rank(scoped["rows"], query, previous, calls=scoped["calls"])
             ctx = "project", list(references(repo, sha, rows))
+        from repograph.investigation import assemble
+        ctx = assemble(repo, sha, scoped, query, ctx)
         result = answer(ctx, query, previous, source_only=True)
     return json.dumps({**result, "query": query})
